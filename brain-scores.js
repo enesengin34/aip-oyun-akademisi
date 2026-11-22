@@ -16,15 +16,15 @@ async function showPodium(gameId,level,shape=0){
   if(!d.visible)return;
   const old=document.getElementById('aip-game-podium-overlay');if(old)old.remove();
   const overlay=document.createElement('div');overlay.id='aip-game-podium-overlay';
-  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Oyun sonu en iyi beş öğrenci');
+  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Oyun sonu en iyi beş sonuç');
   overlay.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.70);display:flex;justify-content:center;align-items:center;padding:16px;';
   const panel=document.createElement('section');panel.style.cssText='background:#fff;color:#172033;border-radius:18px;max-width:480px;width:100%;padding:24px;box-shadow:0 16px 50px #0005;max-height:85vh;overflow:auto;text-align:center;';
-  const title=document.createElement('h2');title.textContent='🏆 Bu seviyenin en iyi 5 öğrencisi';panel.appendChild(title);
+  const title=document.createElement('h2');title.textContent='🏆 Bu seviyenin en iyi 5 sonucu';panel.appendChild(title);
   const subtitle=document.createElement('p');subtitle.textContent=(gameId==='sudoku'?`${shape}×${shape} Sudoku`:`${({oxo:'OXO',reversi:'Reversi',checkers:'Dama',morris:'Dokuz Taş',quoridor:'Koridor',chess:'Satranç',mangala:'Mangala',pentago:'Pentago',hedef5:'Hedef 5'})[gameId]||gameId}`)+' · '+({easy:'Kolay',normal:'Orta',hard:'Zor',kolay:'Kolay',zor:'Zor'}[level]||level);panel.appendChild(subtitle);
   const rows=(d.rows||[]).slice(0,5);
   if(!rows.length){const empty=document.createElement('p');empty.textContent='Bu seviyede henüz sonuç yok.';panel.appendChild(empty)}
   for(const r of rows){const item=document.createElement('div');item.style.cssText='border:1px solid #dbe3ec;border-radius:12px;margin:9px 0;padding:11px;text-align:left;';item.textContent=`${r.rank}. ${r.name} — `+(gameId==='sudoku'?`${r.seconds} saniye`:`${r.wins} galibiyet · ${r.losses} mağlubiyet · ${r.draws} beraberlik`);panel.appendChild(item)}
-  const note=document.createElement('p');note.style.cssText='font-size:12px;color:#64748b;';note.textContent='İsimler adın ilk iki, soyadın ilk harfiyle gösterilir. Sonuçlar bağımsız doğrulanmış yarışma verisi değildir.';panel.appendChild(note);
+  const note=document.createElement('p');note.style.cssText='font-size:12px;color:#64748b;';note.textContent='İsimler kısaltılarak yıldızlarla gizlenir. Sonuçlar bağımsız doğrulanmış yarışma verisi değildir.';panel.appendChild(note);
   const close=document.createElement('button');close.type='button';close.textContent='Oyuna dön';close.style.cssText='background:#2563eb;color:white;border:0;border-radius:9px;padding:11px 22px;cursor:pointer;';close.onclick=()=>overlay.remove();panel.appendChild(close);
   overlay.appendChild(panel);overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});document.body.appendChild(overlay);close.focus();
 }

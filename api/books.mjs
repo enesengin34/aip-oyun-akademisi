@@ -639,9 +639,14 @@ async function handler_game_board_GET(req){try{
  const settings=await gameSettings();if(!settings.visible)return out({visible:false,limit:settings.limit,rows:[]});
  const gameId=new URL(req.url).searchParams.get('gameId')||'',game=educationalGame(gameId);
  if(!game)return error('Oyun seçiniz.',400);
- const raw=await redis('LRANGE',GAME_RESULTS,0,1999),best=new Map();
- for(const item of raw){let r;try{r=JSON.parse(item)}catch{continue}if(r.gameId!==gameId)continue;const old=best.get(r.studentId);if(!old||r.score>old.score||(r.score===old.score&&r.elapsedSeconds<old.elapsedSeconds))best.set(r.studentId,r)}
- const rows=[...best.values()].sort((a,b)=>b.score-a.score||a.elapsedSeconds-b.elapsedSeconds).slice(0,settings.limit);
+ // Rank every completed attempt, not only each student's personal best.
+ // Multiple attempts by one student can therefore occupy multiple places.
+ const raw=await redis('LRANGE',GAME_RESULTS,0,1999),results=[];
+ for(const item of raw){let r;try{r=JSON.parse(item)}catch{continue}
+  if(r.gameId!==gameId||!Number.isFinite(r.score)||!Number.isFinite(r.elapsedSeconds))continue;
+  results.push(r);
+ }
+ const rows=results.sort((a,b)=>b.score-a.score||a.elapsedSeconds-b.elapsedSeconds||String(a.created||'').localeCompare(String(b.created||''))).slice(0,settings.limit);
  // Public boards deliberately contain no actual names, student references, or login codes.
  const labels=await studentLabels(rows.map(r=>r.studentId));
  return out({visible:true,limit:settings.limit,rows:rows.map((r,i)=>({rank:i+1,name:publicStudentInitials(labels[r.studentId]?.name),score:r.score,elapsedSeconds:r.elapsedSeconds}))});
@@ -684,10 +689,20 @@ async function handler_brain_board_GET(req){try{
  if(!brainValid(gameId,level,shape))return error('Oyun seçimi geçersiz.',400);
  const settings=await brainSettings();if(!settings.visible)return out({visible:false,limit:settings.limit,rows:[]});
  const results=(await brainAll()).filter(r=>r.gameId===gameId&&r.level===level&&(gameId!=='sudoku'||r.shape===shape));
- const best=new Map();for(const r of results){let p=best.get(r.studentId);if(!p){p={...r,wins:0,losses:0,draws:0,seconds:null};best.set(r.studentId,p)}if(gameId==='sudoku'){if(p.seconds===null||r.seconds<p.seconds)p.seconds=r.seconds}else if(r.outcome==='win')p.wins++;else if(r.outcome==='loss')p.losses++;else if(r.outcome==='draw')p.draws++}
- const rows=[...best.values()].sort((a,b)=>gameId==='sudoku'?a.seconds-b.seconds:b.wins-a.wins||b.draws-a.draws||a.losses-b.losses).slice(0,settings.limit);
+ let rows;
+ if(gameId==='sudoku'){
+  // Include every valid Sudoku completion; do not collapse attempts by student.
+  rows=results.filter(r=>r.outcome==='complete'&&Number.isFinite(r.seconds)&&r.seconds>0)
+   .sort((a,b)=>a.seconds-b.seconds||String(a.created||'').localeCompare(String(b.created||'')))
+   .slice(0,settings.limit);
+ }else{
+  // Win/loss/draw are cumulative measures, unlike individual timed results.
+  // Keep the per-student aggregate for strategy games.
+  const best=new Map();for(const r of results){let p=best.get(r.studentId);if(!p){p={...r,wins:0,losses:0,draws:0,seconds:null};best.set(r.studentId,p)}if(r.outcome==='win')p.wins++;else if(r.outcome==='loss')p.losses++;else if(r.outcome==='draw')p.draws++}
+  rows=[...best.values()].sort((a,b)=>b.wins-a.wins||b.draws-a.draws||a.losses-b.losses).slice(0,settings.limit);
+ }
  const labels=await studentLabels(rows.map(r=>r.studentId));
- return out({visible:true,limit:settings.limit,rows:rows.map((r,i)=>({rank:i+1,name:publicStudentInitials(labels[r.studentId]?.name),seconds:r.seconds,wins:r.wins,losses:r.losses,draws:r.draws}))});
+ return out({visible:true,limit:settings.limit,rows:rows.map((r,i)=>({rank:i+1,name:publicStudentInitials(labels[r.studentId]?.name),seconds:r.seconds,wins:r.wins||0,losses:r.losses||0,draws:r.draws||0}))});
 }catch(e){return respondError(e)}}
 async function handler_admin_brain_performance_GET(req){try{requireAdmin(req);const results=await brainAll();return out({results,studentLabels:await studentLabels(results.map(r=>r.studentId)),settings:await brainSettings(),games:BRAIN_TYPES,limited:true})}catch(e){return respondError(e)}}
 async function handler_admin_brain_settings_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{requireAdmin(req);const b=await data(req,300);if(typeof b.visible!=='boolean'||![5,10].includes(b.limit))return error('Sıralama ayarları geçersiz.',400);await redis('SET',BRAIN_PUBLIC,JSON.stringify({visible:b.visible,limit:b.limit}));return out({ok:true})}catch(e){return respondError(e)}}
