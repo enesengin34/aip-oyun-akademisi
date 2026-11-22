@@ -1,0 +1,15 @@
+AİP Oyun Akademisi — Sudoku İpucunu Kaldırma (V14.5.1)
+
+Değişiklik:
+- Sudoku başlangıç ekranındaki “İpuçlarına izin ver” seçeneği kaldırıldı.
+- Sudoku oyun ekranındaki “İpucu” düğmesi ve ipucu verme işleyişi kaldırıldı.
+- 4×4, 6×6, 9×9 boyutları, zorluk seçimi ve süre tablosu korunuyor.
+- Var olan süre kayıtlarına, diğer oyunlara ve veri tabanına dokunulmaz.
+
+Kurulum:
+1. ZIP içinden puzzle-games.js dosyasını çıkarın.
+2. GitHub deponuzun ana dizinindeki puzzle-games.js dosyasını bununla değiştirin.
+3. Commit directly to main ile kaydedin.
+4. Vercel Ready olduktan sonra sayfayı Ctrl+Shift+R ile yenileyin.
+
+Önemli: Bu dosya V14.5 içindeki puzzle-games.js temel alınarak hazırlanmıştır.
