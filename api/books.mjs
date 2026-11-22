@@ -16,7 +16,7 @@ function sameOrigin(req){const origin=req.headers.get('origin');if(!origin)retur
 async function data(req,limit=250000){const raw=await req.text();if(raw.length>limit)throw new Error('İstek çok büyük.');return JSON.parse(raw)}
 function redisConfig(){let url=process.env.KV_REST_API_URL||process.env.UPSTASH_REDIS_REST_URL,token=process.env.KV_REST_API_TOKEN||process.env.UPSTASH_REDIS_REST_TOKEN;if(!url||!token)throw new Error('Veritabanı bağlantısı kurulmadı.');return {url:url.replace(/\/$/,''),token}}
 async function redis(...command){const {url,token}=redisConfig();let r=await fetch(url,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(command),cache:'no-store'});if(!r.ok)throw Error('Veritabanı erişim hatası');let j=await r.json();if(j.error)throw Error('Veritabanı komut hatası');return j.result}
-const keys={index:`${ROOT}:index`,book:id=>`${ROOT}:book:${id}`,questions:id=>`${ROOT}:questions:${id}`,resultList:`${ROOT}:results`,resultDetail:id=>`${ROOT}:result-detail:${id}`,studentLabel:sub=>`${ROOT}:student-label:${crypto.createHash('sha256').update(sub).digest('hex')}`,studentResult:(sub,id)=>`${ROOT}:result:${crypto.createHash('sha256').update(sub+'|'+id).digest('hex')}`,attempt:id=>`${ROOT}:attempt:${id}`,seen:(sub,id)=>`${ROOT}:seen:${crypto.createHash('sha256').update(sub+'|'+id).digest('hex')}`,retake:(sub,id)=>`${ROOT}:retake:${crypto.createHash('sha256').update(sub+'|'+id).digest('hex')}`,activeAttempt:(sub,id)=>`${ROOT}:active:${crypto.createHash('sha256').update(sub+'|'+id).digest('hex')}`,jti:id=>`${ROOT}:assertion:${crypto.createHash('sha256').update(id).digest('hex')}`};
+const keys={index:`${ROOT}:index`,book:id=>`${ROOT}:book:${id}`,questions:id=>`${ROOT}:questions:${id}`,resultList:`${ROOT}:results`,resultDetail:id=>`${ROOT}:result-detail:${id}`,studentHistory:sub=>`${ROOT}:student-history:${crypto.createHash('sha256').update(sub).digest('hex')}`,studentLabel:sub=>`${ROOT}:student-label:${crypto.createHash('sha256').update(sub).digest('hex')}`,studentResult:(sub,id)=>`${ROOT}:result:${crypto.createHash('sha256').update(sub+'|'+id).digest('hex')}`,attempt:id=>`${ROOT}:attempt:${id}`,seen:(sub,id)=>`${ROOT}:seen:${crypto.createHash('sha256').update(sub+'|'+id).digest('hex')}`,retake:(sub,id)=>`${ROOT}:retake:${crypto.createHash('sha256').update(sub+'|'+id).digest('hex')}`,activeAttempt:(sub,id)=>`${ROOT}:active:${crypto.createHash('sha256').update(sub+'|'+id).digest('hex')}`,jti:id=>`${ROOT}:assertion:${crypto.createHash('sha256').update(id).digest('hex')}`};
 const str=v=>String(v??'');
 function mac(s,secret,domain){return crypto.createHmac('sha256',secret).update(domain+'|'+s).digest('base64url')}
 const eq=(a,b)=>{let x=Buffer.from(str(a)),y=Buffer.from(str(b));return x.length===y.length&&crypto.timingSafeEqual(x,y)};
@@ -191,9 +191,51 @@ async function handler_submit_POST(req){if(!sameOrigin(req))return error('İstek
   correct:result.details[i].correct
  }));
  await redis('SET',keys.resultDetail(record.id),JSON.stringify({result:record,questions:details}));
- await redis('LPUSH',keys.resultList,JSON.stringify(record));await redis('SET',keys.studentResult(sub,attempt.bookId),JSON.stringify(record));await redis('DEL',keys.activeAttempt(sub,attempt.bookId));return out({score:result.score,correct:result.correct,total:result.total,elapsedSeconds,timedOut,lateBeyondGrace});
+ await redis('LPUSH',keys.resultList,JSON.stringify(record));await redis('LPUSH',keys.studentHistory(sub),record.id);await redis('LTRIM',keys.studentHistory(sub),0,499);await redis('SET',keys.studentResult(sub,attempt.bookId),JSON.stringify(record));await redis('DEL',keys.activeAttempt(sub,attempt.bookId));return out({score:result.score,correct:result.correct,total:result.total,elapsedSeconds,timedOut,lateBeyondGrace,resultId:record.id});
  }catch(e){return respondError(e)}}
 
+
+// V14.6: Strictly student-owned reports, never accept studentId from a client.
+// Older attempts can be discovered from the shared recent-result list; new ones are also
+// indexed per student, so their history remains available even as the global list grows.
+function studentSkillSummary(details){
+ const stats=Object.fromEntries(Object.keys(SKILLS).map(k=>[k,{name:SKILLS[k],asked:0,correct:0}]));
+ for(const d of details){if(!Array.isArray(d?.questions))continue;
+  for(const q of d.questions){if(!validSkill(q.skill))continue;stats[q.skill].asked++;if(q.correct===true)stats[q.skill].correct++}
+ }
+ return Object.fromEntries(Object.entries(stats).map(([k,v])=>[k,{...v,rate:v.asked?Math.round(v.correct/v.asked*100):null,reliable:v.asked>=5}]));
+}
+async function ownStudentRecords(sub){
+ const [indexed,globalRows]=await Promise.all([redis('LRANGE',keys.studentHistory(sub),0,499),redis('LRANGE',keys.resultList,0,1999)]);
+ const matched=new Map();
+ for(const raw of globalRows||[]){try{const r=JSON.parse(raw);if(r.studentId===sub&&/^[a-f0-9-]{36}$/.test(str(r.id)))matched.set(r.id,r)}catch{}}
+ // Indexed records may have fallen out of the global list. The detail remains persistent.
+ const extra=(indexed||[]).filter(id=>/^[a-f0-9-]{36}$/.test(str(id))&&!matched.has(id)).slice(0,200);
+ if(extra.length){const raw=await redis('MGET',...extra.map(keys.resultDetail));for(const v of raw||[]){try{const d=JSON.parse(v);if(d?.result?.studentId===sub)matched.set(d.result.id,d.result)}catch{}}}
+ return [...matched.values()].sort((x,y)=>str(y.created).localeCompare(str(x.created))).slice(0,200);
+}
+async function handler_student_history_GET(req){try{
+ const sub=await requireStudent(req);
+ const records=await ownStudentRecords(sub);
+ const ids=records.map(r=>r.id);
+ const raw=ids.length?await redis('MGET',...ids.map(keys.resultDetail)):[];
+ const byId=new Map();for(let i=0;i<ids.length;i++){try{let d=JSON.parse(raw[i]);if(d?.result?.studentId===sub&&d.result.id===ids[i]&&Array.isArray(d.questions))byId.set(ids[i],d)}catch{}}
+ const books=await getBooks(),titles=new Map(books.map(b=>[b.id,b.title]));
+ const summary=records.map(r=>({id:r.id,bookId:r.bookId,bookTitle:titles.get(r.bookId)||'Kitap sınavı',created:r.created,score:r.score,correct:r.correct,total:r.total,elapsedSeconds:r.elapsedSeconds,timedOut:!!r.timedOut,hasDetails:byId.has(r.id),skills:studentSkillSummary(byId.has(r.id)?[byId.get(r.id)]:[])}));
+ const detailed=[...byId.values()],skillTotals=studentSkillSummary(detailed);
+ const recent=summary.filter(r=>r.hasDetails);
+ return out({results:summary,skills:skillTotals,analyzedExams:detailed.length,averageScore:records.length?Math.round(records.reduce((n,r)=>n+(Number(r.score)||0),0)/records.length):null,trend:recent.slice(0,30).reverse().map(r=>({id:r.id,bookTitle:r.bookTitle,score:r.score,date:r.created})),limited:records.length===200,legacyLimit:2000});
+ }catch(e){return respondError(e)}}
+async function handler_student_detail_GET(req){try{
+ const sub=await requireStudent(req),id=new URL(req.url).searchParams.get('id');
+ if(!/^[a-f0-9-]{36}$/.test(str(id)))return error('Geçersiz sınav kaydı.',400);
+ const raw=await redis('GET',keys.resultDetail(id));if(!raw)return error('Bu sınavın ayrıntıları kaydedilmemiş.',404);
+ const d=JSON.parse(raw);
+ if(!d?.result||d.result.id!==id||d.result.studentId!==sub)return error('Sınav kaydı bulunamadı.',404);
+ if(!Array.isArray(d.questions))return error('Bu sınavda soru ayrıntıları bulunmuyor.',404);
+ const book=await getBook(d.result.bookId);
+ return out({result:{id,bookTitle:book?.title||'Kitap sınavı',created:d.result.created,score:d.result.score,correct:d.result.correct,total:d.result.total,elapsedSeconds:d.result.elapsedSeconds,timedOut:!!d.result.timedOut},questions:d.questions.map(q=>({type:q.type,question:q.question,skill:validSkill(q.skill)?q.skill:null,options:q.type==='test'?q.options:undefined,studentAnswer:q.studentAnswer,correctAnswer:q.correctAnswer,correct:q.correct===true})),skills:studentSkillSummary([d])});
+ }catch(e){return respondError(e)}}
 
 // admin-login
 async function handler_admin_login_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
@@ -657,6 +699,8 @@ const handlers = {
   'list': {'GET': handler_list_GET},
   'start': {'POST': handler_start_POST},
   'submit': {'POST': handler_submit_POST},
+  'student-history': {'GET': handler_student_history_GET},
+  'student-detail': {'GET': handler_student_detail_GET},
   'admin-login': {'POST': handler_admin_login_POST},
   'admin-create': {'POST': handler_admin_create_POST},
   'admin-import': {'POST': handler_admin_import_POST},
