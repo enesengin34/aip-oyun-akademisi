@@ -582,6 +582,17 @@ async function handler_admin_game_board_settings_POST(req){if(!sameOrigin(req))r
  requireAdmin(req);const b=await data(req,300);if(typeof b.visible!=='boolean'||![5,10].includes(b.limit))return error('Skor tablosu ayarları geçersiz.',400);
  await redis('SET',GAME_BOARD_SETTINGS,JSON.stringify({visible:b.visible,limit:b.limit}));return out({ok:true,settings:await gameSettings()});
 }catch(e){return respondError(e)}}
+// Public leaderboard names show exactly the first two characters of the given
+// name and the first character of the surname, replacing all other letters
+// with stars. Full names and student IDs remain admin-only.
+function publicStudentInitials(fullName){
+ const parts=String(fullName||'').trim().split(/\s+/u).filter(Boolean);
+ if(parts.length<2)return 'Eşleştirilmemiş öğrenci';
+ const first=Array.from(parts[0].toLocaleUpperCase('tr-TR'));
+ const surname=Array.from(parts[parts.length-1].toLocaleUpperCase('tr-TR'));
+ if(first.length<2||surname.length<1)return 'Eşleştirilmemiş öğrenci';
+ return first.slice(0,2).join('')+'*'.repeat(first.length-2)+' '+surname[0]+'*'.repeat(surname.length-1);
+}
 async function handler_game_board_GET(req){try{
  const settings=await gameSettings();if(!settings.visible)return out({visible:false,limit:settings.limit,rows:[]});
  const gameId=new URL(req.url).searchParams.get('gameId')||'',game=educationalGame(gameId);
@@ -590,7 +601,8 @@ async function handler_game_board_GET(req){try{
  for(const item of raw){let r;try{r=JSON.parse(item)}catch{continue}if(r.gameId!==gameId)continue;const old=best.get(r.studentId);if(!old||r.score>old.score||(r.score===old.score&&r.elapsedSeconds<old.elapsedSeconds))best.set(r.studentId,r)}
  const rows=[...best.values()].sort((a,b)=>b.score-a.score||a.elapsedSeconds-b.elapsedSeconds).slice(0,settings.limit);
  // Public boards deliberately contain no actual names, student references, or login codes.
- return out({visible:true,limit:settings.limit,rows:rows.map((r,i)=>({rank:i+1,name:`Oyuncu #${crypto.createHash('sha256').update('public-board:v1|'+r.studentId).digest('hex').slice(0,6).toUpperCase()}`,score:r.score,elapsedSeconds:r.elapsedSeconds}))});
+ const labels=await studentLabels(rows.map(r=>r.studentId));
+ return out({visible:true,limit:settings.limit,rows:rows.map((r,i)=>({rank:i+1,name:publicStudentInitials(labels[r.studentId]?.name),score:r.score,elapsedSeconds:r.elapsedSeconds}))});
 }catch(e){return respondError(e)}}
 
 // V14.4 — Initial Akıl-Zekâ tracking: OXO, Reversi and Sudoku only.
@@ -632,7 +644,8 @@ async function handler_brain_board_GET(req){try{
  const results=(await brainAll()).filter(r=>r.gameId===gameId&&r.level===level&&(gameId!=='sudoku'||r.shape===shape));
  const best=new Map();for(const r of results){let p=best.get(r.studentId);if(!p){p={...r,wins:0,losses:0,draws:0,seconds:null};best.set(r.studentId,p)}if(gameId==='sudoku'){if(p.seconds===null||r.seconds<p.seconds)p.seconds=r.seconds}else if(r.outcome==='win')p.wins++;else if(r.outcome==='loss')p.losses++;else if(r.outcome==='draw')p.draws++}
  const rows=[...best.values()].sort((a,b)=>gameId==='sudoku'?a.seconds-b.seconds:b.wins-a.wins||b.draws-a.draws||a.losses-b.losses).slice(0,settings.limit);
- return out({visible:true,limit:settings.limit,rows:rows.map((r,i)=>({rank:i+1,name:`Oyuncu #${crypto.createHash('sha256').update('public-brain:v1|'+r.studentId).digest('hex').slice(0,6).toUpperCase()}`,seconds:r.seconds,wins:r.wins,losses:r.losses,draws:r.draws}))});
+ const labels=await studentLabels(rows.map(r=>r.studentId));
+ return out({visible:true,limit:settings.limit,rows:rows.map((r,i)=>({rank:i+1,name:publicStudentInitials(labels[r.studentId]?.name),seconds:r.seconds,wins:r.wins,losses:r.losses,draws:r.draws}))});
 }catch(e){return respondError(e)}}
 async function handler_admin_brain_performance_GET(req){try{requireAdmin(req);const results=await brainAll();return out({results,studentLabels:await studentLabels(results.map(r=>r.studentId)),settings:await brainSettings(),games:BRAIN_TYPES,limited:true})}catch(e){return respondError(e)}}
 async function handler_admin_brain_settings_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{requireAdmin(req);const b=await data(req,300);if(typeof b.visible!=='boolean'||![5,10].includes(b.limit))return error('Sıralama ayarları geçersiz.',400);await redis('SET',BRAIN_PUBLIC,JSON.stringify({visible:b.visible,limit:b.limit}));return out({ok:true})}catch(e){return respondError(e)}}
