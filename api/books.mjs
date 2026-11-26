@@ -546,6 +546,87 @@ async function handler_admin_answer_review_POST(req){if(!sameOrigin(req))return 
  return out({ok:true,result:detail.result,review:edit});
 }catch(e){return respondError(e)}}
 
+// V14.7: This detector ONLY recommends morphological variants for human review.
+// It never marks an answer correct based on a shared stem.
+const REVIEW_SUFFIXES=['ları','leri','sını','sini','sunu','sünü','nın','nin','nun','nün','yı','yi','yu','yü','ya','ye','sı','si','su','sü','ın','in','un','ün','dan','den','tan','ten','da','de','ta','te','lar','ler','ı','i','u','ü','a','e'];
+function stemCandidates(value){
+ const word=normalize(value);
+ if(!/^[a-zçğıöşü]{3,40}$/u.test(word))return [];
+ const result=[word];
+ for(const suffix of REVIEW_SUFFIXES){if(word.endsWith(suffix)&&word.length-suffix.length>=3)result.push(word.slice(0,-suffix.length))}
+ return [...new Set(result)];
+}
+function possibleInflection(studentAnswer,expectedList){
+ const actual=normalize(studentAnswer);if(!actual||actual.includes(' '))return false;
+ const a=stemCandidates(actual);
+ return expectedList.some(answer=>{
+  const expected=normalize(answer);if(!expected||expected.includes(' ')||equivalentShortAnswer(actual,expected))return false;
+  const b=stemCandidates(expected);
+  return a.some(root=>root.length>=4&&b.includes(root)&&root!==actual+expected); // suggestions only
+ });
+}
+async function handler_admin_short_answer_suggestions_GET(req){try{
+ requireAdmin(req);
+ const rows=await redis('LRANGE',keys.resultList,0,199);
+ const banks=new Map(),suggestions=new Map();let noDetail=0;
+ for(const row of rows){
+  let r,d;try{r=JSON.parse(row);const raw=await redis('GET',keys.resultDetail(r.id));if(!raw){noDetail++;continue}d=JSON.parse(raw)}catch{continue}
+  if(!Array.isArray(d.questions))continue;
+  for(let i=0;i<d.questions.length;i++){
+   const q=d.questions[i];if(q.type!=='bosluk'||q.correct===true||!q.questionId||!safeId(r.bookId))continue;
+   if((d.reviews||[]).some(x=>x.questionIndex===i))continue;
+   const answer=str(q.studentAnswer).trim();if(!answer||answer.length>70)continue;
+   if(!banks.has(r.bookId))banks.set(r.bookId,await getQuestions(r.bookId));
+   const bank=banks.get(r.bookId).find(x=>x.id===q.questionId);
+   if(!bank||bank.type!=='bosluk'||bank.answers.some(x=>equivalentShortAnswer(x,answer)))continue;
+   if(!possibleInflection(answer,bank.answers))continue;
+   const key=r.bookId+'|'+q.questionId+'|'+normalize(answer);
+   const prev=suggestions.get(key);
+   if(prev)prev.count++;
+   else suggestions.set(key,{bookId:r.bookId,questionId:q.questionId,question:bank.question,answer,accepted:bank.answers,count:1});
+  }
+ }
+ return out({suggestions:[...suggestions.values()].slice(0,120),scanned:rows.length,noDetail,limited:true});
+}catch(e){return respondError(e)}}
+
+// Approve one exact alternative for one book question. Previously human-reviewed
+// results are never regraded; no arbitrary morphology is used for scoring.
+async function handler_admin_short_answer_approve_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
+ requireAdmin(req);const b=await data(req,1300);
+ if(!safeId(b.bookId)||typeof b.questionId!=='string'||typeof b.answer!=='string')return error('Soru veya alternatif cevap geçersiz.',400);
+ const answer=b.answer.trim();if(!answer||answer.length>70||answer.split(/\s+/).length>2)return error('Cevap en fazla iki kelime olabilir.',400);
+ const book=await getBook(b.bookId);if(!book)return error('Kitap bulunamadı.',404);
+ const bank=await getQuestions(b.bookId),q=bank.find(x=>x.id===b.questionId);
+ if(!q||q.type!=='bosluk')return error('Boşluk doldurma sorusu bulunamadı.',404);
+ if(!q.answers.some(x=>equivalentShortAnswer(x,answer))){
+  if(q.answers.length>=10)return error('Bu soru için en fazla 10 alternatif tanımlanabilir.',400);
+  q.answers.push(answer);
+  await redis('SET',keys.questions(b.bookId),JSON.stringify(bank));
+ }
+ const rows=await redis('LRANGE',keys.resultList,0,199);
+ let examCount=0,answerCount=0,skippedReviewed=0;
+ for(let pos=0;pos<rows.length;pos++){
+  let r,d;try{r=JSON.parse(rows[pos]);if(r.bookId!==b.bookId)continue;const raw=await redis('GET',keys.resultDetail(r.id));if(!raw)continue;d=JSON.parse(raw)}catch{continue}
+  if(!Array.isArray(d.questions))continue;
+  const reviews=new Set((d.reviews||[]).map(x=>x.questionIndex));let changes=0;
+  for(let i=0;i<d.questions.length;i++){
+   const item=d.questions[i];if(item.questionId!==b.questionId||item.type!=='bosluk'||item.correct===true)continue;
+   if(reviews.has(i)){skippedReviewed++;continue}
+   if(!equivalentShortAnswer(item.studentAnswer,answer))continue;
+   item.correct=true;item.correctAnswer=[...new Set([...(Array.isArray(item.correctAnswer)?item.correctAnswer:[]),answer])];
+   d.reviews=[...(d.reviews||[]),{at:new Date().toISOString(),kind:'approved-alternative',questionIndex:i,questionId:item.questionId,oldCorrect:false,newCorrect:true,reason:'Yönetici onaylı alternatif doğru cevap: '+answer}].slice(-100);
+   changes++;answerCount++;
+  }
+  if(!changes)continue;
+  examCount++;d.result.correct=d.questions.reduce((n,x)=>n+(x.correct===true?1:0),0);d.result.score=Math.round(d.result.correct/d.questions.length*100);
+  await redis('SET',keys.resultDetail(r.id),JSON.stringify(d));
+  await redis('LSET',keys.resultList,pos,JSON.stringify(d.result));
+  const latest=await redis('GET',keys.studentResult(r.studentId,r.bookId));
+  if(latest){try{if(JSON.parse(latest).id===r.id)await redis('SET',keys.studentResult(r.studentId,r.bookId),JSON.stringify(d.result))}catch{}}
+ }
+ return out({ok:true,examCount,answerCount,skippedReviewed,scanned:rows.length,addedAnswer:answer});
+}catch(e){return respondError(e)}}
+
 // V14.2: preview/apply number-word regrading, without overwriting manual reviews.
 // The original student answer and every review note remain immutable.
 async function handler_admin_regrade_numbers_POST(req){
@@ -735,6 +816,8 @@ const handlers = {
   'admin-question-edit': {'POST': handler_admin_question_edit_POST},
   'admin-answer-review': {'POST': handler_admin_answer_review_POST},
   'admin-regrade-numbers': {'POST': handler_admin_regrade_numbers_POST},
+  'admin-short-answer-suggestions': {'GET': handler_admin_short_answer_suggestions_GET},
+  'admin-short-answer-approve': {'POST': handler_admin_short_answer_approve_POST},
   'admin-retake': {'POST': handler_admin_retake_POST},
   'usage': {'POST': handler_usage_POST},
   'brain-begin': {'POST': handler_brain_begin_POST},
