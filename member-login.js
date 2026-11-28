@@ -5,7 +5,7 @@ const AIPMember=(()=>{
  const $=id=>document.getElementById(id);
  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  async function api(action,body){const r=await fetch('/api/books?action='+encodeURIComponent(action),{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});const d=await r.json();if(!r.ok)throw new Error(d.error||'Giriş işlemi başarısız.');return d}
- function paint(){const b=$('aip-member-button'),a=$('aip-admin-link');if(b)b.textContent=session.admin?'👤 Yönetici · Çıkış':session.student?'👤 Üye · Çıkış':'👤 Üye Girişi';if(a)a.hidden=!session.admin}
+ function paint(){const b=$('aip-member-button'),a=$('aip-admin-link');if(b)b.textContent=session.admin?'👤 Yönetici · Çıkış':session.student?'👤 Üye · Çıkış':'👤 Üye Girişi';if(a)a.hidden=!session.admin;const d=$('aip-development-link');if(d){d.hidden=!(session.admin||session.student);d.textContent=session.admin?'📈 Öğrenci Gelişim Dosyaları':'📈 Gelişim Dosyam'}}
  async function refresh(){try{const s=await api('session');session={student:!!s.student,admin:!!s.admin};}catch{session={student:false,admin:false}}paint();return session}
  let pending=null;
  async function open(target='student'){
@@ -27,6 +27,6 @@ const AIPMember=(()=>{
  async function requireStudent(){await refresh();if(session.student)return true;const ok=await open('student');return ok&&session.student}
  async function topButton(){await refresh();if(session.student||session.admin){const kind=session.admin?'admin':'student';if(!confirm('Oturum kapatılsın mı?'))return;await api('logout',{type:kind});await refresh();if(typeof route==='function')route('home');}else await open('student')}
  async function adminPage(){await refresh();if(!session.admin)return;location.hash='kitap-sinavlari-yonetim';if(typeof route==='function')route('books')}
- document.addEventListener('DOMContentLoaded',()=>{refresh();$('aip-member-button')?.addEventListener('click',topButton);$('aip-admin-link')?.addEventListener('click',adminPage)});
+ document.addEventListener('DOMContentLoaded',()=>{refresh();$('aip-member-button')?.addEventListener('click',topButton);$('aip-admin-link')?.addEventListener('click',adminPage);$('aip-development-link')?.addEventListener('click',()=>window.AIPDevelopment?.open())});
  return {refresh,requireStudent,open,adminPage};
 })();

@@ -804,6 +804,39 @@ async function handler_admin_brain_delete_POST(req){if(!sameOrigin(req))return e
 
 async function handler_admin_brain_settings_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{requireAdmin(req);const b=await data(req,300);if(typeof b.visible!=='boolean'||![5,10].includes(b.limit))return error('Sıralama ayarları geçersiz.',400);await redis('SET',BRAIN_PUBLIC,JSON.stringify({visible:b.visible,limit:b.limit}));return out({ok:true})}catch(e){return respondError(e)}}
 
+
+// V14.9: integrated student development portfolio. No student ID supplied by a
+// student is ever trusted. All underlying results remain private to the owner.
+const DEV_LIMIT_GAME=2000,DEV_LIMIT_BRAIN=5000;
+function devParsed(raw){return (raw||[]).flatMap(x=>{try{const v=JSON.parse(x);return v&&typeof v==='object'?[v]:[]}catch{return []}})}
+async function developmentData(sub){
+ const [examRows,gameRaw,brainRaw,books]=await Promise.all([
+  ownStudentRecords(sub),redis('LRANGE',GAME_RESULTS,0,DEV_LIMIT_GAME-1),redis('LRANGE',BRAIN_RESULTS,0,DEV_LIMIT_BRAIN-1),getBooks()
+ ]);
+ const bookNames=Object.fromEntries(books.map(b=>[b.id,b.title]));
+ const selectedExams=examRows.slice(0,100);
+ const examRaw=selectedExams.length?await redis('MGET',...selectedExams.map(r=>keys.resultDetail(r.id))):[];
+ const details=examRaw.flatMap(x=>{try{const v=JSON.parse(x);return v?.result?.studentId===sub&&Array.isArray(v.questions)?[v]:[]}catch{return []}});
+ const skills=studentSkillSummary(details);
+ const exams=examRows.map(r=>({id:r.id,title:bookNames[r.bookId]||'Kitap sınavı',date:r.created,score:r.score,correct:r.correct,total:r.total,elapsedSeconds:r.elapsedSeconds}));
+ const gameNames=Object.fromEntries(GAMES.map(g=>[g.id,g.title||g.name||g.id]));
+ const games=devParsed(gameRaw).filter(r=>r.studentId===sub).map(r=>({id:r.id,gameId:r.gameId,name:gameNames[r.gameId]||r.gameId,score:r.score,seconds:r.elapsedSeconds,date:r.created})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const brains=devParsed(brainRaw).filter(r=>r.studentId===sub).map(r=>({id:r.id,gameId:r.gameId,name:BRAIN_TYPES[r.gameId]||r.gameId,level:r.level,shape:r.shape||null,outcome:r.outcome,seconds:r.seconds,date:r.created})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const educational=Object.values(games.reduce((m,r)=>{const row=m[r.gameId]||(m[r.gameId]={gameId:r.gameId,name:r.name,plays:0,bestScore:0,bestSeconds:null,lastDate:null});row.plays++;if(r.score>row.bestScore||r.score===row.bestScore&&(row.bestSeconds===null||r.seconds<row.bestSeconds)){row.bestScore=r.score;row.bestSeconds=r.seconds}row.lastDate ||=r.date;return m},{})).sort((a,b)=>b.plays-a.plays);
+ const bAgg=new Map();for(const r of brains){const k=[r.gameId,r.level,r.shape||''].join('|');if(!bAgg.has(k))bAgg.set(k,{gameId:r.gameId,name:r.name,level:r.level,shape:r.shape,plays:0,wins:0,losses:0,draws:0,bestSeconds:null});const g=bAgg.get(k);g.plays++;if(r.outcome==='win')g.wins++;if(r.outcome==='loss')g.losses++;if(r.outcome==='draw')g.draws++;if(r.outcome==='complete'&&Number.isFinite(r.seconds)&&r.seconds>0)g.bestSeconds=g.bestSeconds===null?r.seconds:Math.min(g.bestSeconds,r.seconds)}
+ const average=exams.length?Math.round(exams.reduce((v,r)=>v+(Number(r.score)||0),0)/exams.length):null;
+ const label=(await studentLabels([sub]))[sub];
+ return {studentName:label?.name||'',summary:{exams:exams.length,books:new Set(examRows.map(x=>x.bookId)).size,averageScore:average,educationalPlays:games.length,brainPlays:brains.length,analyzedExams:details.length},skills,exams:exams.slice(0,100),educational,brain:[...bAgg.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr')||a.level.localeCompare(b.level)),recentGames:games.slice(0,20),recentBrain:brains.slice(0,20),limits:{exams:examRows.length===200,educational:gameRaw.length===DEV_LIMIT_GAME,brain:brainRaw.length===DEV_LIMIT_BRAIN,skillExamSample:100},verification:'Oyun sonuçları tarayıcıdan bildirildiği için bağımsız olarak doğrulanmış yarışma sonuçları değildir.'};
+}
+async function handler_student_development_GET(req){try{const sub=await requireStudent(req);return out(await developmentData(sub))}catch(e){return respondError(e)}}
+async function handler_admin_development_students_GET(req){try{
+ requireAdmin(req);
+ const [examRaw,gameRaw,brainRaw]=await Promise.all([redis('LRANGE',keys.resultList,0,1999),redis('LRANGE',GAME_RESULTS,0,1999),redis('LRANGE',BRAIN_RESULTS,0,4999)]);
+ const subs=[...new Set([...devParsed(examRaw),...devParsed(gameRaw),...devParsed(brainRaw)].map(r=>r.studentId).filter(v=>typeof v==='string'&&v.length>=8&&v.length<=200))];
+ const labels=await studentLabels(subs);return out({students:subs.map(studentId=>({studentId,name:labels[studentId]?.name||'',ref:studentId.slice(0,12)})).sort((a,b)=>(a.name||a.ref).localeCompare(b.name||b.ref,'tr')),limited:true});
+}catch(e){return respondError(e)}}
+async function handler_admin_development_GET(req){try{requireAdmin(req);const sub=String(new URL(req.url).searchParams.get('studentId')||'');if(sub.length<8||sub.length>200)return error('Öğrenci seçiniz.',400);return out(await developmentData(sub))}catch(e){return respondError(e)}}
+
 const handlers = {
   'login': {'GET': handler_login_GET, 'POST': handler_login_POST},
   'logout': {'POST': handler_logout_POST},
@@ -812,6 +845,9 @@ const handlers = {
   'start': {'POST': handler_start_POST},
   'submit': {'POST': handler_submit_POST},
   'student-history': {'GET': handler_student_history_GET},
+  'student-development': {'GET': handler_student_development_GET},
+  'admin-development-students': {'GET': handler_admin_development_students_GET},
+  'admin-development': {'GET': handler_admin_development_GET},
   'student-detail': {'GET': handler_student_detail_GET},
   'admin-login': {'POST': handler_admin_login_POST},
   'admin-create': {'POST': handler_admin_create_POST},
