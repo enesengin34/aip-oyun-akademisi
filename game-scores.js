@@ -2,7 +2,7 @@
 const AIPGameScores=(()=>{
 let current=null;
 const api=async(action,body,query='')=>{const u='/api/books?action='+encodeURIComponent(action)+query;const r=await fetch(u,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});const j=await r.json();if(!r.ok)throw Error(j.error||'Oturum hatası');return j};
-async function ensure(){let s=await api('session');if(s.student)return true;
+async function ensure(){if(typeof AIPMember!=='undefined')return AIPMember.requireStudent();let s=await api('session');if(s.student)return true;
 const code=window.prompt('Oyun performansınızın kaydedilmesi için Kitap Arkadaşım 8 karakterli öğrenci kodunuzu girin.');if(code===null)return false;
 if(!/^[A-Za-z0-9]{8}$/.test(code.trim())){alert('8 karakterli öğrenci kodu giriniz.');return false}
 try{await api('login',{code:code.trim()});return true}catch(e){alert('Giriş yapılamadı: '+e.message);return false}}

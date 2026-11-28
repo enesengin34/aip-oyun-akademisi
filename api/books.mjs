@@ -786,6 +786,22 @@ async function handler_brain_board_GET(req){try{
  return out({visible:true,limit:settings.limit,rows:rows.map((r,i)=>({rank:i+1,name:publicStudentInitials(labels[r.studentId]?.name),seconds:r.seconds,wins:r.wins||0,losses:r.losses||0,draws:r.draws||0}))});
 }catch(e){return respondError(e)}}
 async function handler_admin_brain_performance_GET(req){try{requireAdmin(req);const results=await brainAll();return out({results,studentLabels:await studentLabels(results.map(r=>r.studentId)),settings:await brainSettings(),games:BRAIN_TYPES,limited:true})}catch(e){return respondError(e)}}
+// V14.8: delete exactly one brain result; admin-only, audited, no bulk deletion.
+async function handler_admin_brain_delete_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
+ requireAdmin(req);
+ const b=await data(req,600),id=String(b.id||'');
+ if(!/^[a-f0-9-]{36}$/.test(id))return error('Kayıt kimliği geçersiz.',400);
+ const rows=await redis('LRANGE',BRAIN_RESULTS,0,4999);
+ const exact=rows.find(raw=>{try{return JSON.parse(raw).id===id}catch{return false}});
+ if(!exact)return error('Kayıt bulunamadı veya daha önce silinmiş.',404);
+ const entry=JSON.parse(exact);
+ // Audit before deletion; if audit fails, leave the score intact.
+ await redis('LPUSH','aip:brain:v148:deletion-audit',JSON.stringify({id,studentId:entry.studentId,gameId:entry.gameId,level:entry.level,shape:entry.shape,seconds:entry.seconds,created:entry.created,deletedAt:new Date().toISOString(),reason:String(b.reason||'Yönetici silme işlemi').slice(0,200)}));
+ const removed=await redis('LREM',BRAIN_RESULTS,1,exact);
+ if(Number(removed)!==1)return error('Kayıt başka bir işlem tarafından değiştirilmiş olabilir.',409);
+ return out({ok:true,id});
+ }catch(e){return respondError(e)}}
+
 async function handler_admin_brain_settings_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{requireAdmin(req);const b=await data(req,300);if(typeof b.visible!=='boolean'||![5,10].includes(b.limit))return error('Sıralama ayarları geçersiz.',400);await redis('SET',BRAIN_PUBLIC,JSON.stringify({visible:b.visible,limit:b.limit}));return out({ok:true})}catch(e){return respondError(e)}}
 
 const handlers = {
@@ -825,6 +841,7 @@ const handlers = {
   'brain-board': {'GET': handler_brain_board_GET},
   'admin-brain-performance': {'GET': handler_admin_brain_performance_GET},
   'admin-brain-settings': {'POST': handler_admin_brain_settings_POST},
+  'admin-brain-delete': {'POST': handler_admin_brain_delete_POST},
   'game-begin': {'POST': handler_game_begin_POST},
   'game-complete': {'POST': handler_game_complete_POST},
   'game-board': {'GET': handler_game_board_GET},

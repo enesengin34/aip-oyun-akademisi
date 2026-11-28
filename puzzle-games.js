@@ -35,13 +35,13 @@ const PuzzleGames=(()=>{
     document.getElementById('sudoku-setup-back').onclick=()=>Brain.list();
     document.getElementById('sudoku-start-form').onsubmit=e=>{e.preventDefault();const a=e.currentTarget.elements;initSudoku(+a.n.value,a.difficulty.value)};
   }
-  function initSudoku(n=4,difficulty='normal'){
-    clearPuzzleTimer();if(typeof AIPBrainScores!=='undefined')AIPBrainScores.beginSudoku(n,difficulty);const answer=sudokuSolution(n),board=answer.map(row=>row.slice());
+  async function initSudoku(n=4,difficulty='normal'){
+    clearPuzzleTimer();const answer=sudokuSolution(n),board=answer.map(row=>row.slice());
     const ratio={kolay:.62,normal:.48,zor:.36}[difficulty]||.48;
     const target=Math.max(n===4?5:n===6?13:24,Math.round(n*n*ratio));
     let slots=shuffle(Array.from({length:n*n},(_,i)=>i));
     for(const i of slots){if(board.flat().filter(Boolean).length<=target)break;let r=Math.floor(i/n),c=i%n,bak=board[r][c];board[r][c]=0;if(countSolutions(board)>1)board[r][c]=bak;}
-    state={n,answer,givens:board.map(row=>row.map(Boolean)),b:board,sel:null,difficulty,elapsed:0,completed:false,hintsUsed:false};drawSudoku();beginPuzzleTimer();
+    state={n,answer,givens:board.map(row=>row.map(Boolean)),b:board,sel:null,difficulty,elapsed:0,completed:false,hintsUsed:false};if(typeof AIPBrainScores!=='undefined'&&!await AIPBrainScores.beginSudoku(n,difficulty)){sudokuSetup();status('');alert('Sudoku başlatılamadı. Girişinizi ve bağlantıyı kontrol edip tekrar deneyin.');return;}drawSudoku();beginPuzzleTimer();
   }
   function drawSudoku(){let s=state,n=s.n,bh=n===6?2:n===9?3:2,bw=n/bh;
     let board=s.b.map((row,r)=>row.map((v,c)=>{const thickLeft=c%bw===0?'border-left:3px solid #111827;':'';const thickTop=r%bh===0?'border-top:3px solid #111827;':'';return `<button class="puz-sudoku-cell ${s.givens[r][c]?'given':''} ${s.sel?.[0]===r&&s.sel?.[1]===c?'sel':''}" style="${thickLeft}${thickTop}" data-r="${r}" data-c="${c}" ${s.givens[r][c]||s.completed?'disabled':''}>${v||''}</button>`}).join('')).join('');
