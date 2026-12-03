@@ -130,3 +130,41 @@ main{max-width:1310px;padding:34px 18px 80px;min-height:70vh}.v12-home{display:g
 .aip-member-overlay{position:fixed;inset:0;background:rgba(9,24,48,.72);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px}
 .aip-member-dialog{position:relative;width:min(100%,425px);background:#fff;color:#142748;border-radius:20px;padding:28px;box-shadow:0 20px 60px #0004}
 .aip-member-dialog h2{margin:0 0 12px}.aip-member-dialog label{display:block;font-weight:700;margin:14px 0 7px}.aip-member-dialog input{width:100%;padding:12px;border:1px solid #9cacc6;border-radius:9px;font:inherit;box-sizing:border-box}.aip-member-dialog form button{margin-top:15px;width:100%}.aip-member-switch{display:flex;gap:8px;margin:15px 0}.aip-member-switch button{flex:1;border:1px solid #9cacc6;background:#eef2ff;border-radius:9px;padding:11px;cursor:pointer}.aip-member-switch .active{background:#1d4ed8;color:white}.aip-member-close{position:absolute;right:14px;top:12px;background:transparent;border:0;font-size:20px;cursor:pointer}#aip-member-notice{color:#a91d2d;min-height:1.3em}
+
+/* V14.9.3 — compact responsive navigation; existing game / admin routing is unchanged */
+.aip-header{z-index:120;overflow:visible}
+.aip-header-inner{min-height:76px;gap:18px;flex-wrap:nowrap}
+.aip-header .v12-brand{min-width:230px}
+.aip-header .v12-brand strong{font-size:17px}
+.aip-header .v12-brand small{font-size:8px;display:block}
+.aip-header .aip-primary-navigation{display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 auto;min-width:0;flex-wrap:nowrap;width:auto;overflow:visible}
+.aip-header .aip-primary-navigation>button,.aip-header .aip-nav-dropdown>summary{border:0;border-radius:11px;background:transparent;color:#4a5875;font-size:13px;font-weight:900;padding:12px 13px;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px;list-style:none}
+.aip-header .aip-nav-dropdown>summary::-webkit-details-marker{display:none}
+.aip-header .aip-primary-navigation>button:hover,.aip-header .aip-primary-navigation>button.active,.aip-header .aip-nav-dropdown>summary:hover,.aip-header .aip-nav-dropdown[open]>summary,.aip-header .aip-nav-dropdown.is-active>summary{background:#eef3ff;color:#244cbb}
+.aip-header .aip-nav-dropdown{position:relative}
+.aip-header .aip-nav-submenu{position:absolute;top:calc(100% + 8px);left:0;min-width:205px;padding:7px;background:#fff;border:1px solid #dee7f4;box-shadow:0 18px 35px #12224820;border-radius:15px;display:grid;z-index:140;gap:3px}
+.aip-header .aip-nav-submenu button{display:block;text-align:left;border:0;border-radius:9px;padding:11px 12px;color:#3b4b6a;background:transparent;white-space:nowrap;font-size:13px;font-weight:800}
+.aip-header .aip-nav-submenu button:hover,.aip-header .aip-nav-submenu button.active{background:#eef3ff;color:#244cbb}
+.aip-desktop-account{position:relative;flex:0 0 auto}
+.aip-header .aip-account-toggle{display:block!important;white-space:nowrap;font-size:12px;padding:12px 15px}
+.aip-account-menu{position:absolute;right:0;top:calc(100% + 12px);z-index:145;width:250px;border-radius:15px;background:#fff;border:1px solid #dce5f2;box-shadow:0 20px 40px #12224824;padding:7px}
+.aip-account-menu button{display:block;width:100%;text-align:left;padding:12px 13px;border:0;border-radius:10px;background:transparent;color:#1c3157;font-size:13px;font-weight:900}
+.aip-account-menu button:hover{background:#edf3fe}
+.aip-mobile-toggle,.aip-mobile-account{display:none}
+@media(max-width:1120px){
+ .aip-header .aip-header-inner{min-height:70px;justify-content:space-between;flex-wrap:nowrap;padding:9px 0;gap:10px}
+ .aip-header .v12-brand{min-width:0;flex:1 1 auto}
+ .aip-header .aip-desktop-account{display:none}
+ .aip-mobile-toggle{display:flex;gap:7px;align-items:center;justify-content:center;background:#f9ba45;color:#172747;border:0;border-radius:12px;padding:11px 14px;font-weight:900;flex-shrink:0}
+ .aip-header .aip-primary-navigation{display:none;position:absolute;top:100%;left:12px;right:12px;z-index:140;background:#fff;border:1px solid #e0e7f3;border-radius:18px;box-shadow:0 22px 38px #14254b25;padding:12px;max-height:calc(100dvh - 90px);overflow-y:auto;width:auto;min-width:0;flex-direction:column;align-items:stretch;gap:5px}
+ .aip-header .aip-primary-navigation.is-open{display:flex}
+ .aip-header .aip-primary-navigation>button,.aip-header .aip-nav-dropdown>summary{width:100%;padding:14px;text-align:left;justify-content:space-between;font-size:14px}
+ .aip-header .aip-nav-dropdown{width:100%}
+ .aip-header .aip-nav-submenu{position:static;min-width:0;box-shadow:none;border:0;border-left:2px solid #dce6f8;margin:3px 0 6px 15px;padding:3px 0 3px 9px;border-radius:0;display:grid}
+ .aip-header .aip-nav-submenu button{font-size:14px;padding:12px}
+ .aip-mobile-account{display:grid;border-top:1px solid #e4eaf4;padding:12px 2px 3px;margin-top:5px;gap:3px}
+ .aip-mobile-account-title{font-size:12px;color:#64748b;font-weight:900;padding:0 12px 7px}
+ .aip-mobile-account button{display:block;width:100%;text-align:left;background:#fff3d8;color:#182a51;font-weight:900;padding:13px;border:0;border-radius:10px}
+ .aip-mobile-account button:hover{background:#ffe6ab}
+}
+@media(max-width:600px){.aip-header .v12-brand strong{font-size:15px}.aip-header .v12-brand small{font-size:7px}.aip-header .v12-brand .school-logo{width:40px;height:40px}.aip-mobile-toggle{font-size:12px;padding:10px}}
