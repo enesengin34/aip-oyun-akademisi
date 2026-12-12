@@ -7,7 +7,7 @@ const AIPAtlas=(()=>{
  const continentNames={'Europe':'Avrupa','Asia':'Asya','Africa':'Afrika','North America':'Kuzey Amerika','South America':'Güney Amerika','Oceania':'Okyanusya'};
  const regions={world:'Dünya Geneli',Europe:'Avrupa',Asia:'Asya',Africa:'Afrika','North America':'Kuzey Amerika','South America':'Güney Amerika',Oceania:'Okyanusya'};
  const continentBox={world:[0,0,1000,520],Europe:[430,65,210,185],Asia:[495,42,490,295],Africa:[415,210,280,250],'North America':[0,35,350,275],'South America':[260,255,240,260],Oceania:[750,285,245,210]};
- let geo=null,data=null,loading=null,state=null,viewBox=[0,0,1000,520],mapNode=null,raf=null;
+ let geo=null,data=null,facts=null,loading=null,state=null,viewBox=[0,0,1000,520],mapNode=null,raf=null;
  const proj=([lon,lat])=>[(lon+180)*1000/360,(85-Math.max(-85,Math.min(85,lat)))*520/170];
  const parts=geom=>geom.type==='Polygon'?[geom.coordinates]:geom.type==='MultiPolygon'?geom.coordinates:[];
  const path=geom=>parts(geom).map(p=>p.map(r=>r.map((pt,i)=>{const [x,y]=proj(pt);return (i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}).join('')+'Z').join('')).join('');
@@ -15,23 +15,86 @@ const AIPAtlas=(()=>{
  const nameOf=f=>data.countries.find(c=>c.iso3===f.properties.iso3)?.name||f.properties.name;
  const filteredCountries=()=>data.countries.filter(c=>{const f=geo.features.find(x=>x.properties.iso3===c.iso3);return f&&(state.region==='world'||f.properties.continent===state.region)});
  const eligible=()=>state.mode==='countries'||['capitals','flags','continents'].includes(state.mode)?filteredCountries(): (data.places[state.mode]||[]).filter(p=>state.region==='world'||p.continent===regions[state.region]);
+ // Flag glyphs become two-letter codes on Windows without a color emoji font.
+ // Render a real flag image (country-code URL); keep text visible only if both image services fail.
+ const flagMarkup=iso=>{const code=String(iso||'').trim().toLowerCase();if(!/^[a-z]{2}$/.test(code))return '<span>Bayrak bilgisi bulunamadı</span>';
+   return `<img class="atlas-flag-image" src="https://flagcdn.com/w320/${code}.png" alt="Bayrak görseli" decoding="async" referrerpolicy="no-referrer" data-atlas-flag-code="${code}"><span class="atlas-flag-fallback" hidden>Bayrak yüklenemedi. İnternet bağlantısını kontrol edin.</span>`;
+ };
  const regionOptions=()=>Object.entries(regions).map(([id,n])=>`<option value="${id}">${n}</option>`).join('');
- async function load(){if(data&&geo)return;if(!loading)loading=Promise.all([fetch('atlas-data/world.geojson').then(r=>{if(!r.ok)throw Error('Dünya haritası indirilemedi.');return r.json()}),fetch('atlas-data/atlas-questions.json').then(r=>{if(!r.ok)throw Error('Soru bankası yüklenemedi.');return r.json()})]).then(([g,q])=>{geo=g;data=q});return loading}
- function startPage(){state={mode:'countries',region:'world',level:'normal',count:10,at:0,correct:0,answers:[],seconds:0,ticket:null,done:false};landing()}
- function landing(){root().innerHTML=`<div class="atlas-app"><section class="atlas-hero"><div><span class="atlas-eyebrow">🌍 AİP OYUN AKADEMİSİ</span><h1>🗺️ AİP Dünya Atlası</h1><p>Haritayı keşfet, dünyanın coğrafyasını öğren ve bilgini yarışmada göster!</p></div><button class="atlas-secondary" id="atlas-back">← Ana Sayfa</button></section><div class="atlas-panel"><h2>Bir kategori seç</h2><div class="atlas-categories">${Object.entries(modes).map(([k,v])=>`<button type="button" data-atlas-mode="${k}" class="atlas-cat ${state.mode===k?'selected':''}"><span>${v[0]}</span><b>${v[1]}</b></button>`).join('')}</div><div class="atlas-config"><label>Coğrafi kapsam<select id="atlas-region">${regionOptions()}</select></label><label>Zorluk<select id="atlas-level"><option value="easy">Kolay</option><option selected value="normal">Orta</option><option value="hard">Zor</option></select></label><label>Soru sayısı<select id="atlas-count"><option value="10">10 soru</option><option value="20">20 soru</option><option value="25">25 soru</option></select></label></div><p id="atlas-availability" class="atlas-muted"></p><div class="atlas-actions"><button class="atlas-primary" id="atlas-play">▶ Yarışmaya Başla</button><button class="atlas-secondary" id="atlas-learn">🔎 Öğrenme Modu</button></div><p class="atlas-note">Yarışmada öğrenci hesabı gerekir. Öğrenme modunda puan kaydedilmez. Harita veri kaynağı: Natural Earth (kamu malı).</p></div><section id="atlas-admin" class="atlas-panel" hidden></section></div>`;
- root().querySelector('#atlas-back').onclick=()=>route('home');root().querySelectorAll('[data-atlas-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.atlasMode;root().querySelectorAll('[data-atlas-mode]').forEach(c=>c.classList.toggle('selected',c===b));availability()});root().querySelector('#atlas-region').onchange=e=>{state.region=e.target.value;availability()};root().querySelector('#atlas-level').onchange=e=>{state.level=e.target.value;availability()};root().querySelector('#atlas-count').onchange=e=>{state.count=Number(e.target.value);availability()};root().querySelector('#atlas-play').onclick=()=>begin(false);root().querySelector('#atlas-learn').onclick=()=>begin(true);availability();loadAdmin()}
- function availability(){if(!data||!geo){const el=root().querySelector('#atlas-availability');if(el)el.textContent='Harita ve coğrafya bilgileri yükleniyor…';root().querySelector('#atlas-play').disabled=true;root().querySelector('#atlas-learn').disabled=true;return;}const pool=eligible(),el=root().querySelector('#atlas-availability');const available=pool.length>=4;el.textContent=available?`${pool.length} coğrafi bilgiyle çalışma yapılabilir. Aynı öğe gerektiğinde başka soruda tekrar çıkabilir.`:'Bu kategori ve bölgede henüz yeterli içerik yok. Dünya Geneli seçin.';root().querySelector('#atlas-play').disabled=!available;root().querySelector('#atlas-learn').disabled=!available}
+ async function load(){if(data&&geo)return;if(!loading)loading=Promise.all([fetch('atlas-data/world.geojson').then(r=>{if(!r.ok)throw Error('Dünya haritası indirilemedi.');return r.json()}),fetch('atlas-data/atlas-questions.json').then(r=>{if(!r.ok)throw Error('Soru bankası yüklenemedi.');return r.json()}),fetch('atlas-data/country-facts.json').then(r=>r.ok?r.json():{countries:{}}).catch(()=>({countries:{}}))]).then(([g,q,f])=>{geo=g;data=q;facts=f.countries||{}});return loading}
+ function startPage(){state={mode:null,region:'world',level:'normal',count:10,at:0,correct:0,answers:[],seconds:0,ticket:null,done:false};landing()}
+ function landing(){root().innerHTML=`<div class="atlas-app"><section class="atlas-hero"><div><span class="atlas-eyebrow">🌍 AİP OYUN AKADEMİSİ</span><h1>🗺️ AİP Dünya Atlası</h1><p>Haritayı keşfet, dünyanın coğrafyasını öğren ve bilgini yarışmada göster!</p></div><button class="atlas-secondary" id="atlas-back">← Ana Sayfa</button></section><div class="atlas-panel"><h2>Bir kategori seç</h2><div class="atlas-categories">${Object.entries(modes).map(([k,v])=>`<button type="button" data-atlas-mode="${k}" class="atlas-cat ${state.mode===k?'selected':''}" aria-pressed="${state.mode===k}"><span>${v[0]}</span><b>${v[1]}</b></button>`).join('')}</div><div class="atlas-config"><label>Coğrafi kapsam<select id="atlas-region">${regionOptions()}</select></label><label>Zorluk<select id="atlas-level"><option value="easy">Kolay</option><option selected value="normal">Orta</option><option value="hard">Zor</option></select></label><label>Soru sayısı<select id="atlas-count"><option value="10">10 soru</option><option value="20">20 soru</option><option value="25">25 soru</option></select></label></div><p id="atlas-availability" class="atlas-muted"></p><div class="atlas-actions"><button class="atlas-primary" id="atlas-play">▶ Yarışmaya Başla</button><button class="atlas-secondary" id="atlas-learn">🔎 Öğrenme Modu</button></div><p class="atlas-note">Yarışmada öğrenci hesabı gerekir. Öğrenme modunda puan kaydedilmez. Harita veri kaynağı: Natural Earth (kamu malı).</p></div><section id="atlas-admin" class="atlas-panel" hidden></section></div>`;
+ root().querySelector('#atlas-back').onclick=()=>route('home');root().querySelectorAll('[data-atlas-mode]').forEach(b=>b.onclick=()=>{state.mode=state.mode===b.dataset.atlasMode?null:b.dataset.atlasMode;root().querySelectorAll('[data-atlas-mode]').forEach(c=>{c.classList.toggle('selected',c.dataset.atlasMode===state.mode);c.setAttribute('aria-pressed',String(c.dataset.atlasMode===state.mode));});availability()});root().querySelector('#atlas-region').onchange=e=>{state.region=e.target.value;availability()};root().querySelector('#atlas-level').onchange=e=>{state.level=e.target.value;availability()};root().querySelector('#atlas-count').onchange=e=>{state.count=Number(e.target.value);availability()};root().querySelector('#atlas-play').onclick=()=>begin(false);root().querySelector('#atlas-learn').onclick=()=>begin(true);availability();loadAdmin()}
+ function availability(){
+  const el=root().querySelector('#atlas-availability'),play=root().querySelector('#atlas-play'),learn=root().querySelector('#atlas-learn');
+  if(!data||!geo){el.textContent='Harita ve coğrafya bilgileri yükleniyor…';play.disabled=true;learn.disabled=true;return;}
+  learn.disabled=false;
+  if(!state.mode){el.textContent='Yarışma için bir kategori seçin. Öğrenme Modu, kategori seçmeden de kullanılabilir.';play.disabled=true;return;}
+  const pool=eligible(),available=pool.length>=4;
+  el.textContent=available?`${pool.length} coğrafi bilgiyle çalışma yapılabilir. Aynı öğe gerektiğinde başka soruda tekrar çıkabilir.`:'Bu kategori ve bölgede henüz yeterli içerik yok. Dünya Geneli seçin.';
+  play.disabled=!available;
+ }
  function makeQuestions(){let pool=eligible();if(state.level==='easy')pool=pool.slice(0,Math.max(4,Math.ceil(pool.length*.55)));if(state.level==='normal')pool=pool.slice(0,Math.max(4,Math.ceil(pool.length*.85)));pool=shuffle(pool);const questions=[];for(let i=0;i<state.count;i++)questions.push(pool[i%pool.length]);return questions}
  const api=async(action,body,query='')=>{const r=await fetch('/api/books?action='+encodeURIComponent(action)+query,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});const j=await r.json();if(!r.ok)throw Error(j.error||'Bağlantı sorunu');return j};
- async function begin(learn){try{await load();if(!learn){if(!await AIPMember.requireStudent())return;const r=await api('atlas-begin',{mode:state.mode,level:state.level,region:state.region,count:state.count});state.ticket=r.ticket;}state.learn=learn;state.questions=makeQuestions();state.at=0;state.correct=0;state.answers=[];state.started=performance.now();state.done=false;renderQuestion()}catch(err){alert('Atlas başlatılamadı: '+err.message)}}
+ async function begin(learn){try{await load();if(learn&&!state.mode)state.mode='countries';if(!learn){if(!await AIPMember.requireStudent())return;const r=await api('atlas-begin',{mode:state.mode,level:state.level,region:state.region,count:state.count});state.ticket=r.ticket;}state.learn=learn;state.questions=makeQuestions();state.at=0;state.correct=0;state.answers=[];state.started=learn?null:performance.now();state.done=false;renderQuestion()}catch(err){alert('Atlas başlatılamadı: '+err.message)}}
  function mapSvg(){return `<div class="atlas-map-viewport"><svg id="atlas-map" aria-label="Etkileşimli dünya haritası" viewBox="${viewBox.join(' ')}" role="img" xmlns="http://www.w3.org/2000/svg"><rect width="1000" height="520" fill="#c2edf5"/><g>${geo.features.map(f=>`<path data-iso="${esc(f.properties.iso3)}" class="atlas-land" d="${path(f.geometry)}"/>`).join('')}</g><g id="atlas-marker"></g></svg><div class="atlas-map-controls"><button type="button" id="atlas-plus" aria-label="Haritayı yakınlaştır">＋</button><button type="button" id="atlas-minus" aria-label="Haritayı uzaklaştır">−</button><button type="button" id="atlas-reset" aria-label="Haritayı sıfırla">⌖</button></div></div>`}
  function fitRegion(){viewBox=[...(continentBox[state.region]||continentBox.world)]}
- function mapSetup(){mapNode=root().querySelector('#atlas-map');const land=mapNode.querySelectorAll('[data-iso]');land.forEach(p=>{if(state.mode==='countries'&&!state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();respond(p.dataset.iso)})}if(state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();const f=geo.features.find(x=>x.properties.iso3===p.dataset.iso);const c=data.countries.find(x=>x.iso3===p.dataset.iso);const extra=state.mode==='capitals'&&c?' · Başkent: '+c.capital:state.mode==='flags'&&c?' · Bayrak: '+String.fromCodePoint(...[...c.iso2].map(ch=>0x1f1e6+ch.charCodeAt(0)-65)):'';feedbackText('📍 '+nameOf(f)+' — '+(continentNames[f.properties.continent]||f.properties.continent)+extra,true)})}});
+ const num=v=>typeof v==='number'&&Number.isFinite(v)?new Intl.NumberFormat('tr-TR').format(v):'Bilgi bulunamadı';
+ const factCache=new Map();let factRequest=0;
+ async function countryCard(iso){
+  const f=geo.features.find(x=>x.properties.iso3===iso),c=data.countries.find(x=>x.iso3===iso),host=root().querySelector('#atlas-fact-card');
+  if(!host||!f)return;
+  const token=++factRequest,local=facts?.[iso]||{};
+  const title=c?.name||f.properties.name||iso,capital=c?.capital||'Bilgi bulunamadı';
+  const detail=(pop,status)=>`<h3>🌍 ${esc(title)}</h3><dl class="atlas-fact-grid"><dt>Ülke adı</dt><dd>${esc(title)}</dd><dt>Yüzölçümü</dt><dd>${local.areaKm2?num(local.areaKm2)+' km²':'Bilgi bulunamadı'}</dd><dt>Nüfus</dt><dd>${typeof pop==='number'?num(pop):'Güncel veri alınamadı'}</dd><dt>Başkenti</dt><dd>${esc(capital)}</dd><dt>Şehir / Eyalet Sayısı</dt><dd>${local.adminCount?esc(String(local.adminCount)+' '+local.adminType.toLocaleLowerCase('tr-TR')):'Doğrulanmış idari bölüm sayısı bulunamadı'}</dd></dl><p class="atlas-fact-source">${esc(status)} · Şehir sayısı ile il/eyalet sayısı aynı değildir; mümkün olduğunda birinci düzey idari bölüm gösterilir.</p>`;
+  host.hidden=false;
+  host.innerHTML=detail(factCache.has(iso)?factCache.get(iso):null,'Nüfus bilgisi yükleniyor');
+  host.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(factCache.has(iso)){host.innerHTML=detail(factCache.get(iso),'Nüfus: dış veri kaynağı');return;}
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),5500);
+  try{const code=(c?.iso2||iso).toLowerCase();const r=await fetch(`https://restcountries.com/v3.1/alpha/${encodeURIComponent(code)}?fields=population`,{signal:ctrl.signal});
+   if(!r.ok)throw Error('Nüfus servisine ulaşılamadı');const j=await r.json(),v=Array.isArray(j)?j[0]?.population:j.population;
+   if(typeof v!=='number'||v<=0)throw Error('Nüfus bulunamadı');factCache.set(iso,v);if(token===factRequest&&root().contains(host))host.innerHTML=detail(v,'Nüfus: REST Countries, anlık alınan tahmini değer');
+  }catch{
+   // Public World Bank indicator is a fallback when REST Countries is unavailable.
+   try{const code=(c?.iso2||iso).toUpperCase();const fallbackCtrl=new AbortController();const fallbackTimeout=setTimeout(()=>fallbackCtrl.abort(),5500);const rr=await fetch(`https://api.worldbank.org/v2/country/${encodeURIComponent(code)}/indicator/SP.POP.TOTL?format=json&mrv=1`,{signal:fallbackCtrl.signal}).finally(()=>clearTimeout(fallbackTimeout));
+    if(!rr.ok)throw Error('World Bank unreachable');const j=await rr.json(),point=Array.isArray(j)&&Array.isArray(j[1])?j[1].find(x=>typeof x.value==='number'):null;
+    if(!point)throw Error('World Bank value missing');factCache.set(iso,point.value);
+    if(token===factRequest&&root().contains(host))host.innerHTML=detail(point.value,`Nüfus: Dünya Bankası (${point.date} yılı)`);
+   }catch{if(token===factRequest&&root().contains(host))host.innerHTML=detail(null,'Nüfus kaynağına ulaşılamadı');}
+  }finally{clearTimeout(timeout)}
+ }
+ function mapSetup(){mapNode=root().querySelector('#atlas-map');const land=mapNode.querySelectorAll('[data-iso]');land.forEach(p=>{if(state.mode==='countries'&&!state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();respond(p.dataset.iso)})}if(state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();const f=geo.features.find(x=>x.properties.iso3===p.dataset.iso);const c=data.countries.find(x=>x.iso3===p.dataset.iso);countryCard(p.dataset.iso)})}});
  root().querySelector('#atlas-plus').onclick=()=>zoom(.72);root().querySelector('#atlas-minus').onclick=()=>zoom(1.38);root().querySelector('#atlas-reset').onclick=()=>{fitRegion();updateView()};
  mapNode.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.16:.86)},{passive:false});
- let start=null,dragMoved=false;mapNode.addEventListener('click',e=>{if(dragMoved){e.stopImmediatePropagation();e.preventDefault();dragMoved=false}},true);mapNode.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragMoved=false;start={x:e.clientX,y:e.clientY,box:[...viewBox]}});
- mapNode.addEventListener('pointermove',e=>{if(!start)return;if(Math.abs(e.clientX-start.x)+Math.abs(e.clientY-start.y)>9)dragMoved=true;const bb=mapNode.getBoundingClientRect();const dx=(e.clientX-start.x)/bb.width*start.box[2],dy=(e.clientY-start.y)/bb.height*start.box[3];viewBox[0]=Math.max(0,Math.min(1000-viewBox[2],start.box[0]-dx));viewBox[1]=Math.max(0,Math.min(520-viewBox[3],start.box[1]-dy));updateView()});
- window.addEventListener('pointerup',()=>{start=null},{once:true});
+ // A new release event is needed for EVERY drag, not only for the first one.
+ // Pointer capture makes dragging predictable outside the map; releasing always ends panning.
+ let start=null,dragMoved=false,suppressClick=false;
+ const stopDrag=e=>{if(!start)return;if(e&&e.pointerId!==undefined&&e.pointerId!==start.id)return;
+   const id=start.id;start=null;mapNode.classList.remove('atlas-dragging');
+   try{if(mapNode.hasPointerCapture(id))mapNode.releasePointerCapture(id)}catch(_){}
+   if(dragMoved)suppressClick=true;
+ };
+ mapNode.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}},true);
+ mapNode.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;
+   if(start)return;dragMoved=false;suppressClick=false;
+   start={id:e.pointerId,x:e.clientX,y:e.clientY,box:[...viewBox]};
+   try{mapNode.setPointerCapture(e.pointerId)}catch(_){}
+ });
+ mapNode.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;
+   const distance=Math.hypot(e.clientX-start.x,e.clientY-start.y);
+   if(!dragMoved&&distance<=7)return;
+   dragMoved=true;mapNode.classList.add('atlas-dragging');
+   const bb=mapNode.getBoundingClientRect();if(!bb.width||!bb.height)return;
+   const dx=(e.clientX-start.x)/bb.width*start.box[2],dy=(e.clientY-start.y)/bb.height*start.box[3];
+   viewBox[0]=Math.max(0,Math.min(1000-viewBox[2],start.box[0]-dx));
+   viewBox[1]=Math.max(0,Math.min(520-viewBox[3],start.box[1]-dy));updateView();
+ });
+ mapNode.addEventListener('pointerup',stopDrag);
+ mapNode.addEventListener('pointercancel',stopDrag);
+ mapNode.addEventListener('lostpointercapture',stopDrag);
+ // Window blur must not leave the map dragging after switching tabs.
+ const stopOnBlur=()=>stopDrag();window.addEventListener('blur',stopOnBlur,{once:true});
  }
  function updateView(){mapNode?.setAttribute('viewBox',viewBox.join(' '))}
  function zoom(f){const [x,y,w,h]=viewBox,nw=Math.max(70,Math.min(1000,w*f)),nh=Math.max(36,Math.min(520,h*f)),cx=x+w/2,cy=y+h/2;viewBox=[Math.max(0,Math.min(1000-nw,cx-nw/2)),Math.max(0,Math.min(520-nh,cy-nh/2)),nw,nh];updateView()}
@@ -44,10 +107,15 @@ const AIPAtlas=(()=>{
  const f=geo.features.find(f=>f.properties.iso3===q.iso3);if(f){const shape=mapNode.querySelector(`[data-iso="${q.iso3}"]`);shape?.classList.add('atlas-highlight')}
  }}
  function renderQuestion(){const q=state.questions[state.at];if(!q)return finish();fitRegion();const map=mapSvg();const choices=state.mode==='countries'?'':`<div class="atlas-choices">${options(q).map((v,i)=>`<button type="button" data-atlas-choice="${i}">${esc(v)}</button>`).join('')}</div>`;
- root().innerHTML=`<div class="atlas-app"><div class="atlas-play-head"><div><strong>${esc(modes[state.mode][0]+' '+modes[state.mode][1])}</strong><span>${state.learn?'Öğrenme modu':esc(regions[state.region])+' · '+esc(state.level==='easy'?'Kolay':state.level==='normal'?'Orta':'Zor')}</span></div><div class="atlas-score">${state.learn?'Keşif':`✅ ${state.correct} / ${state.at} doğru`} · ${state.learn?'':`${state.at+1}/${state.count} soru · `}<span id="atlas-time">00:00</span></div><button id="atlas-exit" class="atlas-secondary">✕ Çık</button></div><section class="atlas-game-panel"><h2>${esc(state.learn?'Haritada bir ülkeye veya işaretli coğrafya noktasına dokun':questionPrompt(q))}</h2>${state.mode==='flags'&&!state.learn?`<div class="atlas-flag" aria-label="Bayrak">${String.fromCodePoint(...[...q.iso2.toUpperCase()].map(c=>0x1f1e6+c.charCodeAt(0)-65))}</div>`:''}${map}${state.learn?'<p class="atlas-muted">Haritadaki ülkelere veya işaretlere dokunarak bilgi edin. Haritayı yakınlaştırıp sürükleyebilirsin.</p>':choices}<p id="atlas-feedback" class="atlas-feedback" aria-live="polite"></p><div class="atlas-actions"><button type="button" id="atlas-next" class="atlas-primary" hidden>Sonraki Soru →</button></div></section></div>`;
+ root().innerHTML=`<div class="atlas-app"><div class="atlas-play-head"><div><strong>${esc(state.learn?'🌍 Dünya Haritasını Keşfet':modes[state.mode][0]+' '+modes[state.mode][1])}</strong><span>${state.learn?'Öğrenme modu':esc(regions[state.region])+' · '+esc(state.level==='easy'?'Kolay':state.level==='normal'?'Orta':'Zor')}</span></div><div class="atlas-score">${state.learn?'🔎 Serbest keşif':`✅ ${state.correct} / ${state.at} doğru · ${state.at+1}/${state.count} soru · <span id="atlas-time">00:00</span>`}</div><button id="atlas-exit" class="atlas-secondary">✕ Çık</button></div><section class="atlas-game-panel"><h2>${esc(state.learn?'Haritada bir ülkeye veya işaretli coğrafya noktasına dokun':questionPrompt(q))}</h2>${state.mode==='flags'&&!state.learn?`<div class="atlas-flag" aria-label="Bayrak">${flagMarkup(q.iso2)}</div>`:''}${map}${state.learn?'<p class="atlas-muted">Herhangi bir ülkeye dokunarak bilgilerini görüntüleyin. Fiziki coğrafya kategorisinde işaretleri de keşfedebilirsiniz.</p><section id="atlas-fact-card" class="atlas-fact-card" hidden aria-live="polite"></section>':choices}<p id="atlas-feedback" class="atlas-feedback" aria-live="polite"></p><div class="atlas-actions"><button type="button" id="atlas-next" class="atlas-primary" hidden>Sonraki Soru →</button></div></section></div>`;
+ const flagImage=root().querySelector('.atlas-flag-image');
+ if(flagImage){flagImage.addEventListener('error',()=>{if(flagImage.dataset.fallback!=='1'){
+   flagImage.dataset.fallback='1';flagImage.src=`https://flagsapi.com/${flagImage.dataset.atlasFlagCode.toUpperCase()}/flat/64.png`;
+  }else{flagImage.hidden=true;const label=flagImage.nextElementSibling;if(label)label.hidden=false;}
+ });}
  mapSetup();marker(q);root().querySelector('#atlas-exit').onclick=()=>{if(confirm('Atlas oyunundan çıkılsın mı?')){stopClock();landing()}};
  const all=[...root().querySelectorAll('[data-atlas-choice]')];if(all.length){const values=optionsFromText(all);all.forEach((b,i)=>b.onclick=()=>respond(values[i]))}
- root().querySelector('#atlas-next').onclick=()=>{state.at++;renderQuestion()};startClock();}
+ root().querySelector('#atlas-next').onclick=()=>{state.at++;renderQuestion()};if(!state.learn)startClock();else stopClock();}
  const optionsFromText=nodes=>nodes.map(x=>x.textContent);
  function feedbackText(msg,ok){const x=root().querySelector('#atlas-feedback');if(x){x.textContent=msg;x.style.color=ok?'#047857':'#b91c1c'}}
  function respond(value){if(state.done||state.learn||state.answered)return;const q=state.questions[state.at],correct=correctValue(q),good=value===correct;state.answered=true;state.correct+=Number(good);state.answers.push({question:questionPrompt(q),given:state.mode==='countries'?(data.countries.find(c=>c.iso3===value)?.name||value):value,correct:state.mode==='countries'?q.name:correct,good});feedbackText(good?'✅ Doğru!':'❌ Doğru cevap: '+(state.mode==='countries'?q.name:correct),good);

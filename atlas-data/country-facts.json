@@ -1,0 +1,253 @@
+{
+  "source": "countryinfo historical reference areas; administrative counts are curated; dynamic population from REST Countries",
+  "countries": {
+    "TUR": {
+      "adminType": "İl",
+      "adminCount": 81
+    },
+    "DEU": {
+      "areaKm2": 357114,
+      "adminType": "Eyalet",
+      "adminCount": 16
+    },
+    "ITA": {
+      "areaKm2": 301336,
+      "adminType": "Bölge",
+      "adminCount": 20
+    },
+    "ESP": {
+      "areaKm2": 505992,
+      "adminType": "Özerk topluluk",
+      "adminCount": 17
+    },
+    "PRT": {
+      "areaKm2": 92090
+    },
+    "GBR": {
+      "areaKm2": 242900,
+      "adminType": "Kurucu ülke",
+      "adminCount": 4
+    },
+    "IRL": {
+      "areaKm2": 70273
+    },
+    "NLD": {
+      "areaKm2": 41850,
+      "adminType": "İl",
+      "adminCount": 12
+    },
+    "BEL": {
+      "areaKm2": 30528,
+      "adminType": "İl",
+      "adminCount": 10
+    },
+    "CHE": {
+      "areaKm2": 41284,
+      "adminType": "Kanton",
+      "adminCount": 26
+    },
+    "AUT": {
+      "areaKm2": 83871,
+      "adminType": "Eyalet",
+      "adminCount": 9
+    },
+    "POL": {
+      "areaKm2": 312679
+    },
+    "SVK": {
+      "areaKm2": 49037
+    },
+    "HUN": {
+      "areaKm2": 93028
+    },
+    "ROU": {
+      "areaKm2": 238391
+    },
+    "BGR": {
+      "areaKm2": 110879
+    },
+    "GRC": {
+      "areaKm2": 131990
+    },
+    "UKR": {
+      "areaKm2": 603700
+    },
+    "RUS": {
+      "areaKm2": 17124442
+    },
+    "SWE": {
+      "areaKm2": 450295
+    },
+    "FIN": {
+      "areaKm2": 338424
+    },
+    "DNK": {
+      "areaKm2": 43094
+    },
+    "ISL": {
+      "areaKm2": 103000
+    },
+    "HRV": {
+      "areaKm2": 56594,
+      "adminType": "İl ve Zagreb şehri",
+      "adminCount": 21
+    },
+    "SRB": {
+      "areaKm2": 49037
+    },
+    "ALB": {
+      "areaKm2": 28748
+    },
+    "USA": {
+      "areaKm2": 9629091,
+      "adminType": "Eyalet",
+      "adminCount": 50
+    },
+    "CAN": {
+      "areaKm2": 9984670,
+      "adminType": "Eyalet ve bölge",
+      "adminCount": 13
+    },
+    "MEX": {
+      "areaKm2": 1964375,
+      "adminType": "Eyalet ve Mexico City",
+      "adminCount": 32
+    },
+    "BRA": {
+      "areaKm2": 8515767,
+      "adminType": "Eyalet ve federal bölge",
+      "adminCount": 27
+    },
+    "ARG": {
+      "areaKm2": 2780400
+    },
+    "CHL": {
+      "areaKm2": 756102
+    },
+    "PER": {
+      "areaKm2": 1285216
+    },
+    "COL": {
+      "areaKm2": 1141748
+    },
+    "ECU": {
+      "areaKm2": 276841
+    },
+    "URY": {
+      "areaKm2": 181034
+    },
+    "PRY": {
+      "areaKm2": 406752
+    },
+    "CHN": {
+      "areaKm2": 9640011,
+      "adminType": "Eyalet düzeyindeki idari birim",
+      "adminCount": 34
+    },
+    "JPN": {
+      "areaKm2": 377930,
+      "adminType": "Prefektörlük",
+      "adminCount": 47
+    },
+    "KOR": {
+      "adminType": "Üst düzey idari bölüm",
+      "adminCount": 17
+    },
+    "IND": {
+      "areaKm2": 3287590,
+      "adminType": "Eyalet ve birlik toprağı",
+      "adminCount": 36
+    },
+    "PAK": {
+      "areaKm2": 881912
+    },
+    "BGD": {
+      "areaKm2": 147570
+    },
+    "NPL": {
+      "areaKm2": 147181
+    },
+    "THA": {
+      "areaKm2": 513120
+    },
+    "KHM": {
+      "areaKm2": 181035
+    },
+    "IDN": {
+      "areaKm2": 1904569
+    },
+    "MYS": {
+      "areaKm2": 330803
+    },
+    "PHL": {
+      "areaKm2": 342353
+    },
+    "SAU": {
+      "areaKm2": 2149690
+    },
+    "IRQ": {
+      "areaKm2": 438317
+    },
+    "JOR": {
+      "areaKm2": 89342
+    },
+    "EGY": {
+      "areaKm2": 1002450
+    },
+    "MAR": {
+      "areaKm2": 446550
+    },
+    "DZA": {
+      "areaKm2": 2381741
+    },
+    "TUN": {
+      "areaKm2": 163610
+    },
+    "LBY": {
+      "areaKm2": 1759540
+    },
+    "ZAF": {
+      "areaKm2": 1221037
+    },
+    "NGA": {
+      "areaKm2": 923768
+    },
+    "KEN": {
+      "areaKm2": 580367
+    },
+    "ETH": {
+      "areaKm2": 1104300
+    },
+    "GHA": {
+      "areaKm2": 238533
+    },
+    "SEN": {
+      "areaKm2": 196722
+    },
+    "UGA": {
+      "areaKm2": 241550
+    },
+    "MDG": {
+      "areaKm2": 587041
+    },
+    "AUS": {
+      "areaKm2": 7692024,
+      "adminType": "Eyalet ve bölge",
+      "adminCount": 8
+    },
+    "NZL": {
+      "areaKm2": 270467
+    },
+    "FJI": {
+      "areaKm2": 18272
+    },
+    "FRA": {
+      "areaKm2": 640679,
+      "adminType": "Bölge",
+      "adminCount": 18
+    },
+    "NOR": {
+      "areaKm2": 323802
+    }
+  }
+}
