@@ -39,29 +39,52 @@ const AIPAtlas=(()=>{
  async function begin(learn){try{await load();if(learn&&!state.mode)state.mode='countries';if(!learn){if(!await AIPMember.requireStudent())return;const r=await api('atlas-begin',{mode:state.mode,level:state.level,region:state.region,count:state.count});state.ticket=r.ticket;}state.learn=learn;state.questions=makeQuestions();state.at=0;state.correct=0;state.answers=[];state.started=learn?null:performance.now();state.done=false;renderQuestion()}catch(err){alert('Atlas başlatılamadı: '+err.message)}}
  function mapSvg(){return `<div class="atlas-map-viewport"><svg id="atlas-map" aria-label="Etkileşimli dünya haritası" viewBox="${viewBox.join(' ')}" role="img" xmlns="http://www.w3.org/2000/svg"><rect width="1000" height="520" fill="#c2edf5"/><g>${geo.features.map(f=>`<path data-iso="${esc(f.properties.iso3)}" class="atlas-land" d="${path(f.geometry)}"/>`).join('')}</g><g id="atlas-marker"></g></svg><div class="atlas-map-controls"><button type="button" id="atlas-plus" aria-label="Haritayı yakınlaştır">＋</button><button type="button" id="atlas-minus" aria-label="Haritayı uzaklaştır">−</button><button type="button" id="atlas-reset" aria-label="Haritayı sıfırla">⌖</button></div></div>`}
  function fitRegion(){viewBox=[...(continentBox[state.region]||continentBox.world)]}
- const num=v=>typeof v==='number'&&Number.isFinite(v)?new Intl.NumberFormat('tr-TR').format(v):'Bilgi bulunamadı';
+ const num=v=>typeof v==='number'&&Number.isFinite(v)?new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0}).format(v):'Bilgi bulunamadı';
  const factCache=new Map();let factRequest=0;
  async function countryCard(iso){
   const f=geo.features.find(x=>x.properties.iso3===iso),c=data.countries.find(x=>x.iso3===iso),host=root().querySelector('#atlas-fact-card');
   if(!host||!f)return;
-  const token=++factRequest,local=facts?.[iso]||{};
-  const title=c?.name||f.properties.name||iso,capital=c?.capital||'Bilgi bulunamadı';
-  const detail=(pop,status)=>`<h3>🌍 ${esc(title)}</h3><dl class="atlas-fact-grid"><dt>Ülke adı</dt><dd>${esc(title)}</dd><dt>Yüzölçümü</dt><dd>${local.areaKm2?num(local.areaKm2)+' km²':'Bilgi bulunamadı'}</dd><dt>Nüfus</dt><dd>${typeof pop==='number'?num(pop):'Güncel veri alınamadı'}</dd><dt>Başkenti</dt><dd>${esc(capital)}</dd><dt>Şehir / Eyalet Sayısı</dt><dd>${local.adminCount?esc(String(local.adminCount)+' '+local.adminType.toLocaleLowerCase('tr-TR')):'Doğrulanmış idari bölüm sayısı bulunamadı'}</dd></dl><p class="atlas-fact-source">${esc(status)} · Şehir sayısı ile il/eyalet sayısı aynı değildir; mümkün olduğunda birinci düzey idari bölüm gösterilir.</p>`;
+  const token=++factRequest,local=facts?.[iso]||{},previous=factCache.get(iso);
+  const title=c?.name||f.properties.name||iso;
+  const render=(remote={},note='Yerel başvuru verisi')=>{
+    const area=typeof remote.area==='number'&&remote.area>0?remote.area:local.areaKm2;
+    const cap=remote.capital||c?.capital||local.capital||null;
+    const pop=remote.population;
+    const admin=local.adminCount&&local.adminType?`${num(local.adminCount)} ${local.adminType}${local.adminSource==='historical'?' (arşiv bilgisi; güncelliği doğrulanmadı)':''}`:'Doğrulanmış idari bölüm sayısı bulunamadı';
+    const areaNote=!remote.area&&local.areaSource==='historical'?' (başvuru verisi)':'';
+    host.innerHTML=`<h3>🌍 ${esc(title)}</h3><dl class="atlas-fact-grid"><dt>Ülke adı</dt><dd>${esc(title)}</dd><dt>Yüzölçümü</dt><dd>${area?esc(num(area)+' km²'+areaNote):'Bilgi bulunamadı'}</dd><dt>Nüfus</dt><dd>${typeof pop==='number'&&pop>0?esc(num(pop)):'Güncel veri alınamadı'}</dd><dt>Başkenti</dt><dd>${cap?esc(Array.isArray(cap)?cap.join(', '):cap):'Bilgi bulunamadı'}</dd><dt>Şehir / Eyalet Sayısı</dt><dd>${esc(admin)}</dd></dl><p class="atlas-fact-source">${esc(note)} · İl, eyalet ve bölge kavramları ülkelere göre farklıdır. Arşiv idari birim sayıları güncel resmî sayılar değildir.</p>`;
+  };
   host.hidden=false;
-  host.innerHTML=detail(factCache.has(iso)?factCache.get(iso):null,'Nüfus bilgisi yükleniyor');
+  render(previous?.data||{},previous?.note||'Yerel başvuru verisi; çevrim içi güncel bilgi kontrol ediliyor…');
   host.scrollIntoView({block:'nearest',behavior:'smooth'});
-  if(factCache.has(iso)){host.innerHTML=detail(factCache.get(iso),'Nüfus: dış veri kaynağı');return;}
-  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),5500);
-  try{const code=(c?.iso2||iso).toLowerCase();const r=await fetch(`https://restcountries.com/v3.1/alpha/${encodeURIComponent(code)}?fields=population`,{signal:ctrl.signal});
-   if(!r.ok)throw Error('Nüfus servisine ulaşılamadı');const j=await r.json(),v=Array.isArray(j)?j[0]?.population:j.population;
-   if(typeof v!=='number'||v<=0)throw Error('Nüfus bulunamadı');factCache.set(iso,v);if(token===factRequest&&root().contains(host))host.innerHTML=detail(v,'Nüfus: REST Countries, anlık alınan tahmini değer');
+  if(previous)return;
+  const code=(c?.iso2||local.iso2||iso).toLowerCase();
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),6000);
+  try{
+    const r=await fetch(`https://restcountries.com/v3.1/alpha/${encodeURIComponent(code)}?fields=population,area,capital`,{signal:ctrl.signal});
+    if(!r.ok)throw Error('Ülke servisine ulaşılamadı');
+    const response=await r.json(),j=Array.isArray(response)?response[0]:response;
+    if(!j||typeof j!=='object')throw Error('Ülke verisi alınamadı');
+    const result={population:typeof j.population==='number'?j.population:null,area:typeof j.area==='number'?j.area:null,capital:Array.isArray(j.capital)?j.capital.filter(Boolean):null};
+    const record={data:result,note:'Çevrim içi REST Countries verisi; nüfusun referans yılı kaynağa bağlıdır'};
+    factCache.set(iso,record);
+    if(token===factRequest&&root().contains(host))render(record.data,record.note);
   }catch{
-   // Public World Bank indicator is a fallback when REST Countries is unavailable.
-   try{const code=(c?.iso2||iso).toUpperCase();const fallbackCtrl=new AbortController();const fallbackTimeout=setTimeout(()=>fallbackCtrl.abort(),5500);const rr=await fetch(`https://api.worldbank.org/v2/country/${encodeURIComponent(code)}/indicator/SP.POP.TOTL?format=json&mrv=1`,{signal:fallbackCtrl.signal}).finally(()=>clearTimeout(fallbackTimeout));
-    if(!rr.ok)throw Error('World Bank unreachable');const j=await rr.json(),point=Array.isArray(j)&&Array.isArray(j[1])?j[1].find(x=>typeof x.value==='number'):null;
-    if(!point)throw Error('World Bank value missing');factCache.set(iso,point.value);
-    if(token===factRequest&&root().contains(host))host.innerHTML=detail(point.value,`Nüfus: Dünya Bankası (${point.date} yılı)`);
-   }catch{if(token===factRequest&&root().contains(host))host.innerHTML=detail(null,'Nüfus kaynağına ulaşılamadı');}
+    // Only population is requested from the World Bank fallback; area/capital stay local.
+    try{
+      const backupCtrl=new AbortController(),backupTimeout=setTimeout(()=>backupCtrl.abort(),5500);
+      const rr=await fetch(`https://api.worldbank.org/v2/country/${encodeURIComponent(code.toUpperCase())}/indicator/SP.POP.TOTL?format=json&mrv=1`,{signal:backupCtrl.signal}).finally(()=>clearTimeout(backupTimeout));
+      if(!rr.ok)throw Error('World Bank unavailable');
+      const j=await rr.json(),point=Array.isArray(j)&&Array.isArray(j[1])?j[1].find(x=>typeof x.value==='number'):null;
+      if(!point)throw Error('World Bank no data');
+      const record={data:{population:point.value},note:`Nüfus: Dünya Bankası (${point.date} yılı); diğer alanlar yerel başvuru verisinden`};
+      factCache.set(iso,record);
+      if(token===factRequest&&root().contains(host))render(record.data,record.note);
+    }catch{
+      const record={data:{},note:'Çevrim içi veri kaynağına erişilemedi. Yüzölçümü ve başkent için yerel başvuru verisi kullanılıyor'};
+      factCache.set(iso,record);
+      if(token===factRequest&&root().contains(host))render(record.data,record.note);
+    }
   }finally{clearTimeout(timeout)}
  }
  function mapSetup(){mapNode=root().querySelector('#atlas-map');const land=mapNode.querySelectorAll('[data-iso]');land.forEach(p=>{if(state.mode==='countries'&&!state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();respond(p.dataset.iso)})}if(state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();const f=geo.features.find(x=>x.properties.iso3===p.dataset.iso);const c=data.countries.find(x=>x.iso3===p.dataset.iso);countryCard(p.dataset.iso)})}});

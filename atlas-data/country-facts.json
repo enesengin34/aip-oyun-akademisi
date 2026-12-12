@@ -1,254 +1,2253 @@
 {
-  "source": "countryinfo historical reference areas; administrative counts are curated; dynamic population from REST Countries",
+  "source": "CountryInfo bundled historical area/capital/admin list; curated admin counts preserved. Live REST Countries population/area/capital takes priority when available. Historical admin list is not guaranteed current.",
   "countries": {
-    "TUR": {
-      "adminType": "İl",
-      "adminCount": 81,
-      "areaKm2": 783562
+    "ABW": {
+      "areaKm2": 180,
+      "areaSource": "historical",
+      "capital": "Oranjestad",
+      "capitalSource": "historical",
+      "iso2": "AW",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
-    "DEU": {
-      "areaKm2": 357114,
-      "adminType": "Eyalet",
-      "adminCount": 16
+    "AFG": {
+      "areaKm2": 652230,
+      "areaSource": "historical",
+      "capital": "Kabul",
+      "capitalSource": "historical",
+      "iso2": "AF",
+      "adminCount": 30,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
-    "ITA": {
-      "areaKm2": 301336,
-      "adminType": "Bölge",
-      "adminCount": 20
+    "AGO": {
+      "areaKm2": 1246700,
+      "areaSource": "historical",
+      "capital": "Luanda",
+      "capitalSource": "historical",
+      "iso2": "AO",
+      "adminCount": 25,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
-    "ESP": {
-      "areaKm2": 505992,
-      "adminType": "Özerk topluluk",
-      "adminCount": 17
-    },
-    "PRT": {
-      "areaKm2": 92090
-    },
-    "GBR": {
-      "areaKm2": 242900,
-      "adminType": "Kurucu ülke",
-      "adminCount": 4
-    },
-    "IRL": {
-      "areaKm2": 70273
-    },
-    "NLD": {
-      "areaKm2": 41850,
-      "adminType": "İl",
-      "adminCount": 12
-    },
-    "BEL": {
-      "areaKm2": 30528,
-      "adminType": "İl",
-      "adminCount": 10
-    },
-    "CHE": {
-      "areaKm2": 41284,
-      "adminType": "Kanton",
-      "adminCount": 26
-    },
-    "AUT": {
-      "areaKm2": 83871,
-      "adminType": "Eyalet",
-      "adminCount": 9
-    },
-    "POL": {
-      "areaKm2": 312679
-    },
-    "SVK": {
-      "areaKm2": 49037
-    },
-    "HUN": {
-      "areaKm2": 93028
-    },
-    "ROU": {
-      "areaKm2": 238391
-    },
-    "BGR": {
-      "areaKm2": 110879
-    },
-    "GRC": {
-      "areaKm2": 131990
-    },
-    "UKR": {
-      "areaKm2": 603700
-    },
-    "RUS": {
-      "areaKm2": 17124442
-    },
-    "SWE": {
-      "areaKm2": 450295
-    },
-    "FIN": {
-      "areaKm2": 338424
-    },
-    "DNK": {
-      "areaKm2": 43094
-    },
-    "ISL": {
-      "areaKm2": 103000
-    },
-    "HRV": {
-      "areaKm2": 56594,
-      "adminType": "İl ve Zagreb şehri",
-      "adminCount": 21
-    },
-    "SRB": {
-      "areaKm2": 49037
+    "AIA": {
+      "areaKm2": 91,
+      "areaSource": "historical",
+      "capital": "The Valley",
+      "capitalSource": "historical",
+      "iso2": "AI",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
     "ALB": {
-      "areaKm2": 28748
+      "areaKm2": 28748,
+      "capital": "Tirana",
+      "capitalSource": "historical",
+      "iso2": "AL",
+      "adminCount": 37,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
-    "USA": {
-      "areaKm2": 9629091,
-      "adminType": "Eyalet",
-      "adminCount": 50
-    },
-    "CAN": {
-      "areaKm2": 9984670,
-      "adminType": "Eyalet ve bölge",
-      "adminCount": 13
-    },
-    "MEX": {
-      "areaKm2": 1964375,
-      "adminType": "Eyalet ve Mexico City",
-      "adminCount": 32
-    },
-    "BRA": {
-      "areaKm2": 8515767,
-      "adminType": "Eyalet ve federal bölge",
-      "adminCount": 27
+    "ARE": {
+      "areaKm2": 83600,
+      "areaSource": "historical",
+      "capital": "Abu Dhabi",
+      "capitalSource": "historical",
+      "iso2": "AE",
+      "adminCount": 7,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
     "ARG": {
-      "areaKm2": 2780400
+      "areaKm2": 2780400,
+      "capital": "Buenos Aires",
+      "capitalSource": "historical",
+      "iso2": "AR",
+      "adminCount": 25,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
-    "CHL": {
-      "areaKm2": 756102
+    "ARM": {
+      "areaKm2": 29743,
+      "areaSource": "historical",
+      "capital": "Yerevan",
+      "capitalSource": "historical",
+      "iso2": "AM",
+      "adminCount": 11,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
-    "PER": {
-      "areaKm2": 1285216
+    "ASM": {
+      "areaKm2": 199,
+      "areaSource": "historical",
+      "capital": "Pago Pago",
+      "capitalSource": "historical",
+      "iso2": "AS",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
-    "COL": {
-      "areaKm2": 1141748
+    "ATF": {
+      "areaKm2": 7747,
+      "areaSource": "historical",
+      "capital": "Port-aux-Français",
+      "capitalSource": "historical",
+      "iso2": "TF",
+      "adminCount": 4,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
-    "ECU": {
-      "areaKm2": 276841
-    },
-    "URY": {
-      "areaKm2": 181034
-    },
-    "PRY": {
-      "areaKm2": 406752
-    },
-    "CHN": {
-      "areaKm2": 9640011,
-      "adminType": "Eyalet düzeyindeki idari birim",
-      "adminCount": 34
-    },
-    "JPN": {
-      "areaKm2": 377930,
-      "adminType": "Prefektörlük",
-      "adminCount": 47
-    },
-    "KOR": {
-      "adminType": "Üst düzey idari bölüm",
-      "adminCount": 17
-    },
-    "IND": {
-      "areaKm2": 3287590,
-      "adminType": "Eyalet ve birlik toprağı",
-      "adminCount": 36
-    },
-    "PAK": {
-      "areaKm2": 881912
-    },
-    "BGD": {
-      "areaKm2": 147570
-    },
-    "NPL": {
-      "areaKm2": 147181
-    },
-    "THA": {
-      "areaKm2": 513120
-    },
-    "KHM": {
-      "areaKm2": 181035
-    },
-    "IDN": {
-      "areaKm2": 1904569
-    },
-    "MYS": {
-      "areaKm2": 330803
-    },
-    "PHL": {
-      "areaKm2": 342353
-    },
-    "SAU": {
-      "areaKm2": 2149690
-    },
-    "IRQ": {
-      "areaKm2": 438317
-    },
-    "JOR": {
-      "areaKm2": 89342
-    },
-    "EGY": {
-      "areaKm2": 1002450
-    },
-    "MAR": {
-      "areaKm2": 446550
-    },
-    "DZA": {
-      "areaKm2": 2381741
-    },
-    "TUN": {
-      "areaKm2": 163610
-    },
-    "LBY": {
-      "areaKm2": 1759540
-    },
-    "ZAF": {
-      "areaKm2": 1221037
-    },
-    "NGA": {
-      "areaKm2": 923768
-    },
-    "KEN": {
-      "areaKm2": 580367
-    },
-    "ETH": {
-      "areaKm2": 1104300
-    },
-    "GHA": {
-      "areaKm2": 238533
-    },
-    "SEN": {
-      "areaKm2": 196722
-    },
-    "UGA": {
-      "areaKm2": 241550
-    },
-    "MDG": {
-      "areaKm2": 587041
+    "ATG": {
+      "areaKm2": 442,
+      "areaSource": "historical",
+      "capital": "Saint John's",
+      "capitalSource": "historical",
+      "iso2": "AG",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
     "AUS": {
       "areaKm2": 7692024,
       "adminType": "Eyalet ve bölge",
-      "adminCount": 8
+      "adminCount": 8,
+      "adminSource": "curated",
+      "capital": "Canberra",
+      "capitalSource": "historical",
+      "iso2": "AU"
     },
-    "NZL": {
-      "areaKm2": 270467
+    "AUT": {
+      "areaKm2": 83871,
+      "adminType": "Eyalet",
+      "adminCount": 9,
+      "adminSource": "curated",
+      "capital": "Vienna",
+      "capitalSource": "historical",
+      "iso2": "AT"
+    },
+    "AZE": {
+      "areaKm2": 86600,
+      "areaSource": "historical",
+      "capital": "Baku",
+      "capitalSource": "historical",
+      "iso2": "AZ",
+      "adminCount": 71,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BDI": {
+      "areaKm2": 27834,
+      "areaSource": "historical",
+      "capital": "Bujumbura",
+      "capitalSource": "historical",
+      "iso2": "BI",
+      "adminCount": 16,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BEL": {
+      "areaKm2": 30528,
+      "adminType": "İl",
+      "adminCount": 10,
+      "adminSource": "curated",
+      "capital": "Brussels",
+      "capitalSource": "historical",
+      "iso2": "BE"
+    },
+    "BEN": {
+      "areaKm2": 112622,
+      "areaSource": "historical",
+      "capital": "Porto-Novo",
+      "capitalSource": "historical",
+      "iso2": "BJ",
+      "adminCount": 12,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BFA": {
+      "areaKm2": 272967,
+      "areaSource": "historical",
+      "capital": "Ouagadougou",
+      "capitalSource": "historical",
+      "iso2": "BF",
+      "adminCount": 45,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BGD": {
+      "areaKm2": 147570,
+      "capital": "Dhaka",
+      "capitalSource": "historical",
+      "iso2": "BD",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BGR": {
+      "areaKm2": 110879,
+      "capital": "Sofia",
+      "capitalSource": "historical",
+      "iso2": "BG",
+      "adminCount": 28,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BHR": {
+      "areaKm2": 765,
+      "areaSource": "historical",
+      "capital": "Manama",
+      "capitalSource": "historical",
+      "iso2": "BH",
+      "adminCount": 12,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BHS": {
+      "areaKm2": 13943,
+      "areaSource": "historical",
+      "capital": "Nassau",
+      "capitalSource": "historical",
+      "iso2": "BS",
+      "adminCount": 21,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BIH": {
+      "areaKm2": 51209,
+      "areaSource": "historical",
+      "capital": "Sarajevo",
+      "capitalSource": "historical",
+      "iso2": "BA",
+      "adminCount": 2,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BLR": {
+      "areaKm2": 207600,
+      "areaSource": "historical",
+      "capital": "Minsk",
+      "capitalSource": "historical",
+      "iso2": "BY",
+      "adminCount": 7,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BLZ": {
+      "areaKm2": 22966,
+      "areaSource": "historical",
+      "capital": "Belmopan",
+      "capitalSource": "historical",
+      "iso2": "BZ",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BMU": {
+      "areaKm2": 54,
+      "areaSource": "historical",
+      "capital": "Hamilton",
+      "capitalSource": "historical",
+      "iso2": "BM",
+      "adminCount": 11,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BOL": {
+      "areaKm2": 1098581,
+      "areaSource": "historical",
+      "capital": "Sucre",
+      "capitalSource": "historical",
+      "iso2": "BO",
+      "adminCount": 9,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BRA": {
+      "areaKm2": 8515767,
+      "adminType": "Eyalet ve federal bölge",
+      "adminCount": 27,
+      "adminSource": "curated",
+      "capital": "Brasília",
+      "capitalSource": "historical",
+      "iso2": "BR"
+    },
+    "BRB": {
+      "areaKm2": 430,
+      "areaSource": "historical",
+      "capital": "Bridgetown",
+      "capitalSource": "historical",
+      "iso2": "BB",
+      "adminCount": 12,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BRN": {
+      "areaKm2": 5765,
+      "areaSource": "historical",
+      "capital": "Bandar Seri Begawan",
+      "capitalSource": "historical",
+      "iso2": "BN",
+      "adminCount": 4,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BTN": {
+      "areaKm2": 38394,
+      "areaSource": "historical",
+      "capital": "Thimphu",
+      "capitalSource": "historical",
+      "iso2": "BT",
+      "adminCount": 18,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "BWA": {
+      "areaKm2": 582000,
+      "areaSource": "historical",
+      "capital": "Gaborone",
+      "capitalSource": "historical",
+      "iso2": "BW",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CAF": {
+      "areaKm2": 622984,
+      "areaSource": "historical",
+      "capital": "Bangui",
+      "capitalSource": "historical",
+      "iso2": "CF",
+      "adminCount": 17,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CAN": {
+      "areaKm2": 9984670,
+      "adminType": "Eyalet ve bölge",
+      "adminCount": 13,
+      "adminSource": "curated",
+      "capital": "Ottawa",
+      "capitalSource": "historical",
+      "iso2": "CA"
+    },
+    "CCK": {
+      "areaKm2": 14,
+      "areaSource": "historical",
+      "capital": "West Island",
+      "capitalSource": "historical",
+      "iso2": "CC",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CHE": {
+      "areaKm2": 41284,
+      "adminType": "Kanton",
+      "adminCount": 26,
+      "adminSource": "curated",
+      "capital": "Bern",
+      "capitalSource": "historical",
+      "iso2": "CH"
+    },
+    "CHL": {
+      "areaKm2": 756102,
+      "capital": "Santiago",
+      "capitalSource": "historical",
+      "iso2": "CL",
+      "adminCount": 13,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CHN": {
+      "areaKm2": 9640011,
+      "adminType": "Eyalet düzeyindeki idari birim",
+      "adminCount": 34,
+      "adminSource": "curated",
+      "capital": "Beijing",
+      "capitalSource": "historical",
+      "iso2": "CN"
+    },
+    "CIV": {
+      "areaKm2": 322463,
+      "areaSource": "historical",
+      "capital": "Yamoussoukro",
+      "capitalSource": "historical",
+      "iso2": "CI",
+      "adminCount": 58,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CMR": {
+      "areaKm2": 475442,
+      "areaSource": "historical",
+      "capital": "Yaoundé",
+      "capitalSource": "historical",
+      "iso2": "CM",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "COD": {
+      "areaKm2": 2344858,
+      "areaSource": "historical",
+      "capital": "Kinshasa",
+      "capitalSource": "historical",
+      "iso2": "CD",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "COG": {
+      "areaKm2": 342000,
+      "areaSource": "historical",
+      "capital": "Brazzaville",
+      "capitalSource": "historical",
+      "iso2": "CG",
+      "adminCount": 11,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "COK": {
+      "areaKm2": 236,
+      "areaSource": "historical",
+      "capital": "Avarua",
+      "capitalSource": "historical",
+      "iso2": "CK",
+      "adminCount": 16,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "COL": {
+      "areaKm2": 1141748,
+      "capital": "Bogotá",
+      "capitalSource": "historical",
+      "iso2": "CO",
+      "adminCount": 33,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "COM": {
+      "areaKm2": 1862,
+      "areaSource": "historical",
+      "capital": "Moroni",
+      "capitalSource": "historical",
+      "iso2": "KM",
+      "adminCount": 7,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CPV": {
+      "areaKm2": 4033,
+      "areaSource": "historical",
+      "capital": "Praia",
+      "capitalSource": "historical",
+      "iso2": "CV",
+      "adminCount": 16,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CRI": {
+      "areaKm2": 51100,
+      "areaSource": "historical",
+      "capital": "San José",
+      "capitalSource": "historical",
+      "iso2": "CR",
+      "adminCount": 7,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CUB": {
+      "areaKm2": 109884,
+      "areaSource": "historical",
+      "capital": "Havana",
+      "capitalSource": "historical",
+      "iso2": "CU",
+      "adminCount": 15,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CXR": {
+      "areaKm2": 135,
+      "areaSource": "historical",
+      "capital": "Flying Fish Cove",
+      "capitalSource": "historical",
+      "iso2": "CX",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CYM": {
+      "areaKm2": 264,
+      "areaSource": "historical",
+      "capital": "George Town",
+      "capitalSource": "historical",
+      "iso2": "KY",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CYP": {
+      "areaKm2": 9251,
+      "areaSource": "historical",
+      "capital": "Nicosia",
+      "capitalSource": "historical",
+      "iso2": "CY",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "CZE": {
+      "areaKm2": 78865,
+      "areaSource": "historical",
+      "capital": "Prague",
+      "capitalSource": "historical",
+      "iso2": "CZ",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "DEU": {
+      "areaKm2": 357114,
+      "adminType": "Eyalet",
+      "adminCount": 16,
+      "adminSource": "curated",
+      "capital": "Berlin",
+      "capitalSource": "historical",
+      "iso2": "DE"
+    },
+    "DJI": {
+      "areaKm2": 23200,
+      "areaSource": "historical",
+      "capital": "Djibouti",
+      "capitalSource": "historical",
+      "iso2": "DJ",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "DMA": {
+      "areaKm2": 751,
+      "areaSource": "historical",
+      "capital": "Roseau",
+      "capitalSource": "historical",
+      "iso2": "DM",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "DNK": {
+      "areaKm2": 43094,
+      "capital": "Copenhagen",
+      "capitalSource": "historical",
+      "iso2": "DK",
+      "adminCount": 16,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "DOM": {
+      "areaKm2": 48671,
+      "areaSource": "historical",
+      "capital": "Santo Domingo",
+      "capitalSource": "historical",
+      "iso2": "DO",
+      "adminCount": 30,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "DZA": {
+      "areaKm2": 2381741,
+      "capital": "Algiers",
+      "capitalSource": "historical",
+      "iso2": "DZ",
+      "adminCount": 48,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ECU": {
+      "areaKm2": 276841,
+      "capital": "Quito",
+      "capitalSource": "historical",
+      "iso2": "EC",
+      "adminCount": 22,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "EGY": {
+      "areaKm2": 1002450,
+      "capital": "Cairo",
+      "capitalSource": "historical",
+      "iso2": "EG",
+      "adminCount": 26,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ERI": {
+      "areaKm2": 117600,
+      "areaSource": "historical",
+      "capital": "Asmara",
+      "capitalSource": "historical",
+      "iso2": "ER",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ESH": {
+      "areaKm2": 266000,
+      "areaSource": "historical",
+      "capital": "El Aaiún",
+      "capitalSource": "historical",
+      "iso2": "EH",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ESP": {
+      "areaKm2": 505992,
+      "adminType": "Özerk topluluk",
+      "adminCount": 17,
+      "adminSource": "curated",
+      "capital": "Madrid",
+      "capitalSource": "historical",
+      "iso2": "ES"
+    },
+    "EST": {
+      "areaKm2": 45227,
+      "areaSource": "historical",
+      "capital": "Tallinn",
+      "capitalSource": "historical",
+      "iso2": "EE",
+      "adminCount": 15,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ETH": {
+      "areaKm2": 1104300,
+      "capital": "Addis Ababa",
+      "capitalSource": "historical",
+      "iso2": "ET",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "FIN": {
+      "areaKm2": 338424,
+      "capital": "Helsinki",
+      "capitalSource": "historical",
+      "iso2": "FI",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
     "FJI": {
-      "areaKm2": 18272
+      "areaKm2": 18272,
+      "capital": "Suva",
+      "capitalSource": "historical",
+      "iso2": "FJ",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "FLK": {
+      "areaKm2": 12173,
+      "areaSource": "historical",
+      "capital": "Stanley",
+      "capitalSource": "historical",
+      "iso2": "FK",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     },
     "FRA": {
       "areaKm2": 640679,
       "adminType": "Bölge",
-      "adminCount": 18
+      "adminCount": 18,
+      "adminSource": "curated",
+      "capital": "Paris",
+      "capitalSource": "historical",
+      "iso2": "FR"
+    },
+    "FRO": {
+      "areaKm2": 1393,
+      "areaSource": "historical",
+      "capital": "Tórshavn",
+      "capitalSource": "historical",
+      "iso2": "FO",
+      "adminCount": 9,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "FSM": {
+      "areaKm2": 702,
+      "areaSource": "historical",
+      "capital": "Palikir",
+      "capitalSource": "historical",
+      "iso2": "FM",
+      "adminCount": 4,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GAB": {
+      "areaKm2": 267668,
+      "areaSource": "historical",
+      "capital": "Libreville",
+      "capitalSource": "historical",
+      "iso2": "GA",
+      "adminCount": 9,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GBR": {
+      "areaKm2": 242900,
+      "adminType": "Kurucu ülke",
+      "adminCount": 4,
+      "adminSource": "curated",
+      "iso2": "GB"
+    },
+    "GEO": {
+      "areaKm2": 69700,
+      "areaSource": "historical",
+      "capital": "Tbilisi",
+      "capitalSource": "historical",
+      "iso2": "GE",
+      "adminCount": 64,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GGY": {
+      "areaKm2": 78,
+      "areaSource": "historical",
+      "capital": "St. Peter Port",
+      "capitalSource": "historical",
+      "iso2": "GG",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GHA": {
+      "areaKm2": 238533,
+      "capital": "Accra",
+      "capitalSource": "historical",
+      "iso2": "GH",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GIB": {
+      "areaKm2": 6,
+      "areaSource": "historical",
+      "capital": "Gibraltar",
+      "capitalSource": "historical",
+      "iso2": "GI",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GIN": {
+      "areaKm2": 245857,
+      "areaSource": "historical",
+      "capital": "Conakry",
+      "capitalSource": "historical",
+      "iso2": "GN",
+      "adminCount": 34,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GLP": {
+      "capital": "Basse-Terre",
+      "capitalSource": "historical",
+      "iso2": "GP",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GMB": {
+      "areaKm2": 11295,
+      "areaSource": "historical",
+      "capital": "Banjul",
+      "capitalSource": "historical",
+      "iso2": "GM",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GNB": {
+      "areaKm2": 36125,
+      "areaSource": "historical",
+      "capital": "Bissau",
+      "capitalSource": "historical",
+      "iso2": "GW",
+      "adminCount": 9,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GNQ": {
+      "areaKm2": 28051,
+      "areaSource": "historical",
+      "capital": "Malabo",
+      "capitalSource": "historical",
+      "iso2": "GQ",
+      "adminCount": 7,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GRC": {
+      "areaKm2": 131990,
+      "capital": "Athens",
+      "capitalSource": "historical",
+      "iso2": "GR",
+      "adminCount": 52,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GRD": {
+      "areaKm2": 344,
+      "areaSource": "historical",
+      "capital": "St. George's",
+      "capitalSource": "historical",
+      "iso2": "GD",
+      "adminCount": 7,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GRL": {
+      "areaKm2": 2166086,
+      "areaSource": "historical",
+      "capital": "Nuuk",
+      "capitalSource": "historical",
+      "iso2": "GL",
+      "adminCount": 3,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GTM": {
+      "areaKm2": 108889,
+      "areaSource": "historical",
+      "capital": "Guatemala City",
+      "capitalSource": "historical",
+      "iso2": "GT",
+      "adminCount": 22,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GUF": {
+      "capital": "Cayenne",
+      "capitalSource": "historical",
+      "iso2": "GF",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GUM": {
+      "areaKm2": 549,
+      "areaSource": "historical",
+      "capital": "Hagåtña",
+      "capitalSource": "historical",
+      "iso2": "GU",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "GUY": {
+      "areaKm2": 214969,
+      "areaSource": "historical",
+      "capital": "Georgetown",
+      "capitalSource": "historical",
+      "iso2": "GY",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "HKG": {
+      "areaKm2": 1104,
+      "areaSource": "historical",
+      "capital": "City of Victoria",
+      "capitalSource": "historical",
+      "iso2": "HK",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "HMD": {
+      "areaKm2": 412,
+      "areaSource": "historical",
+      "iso2": "HM",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "HND": {
+      "areaKm2": 112492,
+      "areaSource": "historical",
+      "capital": "Tegucigalpa",
+      "capitalSource": "historical",
+      "iso2": "HN",
+      "adminCount": 18,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "HRV": {
+      "areaKm2": 56594,
+      "adminType": "İl ve Zagreb şehri",
+      "adminCount": 21,
+      "adminSource": "curated",
+      "capital": "Zagreb",
+      "capitalSource": "historical",
+      "iso2": "HR"
+    },
+    "HTI": {
+      "areaKm2": 27750,
+      "areaSource": "historical",
+      "capital": "Port-au-Prince",
+      "capitalSource": "historical",
+      "iso2": "HT",
+      "adminCount": 9,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "HUN": {
+      "areaKm2": 93028,
+      "capital": "Budapest",
+      "capitalSource": "historical",
+      "iso2": "HU",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "IDN": {
+      "areaKm2": 1904569,
+      "capital": "Jakarta",
+      "capitalSource": "historical",
+      "iso2": "ID",
+      "adminCount": 33,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "IMN": {
+      "areaKm2": 572,
+      "areaSource": "historical",
+      "capital": "Douglas",
+      "capitalSource": "historical",
+      "iso2": "IM",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "IND": {
+      "areaKm2": 3287590,
+      "adminType": "Eyalet ve birlik toprağı",
+      "adminCount": 36,
+      "adminSource": "curated",
+      "capital": "New Delhi",
+      "capitalSource": "historical",
+      "iso2": "IN"
+    },
+    "IOT": {
+      "areaKm2": 60,
+      "areaSource": "historical",
+      "capital": "Diego Garcia",
+      "capitalSource": "historical",
+      "iso2": "IO",
+      "adminCount": 4,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "IRL": {
+      "areaKm2": 70273,
+      "capital": "Dublin",
+      "capitalSource": "historical",
+      "iso2": "IE",
+      "adminCount": 26,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "IRN": {
+      "areaKm2": 1648195,
+      "areaSource": "historical",
+      "capital": "Tehran",
+      "capitalSource": "historical",
+      "iso2": "IR",
+      "adminCount": 28,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "IRQ": {
+      "areaKm2": 438317,
+      "capital": "Baghdad",
+      "capitalSource": "historical",
+      "iso2": "IQ",
+      "adminCount": 18,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ISL": {
+      "areaKm2": 103000,
+      "capital": "Reykjavik",
+      "capitalSource": "historical",
+      "iso2": "IS",
+      "adminCount": 37,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ISR": {
+      "areaKm2": 20770,
+      "areaSource": "historical",
+      "capital": "Jerusalem",
+      "capitalSource": "historical",
+      "iso2": "IL",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ITA": {
+      "areaKm2": 301336,
+      "adminType": "Bölge",
+      "adminCount": 20,
+      "adminSource": "curated",
+      "capital": "Rome",
+      "capitalSource": "historical",
+      "iso2": "IT"
+    },
+    "JAM": {
+      "areaKm2": 10991,
+      "areaSource": "historical",
+      "capital": "Kingston",
+      "capitalSource": "historical",
+      "iso2": "JM",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "JEY": {
+      "areaKm2": 116,
+      "areaSource": "historical",
+      "capital": "Saint Helier",
+      "capitalSource": "historical",
+      "iso2": "JE",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "JOR": {
+      "areaKm2": 89342,
+      "capital": "Amman",
+      "capitalSource": "historical",
+      "iso2": "JO",
+      "adminCount": 12,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "JPN": {
+      "areaKm2": 377930,
+      "adminType": "Prefektörlük",
+      "adminCount": 47,
+      "adminSource": "curated",
+      "capital": "Tokyo",
+      "capitalSource": "historical",
+      "iso2": "JP"
+    },
+    "KAZ": {
+      "areaKm2": 2724900,
+      "areaSource": "historical",
+      "capital": "Astana",
+      "capitalSource": "historical",
+      "iso2": "KZ",
+      "adminCount": 16,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "KEN": {
+      "areaKm2": 580367,
+      "capital": "Nairobi",
+      "capitalSource": "historical",
+      "iso2": "KE",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "KGZ": {
+      "areaKm2": 199951,
+      "areaSource": "historical",
+      "capital": "Bishkek",
+      "capitalSource": "historical",
+      "iso2": "KG",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "KHM": {
+      "areaKm2": 181035,
+      "capital": "Phnom Penh",
+      "capitalSource": "historical",
+      "iso2": "KH",
+      "adminCount": 24,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "KIR": {
+      "areaKm2": 811,
+      "areaSource": "historical",
+      "capital": "South Tarawa",
+      "capitalSource": "historical",
+      "iso2": "KI",
+      "adminCount": 29,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "KNA": {
+      "areaKm2": 261,
+      "areaSource": "historical",
+      "capital": "Basseterre",
+      "capitalSource": "historical",
+      "iso2": "KN",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "KOR": {
+      "adminType": "Üst düzey idari bölüm",
+      "adminCount": 17,
+      "adminSource": "curated",
+      "areaKm2": 100210,
+      "areaSource": "historical",
+      "capital": "Seoul",
+      "capitalSource": "historical",
+      "iso2": "KR"
+    },
+    "KWT": {
+      "areaKm2": 17818,
+      "areaSource": "historical",
+      "capital": "Kuwait City",
+      "capitalSource": "historical",
+      "iso2": "KW",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LAO": {
+      "areaKm2": 236800,
+      "areaSource": "historical",
+      "capital": "Vientiane",
+      "capitalSource": "historical",
+      "iso2": "LA",
+      "adminCount": 18,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LBN": {
+      "areaKm2": 10452,
+      "areaSource": "historical",
+      "capital": "Beirut",
+      "capitalSource": "historical",
+      "iso2": "LB",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LBR": {
+      "areaKm2": 111369,
+      "areaSource": "historical",
+      "capital": "Monrovia",
+      "capitalSource": "historical",
+      "iso2": "LR",
+      "adminCount": 13,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LBY": {
+      "areaKm2": 1759540,
+      "capital": "Tripoli",
+      "capitalSource": "historical",
+      "iso2": "LY",
+      "adminCount": 25,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LCA": {
+      "areaKm2": 616,
+      "areaSource": "historical",
+      "capital": "Castries",
+      "capitalSource": "historical",
+      "iso2": "LC",
+      "adminCount": 11,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LIE": {
+      "areaKm2": 160,
+      "areaSource": "historical",
+      "capital": "Vaduz",
+      "capitalSource": "historical",
+      "iso2": "LI",
+      "adminCount": 11,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LKA": {
+      "areaKm2": 65610,
+      "areaSource": "historical",
+      "capital": "Colombo",
+      "capitalSource": "historical",
+      "iso2": "LK",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LSO": {
+      "areaKm2": 30355,
+      "areaSource": "historical",
+      "capital": "Maseru",
+      "capitalSource": "historical",
+      "iso2": "LS",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LTU": {
+      "areaKm2": 65300,
+      "areaSource": "historical",
+      "capital": "Vilnius",
+      "capitalSource": "historical",
+      "iso2": "LT",
+      "adminCount": 54,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LUX": {
+      "areaKm2": 2586,
+      "areaSource": "historical",
+      "capital": "Luxembourg",
+      "capitalSource": "historical",
+      "iso2": "LU",
+      "adminCount": 3,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "LVA": {
+      "areaKm2": 64559,
+      "areaSource": "historical",
+      "capital": "Riga",
+      "capitalSource": "historical",
+      "iso2": "LV",
+      "adminCount": 33,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MAC": {
+      "areaKm2": 30,
+      "areaSource": "historical",
+      "iso2": "MO",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MAR": {
+      "areaKm2": 446550,
+      "capital": "Rabat",
+      "capitalSource": "historical",
+      "iso2": "MA",
+      "adminCount": 39,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MCO": {
+      "areaKm2": 2.02,
+      "areaSource": "historical",
+      "capital": "Monaco",
+      "capitalSource": "historical",
+      "iso2": "MC",
+      "adminCount": 4,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MDA": {
+      "areaKm2": 33846,
+      "areaSource": "historical",
+      "capital": "Chișinău",
+      "capitalSource": "historical",
+      "iso2": "MD",
+      "adminCount": 12,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MDG": {
+      "areaKm2": 587041,
+      "capital": "Antananarivo",
+      "capitalSource": "historical",
+      "iso2": "MG",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MDV": {
+      "areaKm2": 300,
+      "areaSource": "historical",
+      "capital": "Malé",
+      "capitalSource": "historical",
+      "iso2": "MV",
+      "adminCount": 20,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MEX": {
+      "areaKm2": 1964375,
+      "adminType": "Eyalet ve Mexico City",
+      "adminCount": 32,
+      "adminSource": "curated",
+      "capital": "Mexico City",
+      "capitalSource": "historical",
+      "iso2": "MX"
+    },
+    "MHL": {
+      "areaKm2": 181,
+      "areaSource": "historical",
+      "capital": "Majuro",
+      "capitalSource": "historical",
+      "iso2": "MH",
+      "adminCount": 33,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MKD": {
+      "areaKm2": 25713,
+      "areaSource": "historical",
+      "capital": "Skopje",
+      "capitalSource": "historical",
+      "iso2": "MK",
+      "adminCount": 123,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MLI": {
+      "areaKm2": 1240192,
+      "areaSource": "historical",
+      "capital": "Bamako",
+      "capitalSource": "historical",
+      "iso2": "ML",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MLT": {
+      "areaKm2": 316,
+      "areaSource": "historical",
+      "capital": "Valletta",
+      "capitalSource": "historical",
+      "iso2": "MT",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MMR": {
+      "areaKm2": 676578,
+      "capital": "Naypyidaw",
+      "iso2": "MM",
+      "areaSource": "historical",
+      "capitalSource": "historical"
+    },
+    "MNE": {
+      "areaKm2": 13812,
+      "capital": "Podgorica",
+      "iso2": "ME",
+      "areaSource": "historical",
+      "capitalSource": "historical"
+    },
+    "MNG": {
+      "areaKm2": 1564110,
+      "areaSource": "historical",
+      "capital": "Ulan Bator",
+      "capitalSource": "historical",
+      "iso2": "MN",
+      "adminCount": 21,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MNP": {
+      "areaKm2": 464,
+      "areaSource": "historical",
+      "capital": "Saipan",
+      "capitalSource": "historical",
+      "iso2": "MP",
+      "adminCount": 4,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MOZ": {
+      "areaKm2": 801590,
+      "areaSource": "historical",
+      "capital": "Maputo",
+      "capitalSource": "historical",
+      "iso2": "MZ",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MRT": {
+      "areaKm2": 1030700,
+      "areaSource": "historical",
+      "capital": "Nouakchott",
+      "capitalSource": "historical",
+      "iso2": "MR",
+      "adminCount": 13,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MSR": {
+      "areaKm2": 102,
+      "areaSource": "historical",
+      "capital": "Plymouth",
+      "capitalSource": "historical",
+      "iso2": "MS",
+      "adminCount": 3,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MTQ": {
+      "capital": "Fort-de-France",
+      "capitalSource": "historical",
+      "iso2": "MQ",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MUS": {
+      "areaKm2": 2040,
+      "areaSource": "historical",
+      "capital": "Port Louis",
+      "capitalSource": "historical",
+      "iso2": "MU",
+      "adminCount": 12,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MWI": {
+      "areaKm2": 118484,
+      "areaSource": "historical",
+      "capital": "Lilongwe",
+      "capitalSource": "historical",
+      "iso2": "MW",
+      "adminCount": 27,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MYS": {
+      "areaKm2": 330803,
+      "capital": "Kuala Lumpur",
+      "capitalSource": "historical",
+      "iso2": "MY",
+      "adminCount": 15,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "MYT": {
+      "capital": "Mamoudzou",
+      "capitalSource": "historical",
+      "iso2": "YT",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NAM": {
+      "areaKm2": 825615,
+      "areaSource": "historical",
+      "capital": "Windhoek",
+      "capitalSource": "historical",
+      "iso2": "NA",
+      "adminCount": 13,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NCL": {
+      "areaKm2": 18575,
+      "areaSource": "historical",
+      "capital": "Nouméa",
+      "capitalSource": "historical",
+      "iso2": "NC",
+      "adminCount": 3,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NER": {
+      "areaKm2": 1267000,
+      "areaSource": "historical",
+      "capital": "Niamey",
+      "capitalSource": "historical",
+      "iso2": "NE",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NFK": {
+      "areaKm2": 36,
+      "areaSource": "historical",
+      "capital": "Kingston",
+      "capitalSource": "historical",
+      "iso2": "NF",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NGA": {
+      "areaKm2": 923768,
+      "capital": "Abuja",
+      "capitalSource": "historical",
+      "iso2": "NG",
+      "adminCount": 37,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NIC": {
+      "areaKm2": 130373,
+      "areaSource": "historical",
+      "capital": "Managua",
+      "capitalSource": "historical",
+      "iso2": "NI",
+      "adminCount": 17,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NIU": {
+      "areaKm2": 260,
+      "areaSource": "historical",
+      "capital": "Alofi",
+      "capitalSource": "historical",
+      "iso2": "NU",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NLD": {
+      "areaKm2": 41850,
+      "adminType": "İl",
+      "adminCount": 12,
+      "adminSource": "curated",
+      "capital": "Amsterdam",
+      "capitalSource": "historical",
+      "iso2": "NL"
     },
     "NOR": {
-      "areaKm2": 323802
+      "areaKm2": 323802,
+      "capital": "Oslo",
+      "capitalSource": "historical",
+      "iso2": "NO",
+      "adminCount": 19,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NPL": {
+      "areaKm2": 147181,
+      "capital": "Kathmandu",
+      "capitalSource": "historical",
+      "iso2": "NP",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NRU": {
+      "areaKm2": 21,
+      "areaSource": "historical",
+      "capital": "Yaren",
+      "capitalSource": "historical",
+      "iso2": "NR",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "NZL": {
+      "areaKm2": 270467,
+      "capital": "Wellington",
+      "capitalSource": "historical",
+      "iso2": "NZ",
+      "adminCount": 105,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "OMN": {
+      "areaKm2": 309500,
+      "areaSource": "historical",
+      "capital": "Muscat",
+      "capitalSource": "historical",
+      "iso2": "OM",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PAK": {
+      "areaKm2": 881912,
+      "capital": "Islamabad",
+      "capitalSource": "historical",
+      "iso2": "PK",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PAN": {
+      "areaKm2": 75417,
+      "areaSource": "historical",
+      "capital": "Panama City",
+      "capitalSource": "historical",
+      "iso2": "PA",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PCN": {
+      "areaKm2": 47,
+      "areaSource": "historical",
+      "capital": "Adamstown",
+      "capitalSource": "historical",
+      "iso2": "PN",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PER": {
+      "areaKm2": 1285216,
+      "capital": "Lima",
+      "capitalSource": "historical",
+      "iso2": "PE",
+      "adminCount": 25,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PHL": {
+      "areaKm2": 342353,
+      "capital": "Manila",
+      "capitalSource": "historical",
+      "iso2": "PH",
+      "adminCount": 133,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PLW": {
+      "areaKm2": 459,
+      "areaSource": "historical",
+      "capital": "Ngerulmud",
+      "capitalSource": "historical",
+      "iso2": "PW",
+      "adminCount": 18,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PNG": {
+      "areaKm2": 462840,
+      "areaSource": "historical",
+      "capital": "Port Moresby",
+      "capitalSource": "historical",
+      "iso2": "PG",
+      "adminCount": 20,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "POL": {
+      "areaKm2": 312679,
+      "capital": "Warsaw",
+      "capitalSource": "historical",
+      "iso2": "PL",
+      "adminCount": 16,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PRI": {
+      "areaKm2": 8870,
+      "areaSource": "historical",
+      "capital": "San Juan",
+      "capitalSource": "historical",
+      "iso2": "PR",
+      "adminCount": 78,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PRK": {
+      "areaKm2": 120538,
+      "areaSource": "historical",
+      "capital": "Pyongyang",
+      "capitalSource": "historical",
+      "iso2": "KP",
+      "adminCount": 12,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PRT": {
+      "areaKm2": 92090,
+      "capital": "Lisbon",
+      "capitalSource": "historical",
+      "iso2": "PT",
+      "adminCount": 20,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PRY": {
+      "areaKm2": 406752,
+      "capital": "Asunción",
+      "capitalSource": "historical",
+      "iso2": "PY",
+      "adminCount": 18,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "PSE": {
+      "capital": "Ramallah (idari merkez)",
+      "iso2": "PS",
+      "capitalSource": "special"
+    },
+    "PYF": {
+      "areaKm2": 4167,
+      "areaSource": "historical",
+      "capital": "Papeetē",
+      "capitalSource": "historical",
+      "iso2": "PF",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "QAT": {
+      "areaKm2": 11586,
+      "areaSource": "historical",
+      "capital": "Doha",
+      "capitalSource": "historical",
+      "iso2": "QA",
+      "adminCount": 9,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "REU": {
+      "capital": "Saint-Denis",
+      "capitalSource": "historical",
+      "iso2": "RE",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ROU": {
+      "areaKm2": 238391,
+      "capital": "Bucharest",
+      "capitalSource": "historical",
+      "iso2": "RO",
+      "adminCount": 41,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "RUS": {
+      "areaKm2": 17124442,
+      "capital": "Moscow",
+      "capitalSource": "historical",
+      "iso2": "RU",
+      "adminCount": 89,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "RWA": {
+      "areaKm2": 26338,
+      "areaSource": "historical",
+      "capital": "Kigali",
+      "capitalSource": "historical",
+      "iso2": "RW",
+      "adminCount": 12,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SAU": {
+      "areaKm2": 2149690,
+      "capital": "Riyadh",
+      "capitalSource": "historical",
+      "iso2": "SA",
+      "adminCount": 13,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SDN": {
+      "areaKm2": 1886068,
+      "areaSource": "historical",
+      "capital": "Khartoum",
+      "capitalSource": "historical",
+      "iso2": "SD",
+      "adminCount": 26,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SEN": {
+      "areaKm2": 196722,
+      "capital": "Dakar",
+      "capitalSource": "historical",
+      "iso2": "SN",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SGP": {
+      "areaKm2": 710,
+      "areaSource": "historical",
+      "capital": "Singapore",
+      "capitalSource": "historical",
+      "iso2": "SG",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SGS": {
+      "capital": "King Edward Point",
+      "capitalSource": "historical",
+      "iso2": "GS",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SHN": {
+      "capital": "Jamestown",
+      "capitalSource": "historical",
+      "iso2": "SH",
+      "adminCount": 3,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SJM": {
+      "capital": "Longyearbyen",
+      "capitalSource": "historical",
+      "iso2": "SJ",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SLB": {
+      "areaKm2": 28896,
+      "areaSource": "historical",
+      "capital": "Honiara",
+      "capitalSource": "historical",
+      "iso2": "SB",
+      "adminCount": 11,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SLE": {
+      "areaKm2": 71740,
+      "areaSource": "historical",
+      "capital": "Freetown",
+      "capitalSource": "historical",
+      "iso2": "SL",
+      "adminCount": 4,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SLV": {
+      "areaKm2": 21041,
+      "areaSource": "historical",
+      "capital": "San Salvador",
+      "capitalSource": "historical",
+      "iso2": "SV",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SMR": {
+      "areaKm2": 61,
+      "areaSource": "historical",
+      "capital": "City of San Marino",
+      "capitalSource": "historical",
+      "iso2": "SM",
+      "adminCount": 9,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SOM": {
+      "areaKm2": 637657,
+      "areaSource": "historical",
+      "capital": "Mogadishu",
+      "capitalSource": "historical",
+      "iso2": "SO",
+      "adminCount": 18,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SPM": {
+      "areaKm2": 242,
+      "areaSource": "historical",
+      "capital": "Saint-Pierre",
+      "capitalSource": "historical",
+      "iso2": "PM",
+      "adminCount": 2,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SRB": {
+      "areaKm2": 49037,
+      "capital": "Belgrade",
+      "capitalSource": "historical",
+      "iso2": "RS",
+      "adminCount": 29,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SSD": {
+      "areaKm2": 619745,
+      "areaSource": "historical",
+      "capital": "Juba",
+      "capitalSource": "historical",
+      "iso2": "SS",
+      "adminCount": 22,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "STP": {
+      "areaKm2": 964,
+      "areaSource": "historical",
+      "capital": "São Tomé",
+      "capitalSource": "historical",
+      "iso2": "ST",
+      "adminCount": 2,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SUR": {
+      "areaKm2": 163820,
+      "areaSource": "historical",
+      "capital": "Paramaribo",
+      "capitalSource": "historical",
+      "iso2": "SR",
+      "adminCount": 10,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SVK": {
+      "areaKm2": 49037,
+      "capital": "Bratislava",
+      "capitalSource": "historical",
+      "iso2": "SK",
+      "adminCount": 8,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SVN": {
+      "areaKm2": 20273,
+      "areaSource": "historical",
+      "capital": "Ljubljana",
+      "capitalSource": "historical",
+      "iso2": "SI",
+      "adminCount": 147,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SWE": {
+      "areaKm2": 450295,
+      "capital": "Stockholm",
+      "capitalSource": "historical",
+      "iso2": "SE",
+      "adminCount": 21,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SWZ": {
+      "areaKm2": 17364,
+      "areaSource": "historical",
+      "capital": "Lobamba",
+      "capitalSource": "historical",
+      "iso2": "SZ",
+      "adminCount": 4,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SYC": {
+      "areaKm2": 452,
+      "areaSource": "historical",
+      "capital": "Victoria",
+      "capitalSource": "historical",
+      "iso2": "SC",
+      "adminCount": 23,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "SYR": {
+      "areaKm2": 185180,
+      "areaSource": "historical",
+      "capital": "Damascus",
+      "capitalSource": "historical",
+      "iso2": "SY",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TCD": {
+      "areaKm2": 1284000,
+      "areaSource": "historical",
+      "capital": "N'Djamena",
+      "capitalSource": "historical",
+      "iso2": "TD",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TGO": {
+      "areaKm2": 56785,
+      "areaSource": "historical",
+      "capital": "Lomé",
+      "capitalSource": "historical",
+      "iso2": "TG",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "THA": {
+      "areaKm2": 513120,
+      "capital": "Bangkok",
+      "capitalSource": "historical",
+      "iso2": "TH",
+      "adminCount": 76,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TJK": {
+      "areaKm2": 143100,
+      "areaSource": "historical",
+      "capital": "Dushanbe",
+      "capitalSource": "historical",
+      "iso2": "TJ",
+      "adminCount": 3,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TKL": {
+      "areaKm2": 12,
+      "areaSource": "historical",
+      "capital": "Fakaofo",
+      "capitalSource": "historical",
+      "iso2": "TK",
+      "adminCount": 3,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TKM": {
+      "areaKm2": 488100,
+      "areaSource": "historical",
+      "capital": "Ashgabat",
+      "capitalSource": "historical",
+      "iso2": "TM",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TLS": {
+      "areaKm2": 14874,
+      "areaSource": "historical",
+      "capital": "Dili",
+      "capitalSource": "historical",
+      "iso2": "TL",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TON": {
+      "areaKm2": 747,
+      "areaSource": "historical",
+      "capital": "Nuku'alofa",
+      "capitalSource": "historical",
+      "iso2": "TO",
+      "adminCount": 3,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TTO": {
+      "areaKm2": 5130,
+      "areaSource": "historical",
+      "capital": "Port of Spain",
+      "capitalSource": "historical",
+      "iso2": "TT",
+      "adminCount": 11,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TUN": {
+      "areaKm2": 163610,
+      "capital": "Tunis",
+      "capitalSource": "historical",
+      "iso2": "TN",
+      "adminCount": 23,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TUR": {
+      "adminType": "İl",
+      "adminCount": 81,
+      "areaKm2": 783562,
+      "adminSource": "curated",
+      "capital": "Ankara",
+      "capitalSource": "historical",
+      "iso2": "TR"
+    },
+    "TUV": {
+      "areaKm2": 26,
+      "areaSource": "historical",
+      "capital": "Funafuti",
+      "capitalSource": "historical",
+      "iso2": "TV",
+      "adminCount": 1,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TWN": {
+      "areaKm2": 36193,
+      "areaSource": "historical",
+      "capital": "Taipei",
+      "capitalSource": "historical",
+      "iso2": "TW",
+      "adminCount": 24,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "TZA": {
+      "areaKm2": 945087,
+      "areaSource": "historical",
+      "capital": "Dodoma",
+      "capitalSource": "historical",
+      "iso2": "TZ",
+      "adminCount": 25,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "UGA": {
+      "areaKm2": 241550,
+      "capital": "Kampala",
+      "capitalSource": "historical",
+      "iso2": "UG",
+      "adminCount": 45,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "UKR": {
+      "areaKm2": 603700,
+      "capital": "Kiev",
+      "capitalSource": "historical",
+      "iso2": "UA",
+      "adminCount": 27,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "URY": {
+      "areaKm2": 181034,
+      "capital": "Montevideo",
+      "capitalSource": "historical",
+      "iso2": "UY",
+      "adminCount": 19,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "USA": {
+      "areaKm2": 9629091,
+      "adminType": "Eyalet",
+      "adminCount": 50,
+      "adminSource": "curated",
+      "capital": "Washington D.C.",
+      "capitalSource": "historical",
+      "iso2": "US"
+    },
+    "UZB": {
+      "areaKm2": 447400,
+      "areaSource": "historical",
+      "capital": "Tashkent",
+      "capitalSource": "historical",
+      "iso2": "UZ",
+      "adminCount": 14,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "VCT": {
+      "areaKm2": 389,
+      "areaSource": "historical",
+      "capital": "Kingstown",
+      "capitalSource": "historical",
+      "iso2": "VC",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "VEN": {
+      "areaKm2": 916445,
+      "areaSource": "historical",
+      "capital": "Caracas",
+      "capitalSource": "historical",
+      "iso2": "VE",
+      "adminCount": 25,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "VNM": {
+      "areaKm2": 331212,
+      "areaSource": "historical",
+      "capital": "Hanoi",
+      "capitalSource": "historical",
+      "iso2": "VN",
+      "adminCount": 61,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "VUT": {
+      "areaKm2": 12189,
+      "areaSource": "historical",
+      "capital": "Port Vila",
+      "capitalSource": "historical",
+      "iso2": "VU",
+      "adminCount": 6,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "WLF": {
+      "areaKm2": 142,
+      "areaSource": "historical",
+      "capital": "Mata-Utu",
+      "capitalSource": "historical",
+      "iso2": "WF",
+      "adminCount": 3,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "WSM": {
+      "areaKm2": 2842,
+      "areaSource": "historical",
+      "capital": "Apia",
+      "capitalSource": "historical",
+      "iso2": "WS",
+      "adminCount": 11,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "YEM": {
+      "areaKm2": 527968,
+      "areaSource": "historical",
+      "capital": "Sana'a",
+      "capitalSource": "historical",
+      "iso2": "YE",
+      "adminCount": 17,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ZAF": {
+      "areaKm2": 1221037,
+      "capital": "Pretoria",
+      "capitalSource": "historical",
+      "iso2": "ZA",
+      "adminCount": 9,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ZMB": {
+      "areaKm2": 752612,
+      "areaSource": "historical",
+      "capital": "Lusaka",
+      "capitalSource": "historical",
+      "iso2": "ZM",
+      "adminCount": 9,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
+    },
+    "ZWE": {
+      "areaKm2": 390757,
+      "areaSource": "historical",
+      "capital": "Harare",
+      "capitalSource": "historical",
+      "iso2": "ZW",
+      "adminCount": 5,
+      "adminType": "İdari birim",
+      "adminSource": "historical"
     }
   }
 }
