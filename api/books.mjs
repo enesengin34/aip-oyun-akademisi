@@ -805,13 +805,52 @@ async function handler_admin_brain_delete_POST(req){if(!sameOrigin(req))return e
 async function handler_admin_brain_settings_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{requireAdmin(req);const b=await data(req,300);if(typeof b.visible!=='boolean'||![5,10].includes(b.limit))return error('Sıralama ayarları geçersiz.',400);await redis('SET',BRAIN_PUBLIC,JSON.stringify({visible:b.visible,limit:b.limit}));return out({ok:true})}catch(e){return respondError(e)}}
 
 
+// V15.0 — Student-authenticated Atlas results. Gameplay answers are client-reported.
+const ATLAS_RESULTS='aip:atlas:v150:results';
+const ATLAS_PUBLIC='aip:atlas:v150:public';
+const ATLAS_MODES=['countries','flags','capitals','continents','rivers','seas','lakes','mountains','deserts','islands','volcanoes','straits','cities'];
+const ATLAS_REGIONS=['world','Europe','Asia','Africa','North America','South America','Oceania'];
+const ATLAS_LEVELS=['easy','normal','hard'];
+const atlasRunKey=t=>'aip:atlas:v150:run:'+t;
+const atlasValid=b=>ATLAS_MODES.includes(String(b.mode))&&ATLAS_REGIONS.includes(String(b.region))&&ATLAS_LEVELS.includes(String(b.level))&&[10,20,25].includes(Number(b.count));
+async function atlasSettings(){try{const d=JSON.parse(await redis('GET',ATLAS_PUBLIC));return {visible:!!d.visible,limit:d.limit===10?10:5}}catch{return {visible:false,limit:5}}}
+async function atlasRows(){const raw=await redis('LRANGE',ATLAS_RESULTS,0,2999);return (raw||[]).flatMap(x=>{try{return [JSON.parse(x)]}catch{return []}})}
+async function handler_atlas_begin_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
+ const sub=await requireStudent(req),b=await data(req,400);if(!atlasValid(b))return error('Atlas ayarları geçersiz.',400);
+ if(!await throttle('atlas-start:'+sub,80,3600))return error('Atlas başlatma sınırına ulaşıldı.',429);
+ const ticket=crypto.randomUUID(),started=NOW();await redis('SET',atlasRunKey(ticket),JSON.stringify({sub,mode:b.mode,region:b.region,level:b.level,count:Number(b.count),started}),'EX',3600);return out({ticket,startedAt:started});
+}catch(e){return respondError(e)}}
+async function handler_atlas_complete_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
+ const sub=await requireStudent(req),b=await data(req,650),ticket=String(b.ticket||'');if(!/^[a-f0-9-]{36}$/.test(ticket)||!atlasValid(b))return error('Atlas sonucu geçersiz.',400);
+ const raw=await redis('GET',atlasRunKey(ticket));if(!raw)return error('Oyun süresi doldu veya sonuç daha önce kaydedildi.',409);
+ const run=JSON.parse(raw),elapsed=NOW()-run.started,count=Number(b.count),correct=Number(b.correct),seconds=Number(b.seconds);
+ if(run.sub!==sub||run.mode!==b.mode||run.region!==b.region||run.level!==b.level||run.count!==count||elapsed<3||elapsed>3600||!Number.isInteger(correct)||correct<0||correct>count||!Number.isInteger(seconds)||seconds<1||seconds>elapsed+5)return error('Atlas sonucu doğrulanamadı.',400);
+ const consumed=await redis('DEL',atlasRunKey(ticket));if(Number(consumed)!==1)return error('Bu oyun sonucu işlenmiş.',409);
+ const result={id:crypto.randomUUID(),studentId:sub,mode:run.mode,region:run.region,level:run.level,count,correct,score:Math.round(correct/count*100),elapsedSeconds:elapsed,created:new Date().toISOString(),verification:'client-reported'};
+ await redis('LPUSH',ATLAS_RESULTS,JSON.stringify(result));await redis('LTRIM',ATLAS_RESULTS,0,2999);
+ return out({ok:true,score:result.score,elapsedSeconds:elapsed});
+}catch(e){return respondError(e)}}
+async function handler_atlas_board_GET(req){try{
+ const u=new URL(req.url).searchParams,b={mode:u.get('mode'),region:u.get('region'),level:u.get('level'),count:Number(u.get('count'))};if(!atlasValid(b))return error('Atlas seçimi geçersiz.',400);
+ const settings=await atlasSettings();if(!settings.visible)return out({visible:false,rows:[]});
+ const rows=(await atlasRows()).filter(x=>x.mode===b.mode&&x.region===b.region&&x.level===b.level&&x.count===b.count).sort((a,b)=>b.correct-a.correct||a.elapsedSeconds-b.elapsedSeconds||String(a.created).localeCompare(String(b.created))).slice(0,settings.limit);
+ const names=await studentLabels(rows.map(r=>r.studentId));return out({visible:true,rows:rows.map((x,i)=>({rank:i+1,name:publicStudentInitials(names[x.studentId]?.name),correct:x.correct,count:x.count,elapsedSeconds:x.elapsedSeconds}))});
+}catch(e){return respondError(e)}}
+async function handler_admin_atlas_GET(req){try{requireAdmin(req);const results=await atlasRows();return out({results:results.slice(0,200),studentLabels:await studentLabels(results.slice(0,200).map(r=>r.studentId)),settings:await atlasSettings(),limited:true})}catch(e){return respondError(e)}}
+async function handler_admin_atlas_settings_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{requireAdmin(req);const b=await data(req,300);if(typeof b.visible!=='boolean'||![5,10].includes(Number(b.limit)))return error('Geçersiz sıralama ayarı.',400);await redis('SET',ATLAS_PUBLIC,JSON.stringify({visible:b.visible,limit:Number(b.limit)}));return out({ok:true})}catch(e){return respondError(e)}}
+async function handler_admin_atlas_delete_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
+ requireAdmin(req);const b=await data(req,450),id=String(b.id||'');if(!/^[a-f0-9-]{36}$/.test(id))return error('Kayıt kimliği geçersiz.',400);
+ const all=await redis('LRANGE',ATLAS_RESULTS,0,2999),exact=all.find(x=>{try{return JSON.parse(x).id===id}catch{return false}});if(!exact)return error('Atlas kaydı bulunamadı.',404);
+ const entry=JSON.parse(exact);await redis('LPUSH','aip:atlas:v150:deletion-audit',JSON.stringify({id,studentId:entry.studentId,removedAt:new Date().toISOString(),reason:String(b.reason||'Yönetici düzeltmesi').slice(0,160)}));const n=await redis('LREM',ATLAS_RESULTS,1,exact);if(Number(n)!==1)return error('Kayıt silinemedi.',409);return out({ok:true});
+}catch(e){return respondError(e)}}
+
 // V14.9: integrated student development portfolio. No student ID supplied by a
 // student is ever trusted. All underlying results remain private to the owner.
 const DEV_LIMIT_GAME=2000,DEV_LIMIT_BRAIN=5000;
 function devParsed(raw){return (raw||[]).flatMap(x=>{try{const v=JSON.parse(x);return v&&typeof v==='object'?[v]:[]}catch{return []}})}
 async function developmentData(sub){
- const [examRows,gameRaw,brainRaw,books]=await Promise.all([
-  ownStudentRecords(sub),redis('LRANGE',GAME_RESULTS,0,DEV_LIMIT_GAME-1),redis('LRANGE',BRAIN_RESULTS,0,DEV_LIMIT_BRAIN-1),getBooks()
+ const [examRows,gameRaw,brainRaw,atlasRaw,books]=await Promise.all([
+  ownStudentRecords(sub),redis('LRANGE',GAME_RESULTS,0,DEV_LIMIT_GAME-1),redis('LRANGE',BRAIN_RESULTS,0,DEV_LIMIT_BRAIN-1),redis('LRANGE',ATLAS_RESULTS,0,2999),getBooks()
  ]);
  const bookNames=Object.fromEntries(books.map(b=>[b.id,b.title]));
  const selectedExams=examRows.slice(0,100);
@@ -822,22 +861,29 @@ async function developmentData(sub){
  const gameNames=Object.fromEntries(GAMES.map(g=>[g.id,g.title||g.name||g.id]));
  const games=devParsed(gameRaw).filter(r=>r.studentId===sub).map(r=>({id:r.id,gameId:r.gameId,name:gameNames[r.gameId]||r.gameId,score:r.score,seconds:r.elapsedSeconds,date:r.created})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  const brains=devParsed(brainRaw).filter(r=>r.studentId===sub).map(r=>({id:r.id,gameId:r.gameId,name:BRAIN_TYPES[r.gameId]||r.gameId,level:r.level,shape:r.shape||null,outcome:r.outcome,seconds:r.seconds,date:r.created})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const atlas=devParsed(atlasRaw).filter(r=>r.studentId===sub).map(r=>({id:r.id,mode:r.mode,region:r.region,level:r.level,count:r.count,correct:r.correct,score:r.score,seconds:r.elapsedSeconds,date:r.created})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  const educational=Object.values(games.reduce((m,r)=>{const row=m[r.gameId]||(m[r.gameId]={gameId:r.gameId,name:r.name,plays:0,bestScore:0,bestSeconds:null,lastDate:null});row.plays++;if(r.score>row.bestScore||r.score===row.bestScore&&(row.bestSeconds===null||r.seconds<row.bestSeconds)){row.bestScore=r.score;row.bestSeconds=r.seconds}row.lastDate ||=r.date;return m},{})).sort((a,b)=>b.plays-a.plays);
  const bAgg=new Map();for(const r of brains){const k=[r.gameId,r.level,r.shape||''].join('|');if(!bAgg.has(k))bAgg.set(k,{gameId:r.gameId,name:r.name,level:r.level,shape:r.shape,plays:0,wins:0,losses:0,draws:0,bestSeconds:null});const g=bAgg.get(k);g.plays++;if(r.outcome==='win')g.wins++;if(r.outcome==='loss')g.losses++;if(r.outcome==='draw')g.draws++;if(r.outcome==='complete'&&Number.isFinite(r.seconds)&&r.seconds>0)g.bestSeconds=g.bestSeconds===null?r.seconds:Math.min(g.bestSeconds,r.seconds)}
  const average=exams.length?Math.round(exams.reduce((v,r)=>v+(Number(r.score)||0),0)/exams.length):null;
  const label=(await studentLabels([sub]))[sub];
- return {studentName:label?.name||'',summary:{exams:exams.length,books:new Set(examRows.map(x=>x.bookId)).size,averageScore:average,educationalPlays:games.length,brainPlays:brains.length,analyzedExams:details.length},skills,exams:exams.slice(0,100),educational,brain:[...bAgg.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr')||a.level.localeCompare(b.level)),recentGames:games.slice(0,20),recentBrain:brains.slice(0,20),limits:{exams:examRows.length===200,educational:gameRaw.length===DEV_LIMIT_GAME,brain:brainRaw.length===DEV_LIMIT_BRAIN,skillExamSample:100},verification:'Oyun sonuçları tarayıcıdan bildirildiği için bağımsız olarak doğrulanmış yarışma sonuçları değildir.'};
+ return {studentName:label?.name||'',summary:{exams:exams.length,books:new Set(examRows.map(x=>x.bookId)).size,averageScore:average,educationalPlays:games.length,brainPlays:brains.length,atlasPlays:atlas.length,analyzedExams:details.length},skills,exams:exams.slice(0,100),educational,brain:[...bAgg.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr')||a.level.localeCompare(b.level)),recentGames:games.slice(0,20),recentBrain:brains.slice(0,20),atlas:atlas.slice(0,100),limits:{exams:examRows.length===200,educational:gameRaw.length===DEV_LIMIT_GAME,brain:brainRaw.length===DEV_LIMIT_BRAIN,skillExamSample:100},verification:'Oyun sonuçları tarayıcıdan bildirildiği için bağımsız olarak doğrulanmış yarışma sonuçları değildir.'};
 }
 async function handler_student_development_GET(req){try{const sub=await requireStudent(req);return out(await developmentData(sub))}catch(e){return respondError(e)}}
 async function handler_admin_development_students_GET(req){try{
  requireAdmin(req);
- const [examRaw,gameRaw,brainRaw]=await Promise.all([redis('LRANGE',keys.resultList,0,1999),redis('LRANGE',GAME_RESULTS,0,1999),redis('LRANGE',BRAIN_RESULTS,0,4999)]);
- const subs=[...new Set([...devParsed(examRaw),...devParsed(gameRaw),...devParsed(brainRaw)].map(r=>r.studentId).filter(v=>typeof v==='string'&&v.length>=8&&v.length<=200))];
+ const [examRaw,gameRaw,brainRaw,atlasRaw]=await Promise.all([redis('LRANGE',keys.resultList,0,1999),redis('LRANGE',GAME_RESULTS,0,1999),redis('LRANGE',BRAIN_RESULTS,0,4999),redis('LRANGE',ATLAS_RESULTS,0,2999)]);
+ const subs=[...new Set([...devParsed(examRaw),...devParsed(gameRaw),...devParsed(brainRaw),...devParsed(atlasRaw)].map(r=>r.studentId).filter(v=>typeof v==='string'&&v.length>=8&&v.length<=200))];
  const labels=await studentLabels(subs);return out({students:subs.map(studentId=>({studentId,name:labels[studentId]?.name||'',ref:studentId.slice(0,12)})).sort((a,b)=>(a.name||a.ref).localeCompare(b.name||b.ref,'tr')),limited:true});
 }catch(e){return respondError(e)}}
 async function handler_admin_development_GET(req){try{requireAdmin(req);const sub=String(new URL(req.url).searchParams.get('studentId')||'');if(sub.length<8||sub.length>200)return error('Öğrenci seçiniz.',400);return out(await developmentData(sub))}catch(e){return respondError(e)}}
 
 const handlers = {
+  'atlas-begin': {'POST': handler_atlas_begin_POST},
+  'atlas-complete': {'POST': handler_atlas_complete_POST},
+  'atlas-board': {'GET': handler_atlas_board_GET},
+  'admin-atlas': {'GET': handler_admin_atlas_GET},
+  'admin-atlas-settings': {'POST': handler_admin_atlas_settings_POST},
+  'admin-atlas-delete': {'POST': handler_admin_atlas_delete_POST},
   'login': {'GET': handler_login_GET, 'POST': handler_login_POST},
   'logout': {'POST': handler_logout_POST},
   'session': {'GET': handler_session_GET},
