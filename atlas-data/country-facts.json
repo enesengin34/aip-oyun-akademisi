@@ -9,7 +9,10 @@
       "iso2": "AW",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 101484,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "AFG": {
       "areaKm2": 652230,
@@ -19,7 +22,10 @@
       "iso2": "AF",
       "adminCount": 30,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 26023100,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "AGO": {
       "areaKm2": 1246700,
@@ -29,7 +35,10 @@
       "iso2": "AO",
       "adminCount": 25,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 24383301,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "AIA": {
       "areaKm2": 91,
@@ -39,7 +48,10 @@
       "iso2": "AI",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 13452,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ALB": {
       "areaKm2": 28748,
@@ -48,7 +60,10 @@
       "iso2": "AL",
       "adminCount": 37,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2895947,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ARE": {
       "areaKm2": 83600,
@@ -58,7 +73,10 @@
       "iso2": "AE",
       "adminCount": 7,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 9446000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ARG": {
       "areaKm2": 2780400,
@@ -67,7 +85,10 @@
       "iso2": "AR",
       "adminCount": 25,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 42669500,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ARM": {
       "areaKm2": 29743,
@@ -77,7 +98,10 @@
       "iso2": "AM",
       "adminCount": 11,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3009800,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ASM": {
       "areaKm2": 199,
@@ -87,7 +111,10 @@
       "iso2": "AS",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 55519,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ATF": {
       "areaKm2": 7747,
@@ -97,7 +124,10 @@
       "iso2": "TF",
       "adminCount": 4,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 140,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ATG": {
       "areaKm2": 442,
@@ -107,7 +137,10 @@
       "iso2": "AG",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 86295,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "AUS": {
       "areaKm2": 7692024,
@@ -116,7 +149,10 @@
       "adminSource": "curated",
       "capital": "Canberra",
       "capitalSource": "historical",
-      "iso2": "AU"
+      "iso2": "AU",
+      "population": 23696900,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "AUT": {
       "areaKm2": 83871,
@@ -125,7 +161,10 @@
       "adminSource": "curated",
       "capital": "Vienna",
       "capitalSource": "historical",
-      "iso2": "AT"
+      "iso2": "AT",
+      "population": 8527230,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "AZE": {
       "areaKm2": 86600,
@@ -135,7 +174,10 @@
       "iso2": "AZ",
       "adminCount": 71,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 9552500,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BDI": {
       "areaKm2": 27834,
@@ -145,7 +187,10 @@
       "iso2": "BI",
       "adminCount": 16,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 9530434,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BEL": {
       "areaKm2": 30528,
@@ -154,7 +199,10 @@
       "adminSource": "curated",
       "capital": "Brussels",
       "capitalSource": "historical",
-      "iso2": "BE"
+      "iso2": "BE",
+      "population": 11225469,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BEN": {
       "areaKm2": 112622,
@@ -164,7 +212,10 @@
       "iso2": "BJ",
       "adminCount": 12,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 9988068,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BFA": {
       "areaKm2": 272967,
@@ -174,7 +225,10 @@
       "iso2": "BF",
       "adminCount": 45,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 17322796,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BGD": {
       "areaKm2": 147570,
@@ -183,7 +237,10 @@
       "iso2": "BD",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 157486000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BGR": {
       "areaKm2": 110879,
@@ -192,7 +249,10 @@
       "iso2": "BG",
       "adminCount": 28,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 7245677,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BHR": {
       "areaKm2": 765,
@@ -202,7 +262,10 @@
       "iso2": "BH",
       "adminCount": 12,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1316500,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BHS": {
       "areaKm2": 13943,
@@ -212,7 +275,10 @@
       "iso2": "BS",
       "adminCount": 21,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 319031,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BIH": {
       "areaKm2": 51209,
@@ -222,7 +288,10 @@
       "iso2": "BA",
       "adminCount": 2,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3791622,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BLR": {
       "areaKm2": 207600,
@@ -232,7 +301,10 @@
       "iso2": "BY",
       "adminCount": 7,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 9475100,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BLZ": {
       "areaKm2": 22966,
@@ -242,7 +314,10 @@
       "iso2": "BZ",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 349728,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BMU": {
       "areaKm2": 54,
@@ -252,7 +327,10 @@
       "iso2": "BM",
       "adminCount": 11,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 64237,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BOL": {
       "areaKm2": 1098581,
@@ -262,7 +340,10 @@
       "iso2": "BO",
       "adminCount": 9,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10027254,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BRA": {
       "areaKm2": 8515767,
@@ -271,7 +352,10 @@
       "adminSource": "curated",
       "capital": "Brasília",
       "capitalSource": "historical",
-      "iso2": "BR"
+      "iso2": "BR",
+      "population": 203586000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BRB": {
       "areaKm2": 430,
@@ -281,7 +365,10 @@
       "iso2": "BB",
       "adminCount": 12,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 285000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BRN": {
       "areaKm2": 5765,
@@ -291,7 +378,10 @@
       "iso2": "BN",
       "adminCount": 4,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 393372,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BTN": {
       "areaKm2": 38394,
@@ -301,7 +391,10 @@
       "iso2": "BT",
       "adminCount": 18,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 755030,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "BWA": {
       "areaKm2": 582000,
@@ -311,7 +404,10 @@
       "iso2": "BW",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2024904,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CAF": {
       "areaKm2": 622984,
@@ -321,7 +417,10 @@
       "iso2": "CF",
       "adminCount": 17,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4709000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CAN": {
       "areaKm2": 9984670,
@@ -330,7 +429,10 @@
       "adminSource": "curated",
       "capital": "Ottawa",
       "capitalSource": "historical",
-      "iso2": "CA"
+      "iso2": "CA",
+      "population": 35540419,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CCK": {
       "areaKm2": 14,
@@ -340,7 +442,10 @@
       "iso2": "CC",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 550,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CHE": {
       "areaKm2": 41284,
@@ -349,7 +454,10 @@
       "adminSource": "curated",
       "capital": "Bern",
       "capitalSource": "historical",
-      "iso2": "CH"
+      "iso2": "CH",
+      "population": 8183800,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CHL": {
       "areaKm2": 756102,
@@ -358,7 +466,10 @@
       "iso2": "CL",
       "adminCount": 13,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 17819054,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CHN": {
       "areaKm2": 9640011,
@@ -367,7 +478,10 @@
       "adminSource": "curated",
       "capital": "Beijing",
       "capitalSource": "historical",
-      "iso2": "CN"
+      "iso2": "CN",
+      "population": 1367110000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CIV": {
       "areaKm2": 322463,
@@ -377,7 +491,10 @@
       "iso2": "CI",
       "adminCount": 58,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 23821000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CMR": {
       "areaKm2": 475442,
@@ -387,7 +504,10 @@
       "iso2": "CM",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 20386799,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "COD": {
       "areaKm2": 2344858,
@@ -397,7 +517,10 @@
       "iso2": "CD",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 69360000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "COG": {
       "areaKm2": 342000,
@@ -407,7 +530,10 @@
       "iso2": "CG",
       "adminCount": 11,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4559000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "COK": {
       "areaKm2": 236,
@@ -417,7 +543,10 @@
       "iso2": "CK",
       "adminCount": 16,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 14974,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "COL": {
       "areaKm2": 1141748,
@@ -426,7 +555,10 @@
       "iso2": "CO",
       "adminCount": 33,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 47907800,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "COM": {
       "areaKm2": 1862,
@@ -436,7 +568,10 @@
       "iso2": "KM",
       "adminCount": 7,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 763952,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CPV": {
       "areaKm2": 4033,
@@ -446,7 +581,10 @@
       "iso2": "CV",
       "adminCount": 16,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 518467,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CRI": {
       "areaKm2": 51100,
@@ -456,7 +594,10 @@
       "iso2": "CR",
       "adminCount": 7,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4713168,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CUB": {
       "areaKm2": 109884,
@@ -466,7 +607,10 @@
       "iso2": "CU",
       "adminCount": 15,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 11210064,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CXR": {
       "areaKm2": 135,
@@ -476,7 +620,10 @@
       "iso2": "CX",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2072,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CYM": {
       "areaKm2": 264,
@@ -486,7 +633,10 @@
       "iso2": "KY",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 55456,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CYP": {
       "areaKm2": 9251,
@@ -496,7 +646,10 @@
       "iso2": "CY",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 858000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "CZE": {
       "areaKm2": 78865,
@@ -506,7 +659,10 @@
       "iso2": "CZ",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10521600,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "DEU": {
       "areaKm2": 357114,
@@ -515,7 +671,10 @@
       "adminSource": "curated",
       "capital": "Berlin",
       "capitalSource": "historical",
-      "iso2": "DE"
+      "iso2": "DE",
+      "population": 80783000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "DJI": {
       "areaKm2": 23200,
@@ -525,7 +684,10 @@
       "iso2": "DJ",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 886000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "DMA": {
       "areaKm2": 751,
@@ -535,7 +697,10 @@
       "iso2": "DM",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 71293,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "DNK": {
       "areaKm2": 43094,
@@ -544,7 +709,10 @@
       "iso2": "DK",
       "adminCount": 16,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 5655750,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "DOM": {
       "areaKm2": 48671,
@@ -554,7 +722,10 @@
       "iso2": "DO",
       "adminCount": 30,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10378267,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "DZA": {
       "areaKm2": 2381741,
@@ -563,7 +734,10 @@
       "iso2": "DZ",
       "adminCount": 48,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 38700000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ECU": {
       "areaKm2": 276841,
@@ -572,7 +746,10 @@
       "iso2": "EC",
       "adminCount": 22,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 15888900,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "EGY": {
       "areaKm2": 1002450,
@@ -581,7 +758,10 @@
       "iso2": "EG",
       "adminCount": 26,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 87668100,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ERI": {
       "areaKm2": 117600,
@@ -591,7 +771,10 @@
       "iso2": "ER",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6536000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ESH": {
       "areaKm2": 266000,
@@ -601,7 +784,10 @@
       "iso2": "EH",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 586000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ESP": {
       "areaKm2": 505992,
@@ -610,7 +796,10 @@
       "adminSource": "curated",
       "capital": "Madrid",
       "capitalSource": "historical",
-      "iso2": "ES"
+      "iso2": "ES",
+      "population": 46507760,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "EST": {
       "areaKm2": 45227,
@@ -620,7 +809,10 @@
       "iso2": "EE",
       "adminCount": 15,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1315819,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ETH": {
       "areaKm2": 1104300,
@@ -629,7 +821,10 @@
       "iso2": "ET",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 87952991,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "FIN": {
       "areaKm2": 338424,
@@ -638,7 +833,10 @@
       "iso2": "FI",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 5470437,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "FJI": {
       "areaKm2": 18272,
@@ -647,7 +845,10 @@
       "iso2": "FJ",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 859178,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "FLK": {
       "areaKm2": 12173,
@@ -657,7 +858,10 @@
       "iso2": "FK",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "FRA": {
       "areaKm2": 640679,
@@ -666,7 +870,10 @@
       "adminSource": "curated",
       "capital": "Paris",
       "capitalSource": "historical",
-      "iso2": "FR"
+      "iso2": "FR",
+      "population": 66078000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "FRO": {
       "areaKm2": 1393,
@@ -676,7 +883,10 @@
       "iso2": "FO",
       "adminCount": 9,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 48605,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "FSM": {
       "areaKm2": 702,
@@ -686,7 +896,10 @@
       "iso2": "FM",
       "adminCount": 4,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 101351,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GAB": {
       "areaKm2": 267668,
@@ -696,7 +909,10 @@
       "iso2": "GA",
       "adminCount": 9,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1711000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GBR": {
       "areaKm2": 242900,
@@ -713,7 +929,10 @@
       "iso2": "GE",
       "adminCount": 64,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4490500,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GGY": {
       "areaKm2": 78,
@@ -723,7 +942,10 @@
       "iso2": "GG",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 63085,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GHA": {
       "areaKm2": 238533,
@@ -732,7 +954,10 @@
       "iso2": "GH",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 27043093,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GIB": {
       "areaKm2": 6,
@@ -742,7 +967,10 @@
       "iso2": "GI",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 30001,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GIN": {
       "areaKm2": 245857,
@@ -752,7 +980,10 @@
       "iso2": "GN",
       "adminCount": 34,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10628972,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GLP": {
       "capital": "Basse-Terre",
@@ -760,7 +991,10 @@
       "iso2": "GP",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 405739,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GMB": {
       "areaKm2": 11295,
@@ -770,7 +1004,10 @@
       "iso2": "GM",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1882450,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GNB": {
       "areaKm2": 36125,
@@ -780,7 +1017,10 @@
       "iso2": "GW",
       "adminCount": 9,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1746000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GNQ": {
       "areaKm2": 28051,
@@ -790,7 +1030,10 @@
       "iso2": "GQ",
       "adminCount": 7,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1430000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GRC": {
       "areaKm2": 131990,
@@ -799,7 +1042,10 @@
       "iso2": "GR",
       "adminCount": 52,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10992589,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GRD": {
       "areaKm2": 344,
@@ -809,7 +1055,10 @@
       "iso2": "GD",
       "adminCount": 7,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 103328,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GRL": {
       "areaKm2": 2166086,
@@ -819,7 +1068,10 @@
       "iso2": "GL",
       "adminCount": 3,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 56295,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GTM": {
       "areaKm2": 108889,
@@ -829,7 +1081,10 @@
       "iso2": "GT",
       "adminCount": 22,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 15806675,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GUF": {
       "capital": "Cayenne",
@@ -837,7 +1092,10 @@
       "iso2": "GF",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 237549,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GUM": {
       "areaKm2": 549,
@@ -847,7 +1105,10 @@
       "iso2": "GU",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 159358,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "GUY": {
       "areaKm2": 214969,
@@ -857,7 +1118,10 @@
       "iso2": "GY",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 784894,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "HKG": {
       "areaKm2": 1104,
@@ -867,7 +1131,10 @@
       "iso2": "HK",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 7234800,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "HMD": {
       "areaKm2": 412,
@@ -885,7 +1152,10 @@
       "iso2": "HN",
       "adminCount": 18,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 8725111,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "HRV": {
       "areaKm2": 56594,
@@ -894,7 +1164,10 @@
       "adminSource": "curated",
       "capital": "Zagreb",
       "capitalSource": "historical",
-      "iso2": "HR"
+      "iso2": "HR",
+      "population": 4267558,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "HTI": {
       "areaKm2": 27750,
@@ -904,7 +1177,10 @@
       "iso2": "HT",
       "adminCount": 9,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10745665,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "HUN": {
       "areaKm2": 93028,
@@ -913,7 +1189,10 @@
       "iso2": "HU",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 9879000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "IDN": {
       "areaKm2": 1904569,
@@ -922,7 +1201,10 @@
       "iso2": "ID",
       "adminCount": 33,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 252164800,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "IMN": {
       "areaKm2": 572,
@@ -932,7 +1214,10 @@
       "iso2": "IM",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 84497,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "IND": {
       "areaKm2": 3287590,
@@ -941,7 +1226,10 @@
       "adminSource": "curated",
       "capital": "New Delhi",
       "capitalSource": "historical",
-      "iso2": "IN"
+      "iso2": "IN",
+      "population": 1463865525,
+      "populationYear": "2025",
+      "populationSource": "Dünya Bankası (SP.POP.TOTL)"
     },
     "IOT": {
       "areaKm2": 60,
@@ -951,7 +1239,10 @@
       "iso2": "IO",
       "adminCount": 4,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "IRL": {
       "areaKm2": 70273,
@@ -960,7 +1251,10 @@
       "iso2": "IE",
       "adminCount": 26,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6378000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "IRN": {
       "areaKm2": 1648195,
@@ -970,7 +1264,10 @@
       "iso2": "IR",
       "adminCount": 28,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 77966400,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "IRQ": {
       "areaKm2": 438317,
@@ -979,7 +1276,10 @@
       "iso2": "IQ",
       "adminCount": 18,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 36004552,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ISL": {
       "areaKm2": 103000,
@@ -988,7 +1288,10 @@
       "iso2": "IS",
       "adminCount": 37,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 328170,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ISR": {
       "areaKm2": 20770,
@@ -998,7 +1301,10 @@
       "iso2": "IL",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 8268400,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ITA": {
       "areaKm2": 301336,
@@ -1007,7 +1313,10 @@
       "adminSource": "curated",
       "capital": "Rome",
       "capitalSource": "historical",
-      "iso2": "IT"
+      "iso2": "IT",
+      "population": 60769102,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "JAM": {
       "areaKm2": 10991,
@@ -1017,7 +1326,10 @@
       "iso2": "JM",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2717991,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "JEY": {
       "areaKm2": 116,
@@ -1027,7 +1339,10 @@
       "iso2": "JE",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 99000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "JOR": {
       "areaKm2": 89342,
@@ -1036,7 +1351,10 @@
       "iso2": "JO",
       "adminCount": 12,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6666960,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "JPN": {
       "areaKm2": 377930,
@@ -1045,7 +1363,10 @@
       "adminSource": "curated",
       "capital": "Tokyo",
       "capitalSource": "historical",
-      "iso2": "JP"
+      "iso2": "JP",
+      "population": 127080000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "KAZ": {
       "areaKm2": 2724900,
@@ -1055,7 +1376,10 @@
       "iso2": "KZ",
       "adminCount": 16,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 17377800,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "KEN": {
       "areaKm2": 580367,
@@ -1064,7 +1388,10 @@
       "iso2": "KE",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 41800000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "KGZ": {
       "areaKm2": 199951,
@@ -1074,7 +1401,10 @@
       "iso2": "KG",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 7343064,
+      "populationYear": "2025",
+      "populationSource": "Dünya Bankası (SP.POP.TOTL)"
     },
     "KHM": {
       "areaKm2": 181035,
@@ -1083,7 +1413,10 @@
       "iso2": "KH",
       "adminCount": 24,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 15184116,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "KIR": {
       "areaKm2": 811,
@@ -1093,7 +1426,10 @@
       "iso2": "KI",
       "adminCount": 29,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 106461,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "KNA": {
       "areaKm2": 261,
@@ -1103,7 +1439,10 @@
       "iso2": "KN",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 55000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "KOR": {
       "adminType": "Üst düzey idari bölüm",
@@ -1113,7 +1452,10 @@
       "areaSource": "historical",
       "capital": "Seoul",
       "capitalSource": "historical",
-      "iso2": "KR"
+      "iso2": "KR",
+      "population": 50423955,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "KWT": {
       "areaKm2": 17818,
@@ -1123,7 +1465,10 @@
       "iso2": "KW",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3268431,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LAO": {
       "areaKm2": 236800,
@@ -1133,7 +1478,10 @@
       "iso2": "LA",
       "adminCount": 18,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6693300,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LBN": {
       "areaKm2": 10452,
@@ -1143,7 +1491,10 @@
       "iso2": "LB",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4104000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LBR": {
       "areaKm2": 111369,
@@ -1153,7 +1504,10 @@
       "iso2": "LR",
       "adminCount": 13,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4397000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LBY": {
       "areaKm2": 1759540,
@@ -1162,7 +1516,10 @@
       "iso2": "LY",
       "adminCount": 25,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6253000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LCA": {
       "areaKm2": 616,
@@ -1172,7 +1529,10 @@
       "iso2": "LC",
       "adminCount": 11,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 184000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LIE": {
       "areaKm2": 160,
@@ -1182,7 +1542,10 @@
       "iso2": "LI",
       "adminCount": 11,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 37132,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LKA": {
       "areaKm2": 65610,
@@ -1192,7 +1555,10 @@
       "iso2": "LK",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 20277597,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LSO": {
       "areaKm2": 30355,
@@ -1202,7 +1568,10 @@
       "iso2": "LS",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2098000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LTU": {
       "areaKm2": 65300,
@@ -1212,7 +1581,10 @@
       "iso2": "LT",
       "adminCount": 54,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2927310,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LUX": {
       "areaKm2": 2586,
@@ -1222,7 +1594,10 @@
       "iso2": "LU",
       "adminCount": 3,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 549700,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "LVA": {
       "areaKm2": 64559,
@@ -1232,7 +1607,10 @@
       "iso2": "LV",
       "adminCount": 33,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1991800,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MAC": {
       "areaKm2": 30,
@@ -1240,7 +1618,10 @@
       "iso2": "MO",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 631000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MAR": {
       "areaKm2": 446550,
@@ -1249,7 +1630,10 @@
       "iso2": "MA",
       "adminCount": 39,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 33465000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MCO": {
       "areaKm2": 2.02,
@@ -1259,7 +1643,10 @@
       "iso2": "MC",
       "adminCount": 4,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 36950,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MDA": {
       "areaKm2": 33846,
@@ -1269,7 +1656,10 @@
       "iso2": "MD",
       "adminCount": 12,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3557600,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MDG": {
       "areaKm2": 587041,
@@ -1278,7 +1668,10 @@
       "iso2": "MG",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 21842167,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MDV": {
       "areaKm2": 300,
@@ -1288,7 +1681,10 @@
       "iso2": "MV",
       "adminCount": 20,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 341256,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MEX": {
       "areaKm2": 1964375,
@@ -1297,7 +1693,10 @@
       "adminSource": "curated",
       "capital": "Mexico City",
       "capitalSource": "historical",
-      "iso2": "MX"
+      "iso2": "MX",
+      "population": 119713203,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MHL": {
       "areaKm2": 181,
@@ -1307,7 +1706,10 @@
       "iso2": "MH",
       "adminCount": 33,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 56086,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MKD": {
       "areaKm2": 25713,
@@ -1317,7 +1719,10 @@
       "iso2": "MK",
       "adminCount": 123,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2058539,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MLI": {
       "areaKm2": 1240192,
@@ -1327,7 +1732,10 @@
       "iso2": "ML",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 15768000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MLT": {
       "areaKm2": 316,
@@ -1337,7 +1745,10 @@
       "iso2": "MT",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 416055,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MMR": {
       "areaKm2": 676578,
@@ -1361,7 +1772,10 @@
       "iso2": "MN",
       "adminCount": 21,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2987733,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MNP": {
       "areaKm2": 464,
@@ -1371,7 +1785,10 @@
       "iso2": "MP",
       "adminCount": 4,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 53883,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MOZ": {
       "areaKm2": 801590,
@@ -1381,7 +1798,10 @@
       "iso2": "MZ",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 25041922,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MRT": {
       "areaKm2": 1030700,
@@ -1391,7 +1811,10 @@
       "iso2": "MR",
       "adminCount": 13,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3545620,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MSR": {
       "areaKm2": 102,
@@ -1401,7 +1824,10 @@
       "iso2": "MS",
       "adminCount": 3,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4922,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MTQ": {
       "capital": "Fort-de-France",
@@ -1409,7 +1835,10 @@
       "iso2": "MQ",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 386486,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MUS": {
       "areaKm2": 2040,
@@ -1419,7 +1848,10 @@
       "iso2": "MU",
       "adminCount": 12,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1261208,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MWI": {
       "areaKm2": 118484,
@@ -1429,7 +1861,10 @@
       "iso2": "MW",
       "adminCount": 27,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 15805239,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MYS": {
       "areaKm2": 330803,
@@ -1438,7 +1873,10 @@
       "iso2": "MY",
       "adminCount": 15,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 30430500,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "MYT": {
       "capital": "Mamoudzou",
@@ -1446,7 +1884,10 @@
       "iso2": "YT",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 212645,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NAM": {
       "areaKm2": 825615,
@@ -1456,7 +1897,10 @@
       "iso2": "NA",
       "adminCount": 13,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2113077,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NCL": {
       "areaKm2": 18575,
@@ -1466,7 +1910,10 @@
       "iso2": "NC",
       "adminCount": 3,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 268767,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NER": {
       "areaKm2": 1267000,
@@ -1476,7 +1923,10 @@
       "iso2": "NE",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 17138707,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NFK": {
       "areaKm2": 36,
@@ -1486,7 +1936,10 @@
       "iso2": "NF",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2302,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NGA": {
       "areaKm2": 923768,
@@ -1495,7 +1948,10 @@
       "iso2": "NG",
       "adminCount": 37,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 178517000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NIC": {
       "areaKm2": 130373,
@@ -1505,7 +1961,10 @@
       "iso2": "NI",
       "adminCount": 17,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6134270,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NIU": {
       "areaKm2": 260,
@@ -1515,7 +1974,10 @@
       "iso2": "NU",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1613,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NLD": {
       "areaKm2": 41850,
@@ -1524,7 +1986,10 @@
       "adminSource": "curated",
       "capital": "Amsterdam",
       "capitalSource": "historical",
-      "iso2": "NL"
+      "iso2": "NL",
+      "population": 16881000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NOR": {
       "areaKm2": 323802,
@@ -1533,7 +1998,10 @@
       "iso2": "NO",
       "adminCount": 19,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 5156450,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NPL": {
       "areaKm2": 147181,
@@ -1542,7 +2010,10 @@
       "iso2": "NP",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 27646053,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NRU": {
       "areaKm2": 21,
@@ -1552,7 +2023,10 @@
       "iso2": "NR",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10084,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "NZL": {
       "areaKm2": 270467,
@@ -1561,7 +2035,10 @@
       "iso2": "NZ",
       "adminCount": 105,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4547900,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "OMN": {
       "areaKm2": 309500,
@@ -1571,7 +2048,10 @@
       "iso2": "OM",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4089076,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PAK": {
       "areaKm2": 881912,
@@ -1580,7 +2060,10 @@
       "iso2": "PK",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 188410000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PAN": {
       "areaKm2": 75417,
@@ -1590,7 +2073,10 @@
       "iso2": "PA",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3713312,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PCN": {
       "areaKm2": 47,
@@ -1600,7 +2086,10 @@
       "iso2": "PN",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 56,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PER": {
       "areaKm2": 1285216,
@@ -1609,7 +2098,10 @@
       "iso2": "PE",
       "adminCount": 25,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 30814175,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PHL": {
       "areaKm2": 342353,
@@ -1618,7 +2110,10 @@
       "iso2": "PH",
       "adminCount": 133,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 100697400,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PLW": {
       "areaKm2": 459,
@@ -1628,7 +2123,10 @@
       "iso2": "PW",
       "adminCount": 18,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 20901,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PNG": {
       "areaKm2": 462840,
@@ -1638,7 +2136,10 @@
       "iso2": "PG",
       "adminCount": 20,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 7398500,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "POL": {
       "areaKm2": 312679,
@@ -1647,7 +2148,10 @@
       "iso2": "PL",
       "adminCount": 16,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 38496000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PRI": {
       "areaKm2": 8870,
@@ -1657,7 +2161,10 @@
       "iso2": "PR",
       "adminCount": 78,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3615086,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PRK": {
       "areaKm2": 120538,
@@ -1667,7 +2174,10 @@
       "iso2": "KP",
       "adminCount": 12,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 25027000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PRT": {
       "areaKm2": 92090,
@@ -1676,7 +2186,10 @@
       "iso2": "PT",
       "adminCount": 20,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10477800,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PRY": {
       "areaKm2": 406752,
@@ -1685,7 +2198,10 @@
       "iso2": "PY",
       "adminCount": 18,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6893727,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "PSE": {
       "capital": "Ramallah (idari merkez)",
@@ -1700,7 +2216,10 @@
       "iso2": "PF",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 268270,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "QAT": {
       "areaKm2": 11586,
@@ -1710,7 +2229,10 @@
       "iso2": "QA",
       "adminCount": 9,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2269672,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "REU": {
       "capital": "Saint-Denis",
@@ -1718,7 +2240,10 @@
       "iso2": "RE",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 840974,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ROU": {
       "areaKm2": 238391,
@@ -1727,7 +2252,10 @@
       "iso2": "RO",
       "adminCount": 41,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 19942642,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "RUS": {
       "areaKm2": 17124442,
@@ -1736,7 +2264,10 @@
       "iso2": "RU",
       "adminCount": 89,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 146233000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "RWA": {
       "areaKm2": 26338,
@@ -1746,7 +2277,10 @@
       "iso2": "RW",
       "adminCount": 12,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10996891,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SAU": {
       "areaKm2": 2149690,
@@ -1755,7 +2289,10 @@
       "iso2": "SA",
       "adminCount": 13,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 30770375,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SDN": {
       "areaKm2": 1886068,
@@ -1765,7 +2302,10 @@
       "iso2": "SD",
       "adminCount": 26,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 37289406,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SEN": {
       "areaKm2": 196722,
@@ -1774,7 +2314,10 @@
       "iso2": "SN",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 13508715,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SGP": {
       "areaKm2": 710,
@@ -1784,7 +2327,10 @@
       "iso2": "SG",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 5469700,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SGS": {
       "capital": "King Edward Point",
@@ -1792,7 +2338,10 @@
       "iso2": "GS",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 30,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SHN": {
       "capital": "Jamestown",
@@ -1800,7 +2349,10 @@
       "iso2": "SH",
       "adminCount": 3,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 4255,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SJM": {
       "capital": "Longyearbyen",
@@ -1808,7 +2360,10 @@
       "iso2": "SJ",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2562,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SLB": {
       "areaKm2": 28896,
@@ -1818,7 +2373,10 @@
       "iso2": "SB",
       "adminCount": 11,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 581344,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SLE": {
       "areaKm2": 71740,
@@ -1828,7 +2386,10 @@
       "iso2": "SL",
       "adminCount": 4,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6205000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SLV": {
       "areaKm2": 21041,
@@ -1838,7 +2399,10 @@
       "iso2": "SV",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6401240,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SMR": {
       "areaKm2": 61,
@@ -1848,7 +2412,10 @@
       "iso2": "SM",
       "adminCount": 9,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 32743,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SOM": {
       "areaKm2": 637657,
@@ -1858,7 +2425,10 @@
       "iso2": "SO",
       "adminCount": 18,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10806000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SPM": {
       "areaKm2": 242,
@@ -1868,7 +2438,10 @@
       "iso2": "PM",
       "adminCount": 2,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6081,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SRB": {
       "areaKm2": 49037,
@@ -1877,7 +2450,10 @@
       "iso2": "RS",
       "adminCount": 29,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 7186862,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SSD": {
       "areaKm2": 619745,
@@ -1887,7 +2463,10 @@
       "iso2": "SS",
       "adminCount": 22,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 11384393,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "STP": {
       "areaKm2": 964,
@@ -1897,7 +2476,10 @@
       "iso2": "ST",
       "adminCount": 2,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 187356,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SUR": {
       "areaKm2": 163820,
@@ -1907,7 +2489,10 @@
       "iso2": "SR",
       "adminCount": 10,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 534189,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SVK": {
       "areaKm2": 49037,
@@ -1916,7 +2501,10 @@
       "iso2": "SK",
       "adminCount": 8,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 5415949,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SVN": {
       "areaKm2": 20273,
@@ -1926,7 +2514,10 @@
       "iso2": "SI",
       "adminCount": 147,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 2064966,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SWE": {
       "areaKm2": 450295,
@@ -1935,7 +2526,10 @@
       "iso2": "SE",
       "adminCount": 21,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 9737521,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SWZ": {
       "areaKm2": 17364,
@@ -1945,7 +2539,10 @@
       "iso2": "SZ",
       "adminCount": 4,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1106189,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SYC": {
       "areaKm2": 452,
@@ -1955,7 +2552,10 @@
       "iso2": "SC",
       "adminCount": 23,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 89949,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "SYR": {
       "areaKm2": 185180,
@@ -1965,7 +2565,10 @@
       "iso2": "SY",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 22964324,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TCD": {
       "areaKm2": 1284000,
@@ -1975,7 +2578,10 @@
       "iso2": "TD",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 13211000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TGO": {
       "areaKm2": 56785,
@@ -1985,7 +2591,10 @@
       "iso2": "TG",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 6993000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "THA": {
       "areaKm2": 513120,
@@ -1994,7 +2603,10 @@
       "iso2": "TH",
       "adminCount": 76,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 64871000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TJK": {
       "areaKm2": 143100,
@@ -2004,7 +2616,10 @@
       "iso2": "TJ",
       "adminCount": 3,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 8161000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TKL": {
       "areaKm2": 12,
@@ -2014,7 +2629,10 @@
       "iso2": "TK",
       "adminCount": 3,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1411,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TKM": {
       "areaKm2": 488100,
@@ -2024,7 +2642,10 @@
       "iso2": "TM",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 5838064,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TLS": {
       "areaKm2": 14874,
@@ -2034,7 +2655,10 @@
       "iso2": "TL",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1172390,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TON": {
       "areaKm2": 747,
@@ -2044,7 +2668,10 @@
       "iso2": "TO",
       "adminCount": 3,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 103252,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TTO": {
       "areaKm2": 5130,
@@ -2054,7 +2681,10 @@
       "iso2": "TT",
       "adminCount": 11,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 1328019,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TUN": {
       "areaKm2": 163610,
@@ -2063,7 +2693,10 @@
       "iso2": "TN",
       "adminCount": 23,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 10982754,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TUR": {
       "adminType": "İl",
@@ -2072,7 +2705,10 @@
       "adminSource": "curated",
       "capital": "Ankara",
       "capitalSource": "historical",
-      "iso2": "TR"
+      "iso2": "TR",
+      "population": 76667864,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TUV": {
       "areaKm2": 26,
@@ -2082,7 +2718,10 @@
       "iso2": "TV",
       "adminCount": 1,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 11323,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TWN": {
       "areaKm2": 36193,
@@ -2092,7 +2731,10 @@
       "iso2": "TW",
       "adminCount": 24,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 23424615,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "TZA": {
       "areaKm2": 945087,
@@ -2102,7 +2744,10 @@
       "iso2": "TZ",
       "adminCount": 25,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 47421786,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "UGA": {
       "areaKm2": 241550,
@@ -2111,7 +2756,10 @@
       "iso2": "UG",
       "adminCount": 45,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 34856813,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "UKR": {
       "areaKm2": 603700,
@@ -2120,7 +2768,10 @@
       "iso2": "UA",
       "adminCount": 27,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 42973696,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "URY": {
       "areaKm2": 181034,
@@ -2129,7 +2780,10 @@
       "iso2": "UY",
       "adminCount": 19,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 3404189,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "USA": {
       "areaKm2": 9629091,
@@ -2138,7 +2792,10 @@
       "adminSource": "curated",
       "capital": "Washington D.C.",
       "capitalSource": "historical",
-      "iso2": "US"
+      "iso2": "US",
+      "population": 319259000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "UZB": {
       "areaKm2": 447400,
@@ -2148,7 +2805,10 @@
       "iso2": "UZ",
       "adminCount": 14,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 37053428,
+      "populationYear": "2025",
+      "populationSource": "Dünya Bankası (SP.POP.TOTL)"
     },
     "VCT": {
       "areaKm2": 389,
@@ -2158,7 +2818,10 @@
       "iso2": "VC",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 109000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "VEN": {
       "areaKm2": 916445,
@@ -2168,7 +2831,10 @@
       "iso2": "VE",
       "adminCount": 25,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 30206307,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "VNM": {
       "areaKm2": 331212,
@@ -2178,7 +2844,10 @@
       "iso2": "VN",
       "adminCount": 61,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 89708900,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "VUT": {
       "areaKm2": 12189,
@@ -2188,7 +2857,10 @@
       "iso2": "VU",
       "adminCount": 6,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 264652,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "WLF": {
       "areaKm2": 142,
@@ -2198,7 +2870,10 @@
       "iso2": "WF",
       "adminCount": 3,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 13135,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "WSM": {
       "areaKm2": 2842,
@@ -2208,7 +2883,10 @@
       "iso2": "WS",
       "adminCount": 11,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 187820,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "YEM": {
       "areaKm2": 527968,
@@ -2218,7 +2896,10 @@
       "iso2": "YE",
       "adminCount": 17,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 25956000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ZAF": {
       "areaKm2": 1221037,
@@ -2227,7 +2908,10 @@
       "iso2": "ZA",
       "adminCount": 9,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 54002000,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ZMB": {
       "areaKm2": 752612,
@@ -2237,7 +2921,10 @@
       "iso2": "ZM",
       "adminCount": 9,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 15023315,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     },
     "ZWE": {
       "areaKm2": 390757,
@@ -2247,7 +2934,11 @@
       "iso2": "ZW",
       "adminCount": 5,
       "adminType": "İdari birim",
-      "adminSource": "historical"
+      "adminSource": "historical",
+      "population": 13061239,
+      "populationYear": "2014 civarı",
+      "populationSource": "countryinfo arşivi (güncel değil)"
     }
-  }
+  },
+  "populationNote": "Nüfus alanlarında yerel yedek olarak tarih belirtilmiş arşiv değerleri vardır; IND/UZB/KGZ değerleri Dünya Bankası 2025. Çevrim içi güncellemeler önceliklidir. Arşiv nüfusları güncel nüfus değildir."
 }

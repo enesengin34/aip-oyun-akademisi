@@ -49,10 +49,11 @@ const AIPAtlas=(()=>{
   const render=(remote={},note='Yerel başvuru verisi')=>{
     const area=typeof remote.area==='number'&&remote.area>0?remote.area:local.areaKm2;
     const cap=remote.capital||c?.capital||local.capital||null;
-    const pop=remote.population;
+    const pop=(typeof remote.population==='number'&&remote.population>0)?remote.population:local.population;
+    const populationSource=(typeof remote.population==='number'&&remote.population>0)?(note.includes('Dünya Bankası')?note:'Çevrim içi ülke servisi (referans yılı belirtilmemiş)'):(local.population?`${local.populationSource||'Yerel veri'} · ${local.populationYear||'yıl bilgisi yok'}`:'Nüfus verisi bulunamadı');
     const admin=local.adminCount&&local.adminType?`${num(local.adminCount)} ${local.adminType}${local.adminSource==='historical'?' (arşiv bilgisi; güncelliği doğrulanmadı)':''}`:'Doğrulanmış idari bölüm sayısı bulunamadı';
     const areaNote=!remote.area&&local.areaSource==='historical'?' (başvuru verisi)':'';
-    host.innerHTML=`<h3>🌍 ${esc(title)}</h3><dl class="atlas-fact-grid"><dt>Ülke adı</dt><dd>${esc(title)}</dd><dt>Yüzölçümü</dt><dd>${area?esc(num(area)+' km²'+areaNote):'Bilgi bulunamadı'}</dd><dt>Nüfus</dt><dd>${typeof pop==='number'&&pop>0?esc(num(pop)):'Güncel veri alınamadı'}</dd><dt>Başkenti</dt><dd>${cap?esc(Array.isArray(cap)?cap.join(', '):cap):'Bilgi bulunamadı'}</dd><dt>Şehir / Eyalet Sayısı</dt><dd>${esc(admin)}</dd></dl><p class="atlas-fact-source">${esc(note)} · İl, eyalet ve bölge kavramları ülkelere göre farklıdır. Arşiv idari birim sayıları güncel resmî sayılar değildir.</p>`;
+    host.innerHTML=`<h3>🌍 ${esc(title)}</h3><dl class="atlas-fact-grid"><dt>Ülke adı</dt><dd>${esc(title)}</dd><dt>Yüzölçümü</dt><dd>${area?esc(num(area)+' km²'+areaNote):'Bilgi bulunamadı'}</dd><dt>Nüfus</dt><dd>${typeof pop==='number'&&pop>0?esc(num(pop)):'Bilgi bulunamadı'}<small class="atlas-population-source">${esc(populationSource)}</small></dd><dt>Başkenti</dt><dd>${cap?esc(Array.isArray(cap)?cap.join(', '):cap):'Bilgi bulunamadı'}</dd><dt>Şehir / Eyalet Sayısı</dt><dd>${esc(admin)}</dd></dl><p class="atlas-fact-source">${esc(note)} · İl, eyalet ve bölge kavramları ülkelere göre farklıdır. Arşiv idari birim sayıları güncel resmî sayılar değildir.</p>`;
   };
   host.hidden=false;
   render(previous?.data||{},previous?.note||'Yerel başvuru verisi; çevrim içi güncel bilgi kontrol ediliyor…');
@@ -109,7 +110,10 @@ const AIPAtlas=(()=>{
    if(!dragMoved&&distance<=7)return;
    if(!dragMoved){dragMoved=true;mapNode.classList.add('atlas-dragging');try{mapNode.setPointerCapture(e.pointerId)}catch(_){}}
    const bb=mapNode.getBoundingClientRect();if(!bb.width||!bb.height)return;
-   const dx=(e.clientX-start.x)/bb.width*start.box[2],dy=(e.clientY-start.y)/bb.height*start.box[3];
+   // Mobilde bir parmak kaydırması haritayı yeterince taşımalıdır.
+   // Yakınlaştırılmış haritada normal oran çok yavaştı; dokunmada 2.4× pan hızı.
+   const panSpeed=e.pointerType==='touch'?2.4:1;
+   const dx=(e.clientX-start.x)/bb.width*start.box[2]*panSpeed,dy=(e.clientY-start.y)/bb.height*start.box[3]*panSpeed;
    viewBox[0]=Math.max(0,Math.min(1000-viewBox[2],start.box[0]-dx));
    viewBox[1]=Math.max(0,Math.min(520-viewBox[3],start.box[1]-dy));updateView();
  });
