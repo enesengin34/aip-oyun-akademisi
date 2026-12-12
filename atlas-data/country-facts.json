@@ -3,7 +3,8 @@
   "countries": {
     "TUR": {
       "adminType": "İl",
-      "adminCount": 81
+      "adminCount": 81,
+      "areaKm2": 783562
     },
     "DEU": {
       "areaKm2": 357114,

@@ -79,12 +79,12 @@ const AIPAtlas=(()=>{
  mapNode.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;
    if(start)return;dragMoved=false;suppressClick=false;
    start={id:e.pointerId,x:e.clientX,y:e.clientY,box:[...viewBox]};
-   try{mapNode.setPointerCapture(e.pointerId)}catch(_){}
+   // Do not capture a tap/click: capture would retarget the click from the country path to the SVG.
  });
  mapNode.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;
    const distance=Math.hypot(e.clientX-start.x,e.clientY-start.y);
    if(!dragMoved&&distance<=7)return;
-   dragMoved=true;mapNode.classList.add('atlas-dragging');
+   if(!dragMoved){dragMoved=true;mapNode.classList.add('atlas-dragging');try{mapNode.setPointerCapture(e.pointerId)}catch(_){}}
    const bb=mapNode.getBoundingClientRect();if(!bb.width||!bb.height)return;
    const dx=(e.clientX-start.x)/bb.width*start.box[2],dy=(e.clientY-start.y)/bb.height*start.box[3];
    viewBox[0]=Math.max(0,Math.min(1000-viewBox[2],start.box[0]-dx));
