@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const ctx=vm.createContext({});vm.runInContext(readFileSync(new URL('../atlas-turkiye.js',import.meta.url),'utf8')+'\nglobalThis.tr=AIPTurkeyAtlas;',ctx);
+const tr=ctx.tr;
+const geometry={type:'Polygon',coordinates:[[[30,40],[31,40],[31,39],[30,40]]]};
+const fixture=()=>({type:'FeatureCollection',features:tr.records.map(r=>({properties:{il_kodu:r.code},geometry}))});
+test('81 unique plate codes, regions and population records',()=>{assert.equal(tr.records.length,81);assert.equal(new Set(tr.records.map(r=>r.code)).size,81);assert.ok(tr.records.every(r=>r.region&&r.population>0));assert.equal(tr.records.reduce((a,r)=>a+r.population,0),86092168);assert.equal(tr.records.reduce((a,r)=>a+r.districts,0),973);assert.ok(tr.records.every(r=>r.area>0));assert.equal(tr.records[33].name,'İstanbul');assert.equal(tr.records[80].name,'Düzce')});
+test('valid 81-feature input maps plates to paths',()=>{const g=fixture();g.features[0].geometry={type:'MultiPolygon',coordinates:[geometry.coordinates,geometry.coordinates]};const f=tr.normalize(g);assert.equal(f.length,81);assert.equal(f[0].name,'Adana');assert.equal(f[0].d.split('Z').length,3)});
+test('incomplete or duplicate map is rejected',()=>{const g=fixture();g.features.pop();assert.throws(()=>tr.normalize(g));const d=fixture();d.features[1].properties.il_kodu='01';assert.throws(()=>tr.normalize(d))});
+test('invalid geometry rejected',()=>{const g=fixture();g.features[0].geometry={type:'Point',coordinates:[1,2]};assert.throws(()=>tr.normalize(g))});
