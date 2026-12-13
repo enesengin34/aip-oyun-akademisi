@@ -301,7 +301,7 @@ async function handler_usage_POST(req){
   const b=await data(req,700),label=b.label,mode=b.mode;
   if(!validUsageLabel(label)||!['view','active'].includes(mode))return error('Geçersiz kullanım kaydı.',400);
   const ip=(req.headers.get('x-forwarded-for')||'unknown').split(',')[0];if(!await throttle('usage:'+ip,2500,86400))return error('Kullanım sınırı.',429);
-  const day=new Date().toISOString().slice(0,10);
+  const day=new Date().toISOString().slice(0,settings.limit);
   const k=usageKey(day),field=`${mode==='view'?'v':'s'}:${label}`;
   if(mode==='active'&&(!Number.isInteger(b.seconds)||b.seconds<1||b.seconds>60))return error('Geçersiz süre.',400);
   await redis('HINCRBY',k,field,mode==='view'?1:b.seconds);
@@ -312,7 +312,7 @@ async function handler_usage_POST(req){
 function usageMap(raw){if(!raw)return {};if(Array.isArray(raw)){const o={};for(let i=0;i<raw.length;i+=2)o[raw[i]]=Number(raw[i+1]||0);return o}if(typeof raw==='object'){return Object.fromEntries(Object.entries(raw).map(([k,v])=>[k,Number(v||0)]))}return {}}
 async function recentUsage(){
  const days=[];const totals=new Map();
- for(let offset=6;offset>=0;offset--){const dt=new Date();dt.setUTCHours(12,0,0,0);dt.setUTCDate(dt.getUTCDate()-offset);const day=dt.toISOString().slice(0,10);const obj=usageMap(await redis('HGETALL',usageKey(day)));let visits=0,seconds=0;
+ for(let offset=6;offset>=0;offset--){const dt=new Date();dt.setUTCHours(12,0,0,0);dt.setUTCDate(dt.getUTCDate()-offset);const day=dt.toISOString().slice(0,settings.limit);const obj=usageMap(await redis('HGETALL',usageKey(day)));let visits=0,seconds=0;
  for(const [key,value] of Object.entries(obj)){const type=key.slice(0,2),label=key.slice(2);if(!validUsageLabel(label))continue;let item=totals.get(label)||{name:label,views:0,seconds:0};if(type==='v:'){item.views+=value;visits+=value}else if(type==='s:'){item.seconds+=value;seconds+=value}totals.set(label,item)}days.push({day,views:visits,seconds})}
  return {days,items:[...totals.values()].sort((a,b)=>b.views-a.views).slice(0,100)};
 }
@@ -808,36 +808,36 @@ async function handler_admin_brain_settings_POST(req){if(!sameOrigin(req))return
 // V15.0 — Student-authenticated Atlas results. Gameplay answers are client-reported.
 const ATLAS_RESULTS='aip:atlas:v150:results';
 const ATLAS_PUBLIC='aip:atlas:v150:public';
-const ATLAS_MODES=['countries','flags','capitals','continents','rivers','seas','lakes','mountains','deserts','islands','volcanoes','straits','cities'];
+const ATLAS_MODES=['countryhunt','countries','flags','capitals','continents','rivers','seas','lakes','mountains','deserts','islands','volcanoes','straits','cities'];
 const ATLAS_REGIONS=['world','Europe','Asia','Africa','North America','South America','Oceania'];
 const ATLAS_LEVELS=['easy','normal','hard'];
 const atlasRunKey=t=>'aip:atlas:v150:run:'+t;
 const atlasValid=b=>ATLAS_MODES.includes(String(b.mode))&&ATLAS_REGIONS.includes(String(b.region))&&ATLAS_LEVELS.includes(String(b.level))&&[10,20,25].includes(Number(b.count));
-async function atlasSettings(){try{const d=JSON.parse(await redis('GET',ATLAS_PUBLIC));return {visible:!!d.visible,limit:d.limit===10?10:5}}catch{return {visible:false,limit:5}}}
+async function atlasSettings(){try{const d=JSON.parse(await redis('GET',ATLAS_PUBLIC));return {visible:!!d.visible,limit:10,questionSeconds:Number.isInteger(d.questionSeconds)&&d.questionSeconds>=5&&d.questionSeconds<=15?d.questionSeconds:10}}catch{return {visible:false,limit:10,questionSeconds:10}}}
 async function atlasRows(){const raw=await redis('LRANGE',ATLAS_RESULTS,0,2999);return (raw||[]).flatMap(x=>{try{return [JSON.parse(x)]}catch{return []}})}
 async function handler_atlas_begin_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
  const sub=await requireStudent(req),b=await data(req,400);if(!atlasValid(b))return error('Atlas ayarları geçersiz.',400);
  if(!await throttle('atlas-start:'+sub,80,3600))return error('Atlas başlatma sınırına ulaşıldı.',429);
- const ticket=crypto.randomUUID(),started=NOW();await redis('SET',atlasRunKey(ticket),JSON.stringify({sub,mode:b.mode,region:b.region,level:b.level,count:Number(b.count),started}),'EX',3600);return out({ticket,startedAt:started});
+ const ticket=crypto.randomUUID(),started=NOW(),settings=await atlasSettings();await redis('SET',atlasRunKey(ticket),JSON.stringify({sub,mode:b.mode,region:b.region,level:b.level,count:Number(b.count),started,questionSeconds:settings.questionSeconds}),'EX',3600);return out({ticket,startedAt:started,questionSeconds:settings.questionSeconds});
 }catch(e){return respondError(e)}}
 async function handler_atlas_complete_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
  const sub=await requireStudent(req),b=await data(req,650),ticket=String(b.ticket||'');if(!/^[a-f0-9-]{36}$/.test(ticket)||!atlasValid(b))return error('Atlas sonucu geçersiz.',400);
  const raw=await redis('GET',atlasRunKey(ticket));if(!raw)return error('Oyun süresi doldu veya sonuç daha önce kaydedildi.',409);
- const run=JSON.parse(raw),elapsed=NOW()-run.started,count=Number(b.count),correct=Number(b.correct),seconds=Number(b.seconds);
- if(run.sub!==sub||run.mode!==b.mode||run.region!==b.region||run.level!==b.level||run.count!==count||elapsed<3||elapsed>3600||!Number.isInteger(correct)||correct<0||correct>count||!Number.isInteger(seconds)||seconds<1||seconds>elapsed+5)return error('Atlas sonucu doğrulanamadı.',400);
+ const run=JSON.parse(raw),elapsed=NOW()-run.started,count=Number(b.count),correct=Number(b.correct),seconds=Number(b.seconds),blank=b.blank===undefined?0:Number(b.blank);
+ if(run.sub!==sub||run.mode!==b.mode||run.region!==b.region||run.level!==b.level||run.count!==count||elapsed<3||elapsed>3600||!Number.isInteger(correct)||correct<0||correct>count||!Number.isInteger(blank)||blank<0||blank>count-correct||!Number.isInteger(seconds)||seconds<1||seconds>elapsed+5)return error('Atlas sonucu doğrulanamadı.',400);
  const consumed=await redis('DEL',atlasRunKey(ticket));if(Number(consumed)!==1)return error('Bu oyun sonucu işlenmiş.',409);
- const result={id:crypto.randomUUID(),studentId:sub,mode:run.mode,region:run.region,level:run.level,count,correct,score:Math.round(correct/count*100),elapsedSeconds:elapsed,created:new Date().toISOString(),verification:'client-reported'};
+ const result={id:crypto.randomUUID(),studentId:sub,questionSeconds:run.questionSeconds||10,mode:run.mode,region:run.region,level:run.level,count,correct,wrong:count-correct-blank,blank,score:Math.round(correct/count*100),elapsedSeconds:elapsed,created:new Date().toISOString(),verification:'client-reported'};
  await redis('LPUSH',ATLAS_RESULTS,JSON.stringify(result));await redis('LTRIM',ATLAS_RESULTS,0,2999);
  return out({ok:true,score:result.score,elapsedSeconds:elapsed});
 }catch(e){return respondError(e)}}
 async function handler_atlas_board_GET(req){try{
  const u=new URL(req.url).searchParams,b={mode:u.get('mode'),region:u.get('region'),level:u.get('level'),count:Number(u.get('count'))};if(!atlasValid(b))return error('Atlas seçimi geçersiz.',400);
  const settings=await atlasSettings();if(!settings.visible)return out({visible:false,rows:[]});
- const rows=(await atlasRows()).filter(x=>x.mode===b.mode&&x.region===b.region&&x.level===b.level&&x.count===b.count).sort((a,b)=>b.correct-a.correct||a.elapsedSeconds-b.elapsedSeconds||String(a.created).localeCompare(String(b.created))).slice(0,settings.limit);
+ const rows=(await atlasRows()).filter(x=>x.mode===b.mode&&x.region===b.region&&x.level===b.level&&x.count===b.count).sort((a,b)=>b.correct-a.correct||a.elapsedSeconds-b.elapsedSeconds||String(a.created).localeCompare(String(b.created))).slice(0,10);
  const names=await studentLabels(rows.map(r=>r.studentId));return out({visible:true,rows:rows.map((x,i)=>({rank:i+1,name:publicStudentInitials(names[x.studentId]?.name),correct:x.correct,count:x.count,elapsedSeconds:x.elapsedSeconds}))});
 }catch(e){return respondError(e)}}
 async function handler_admin_atlas_GET(req){try{requireAdmin(req);const results=await atlasRows();return out({results:results.slice(0,200),studentLabels:await studentLabels(results.slice(0,200).map(r=>r.studentId)),settings:await atlasSettings(),limited:true})}catch(e){return respondError(e)}}
-async function handler_admin_atlas_settings_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{requireAdmin(req);const b=await data(req,300);if(typeof b.visible!=='boolean'||![5,10].includes(Number(b.limit)))return error('Geçersiz sıralama ayarı.',400);await redis('SET',ATLAS_PUBLIC,JSON.stringify({visible:b.visible,limit:Number(b.limit)}));return out({ok:true})}catch(e){return respondError(e)}}
+async function handler_admin_atlas_settings_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{requireAdmin(req);const b=await data(req,300);if(typeof b.visible!=='boolean'||Number(b.limit)!==10||!Number.isInteger(b.questionSeconds)||b.questionSeconds<5||b.questionSeconds>15)return error('Geçersiz sıralama veya süre ayarı.',400);await redis('SET',ATLAS_PUBLIC,JSON.stringify({visible:b.visible,limit:Number(b.limit),questionSeconds:b.questionSeconds}));return out({ok:true})}catch(e){return respondError(e)}}
 async function handler_admin_atlas_delete_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
  requireAdmin(req);const b=await data(req,450),id=String(b.id||'');if(!/^[a-f0-9-]{36}$/.test(id))return error('Kayıt kimliği geçersiz.',400);
  const all=await redis('LRANGE',ATLAS_RESULTS,0,2999),exact=all.find(x=>{try{return JSON.parse(x).id===id}catch{return false}});if(!exact)return error('Atlas kaydı bulunamadı.',404);
