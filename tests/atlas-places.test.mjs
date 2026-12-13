@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const data=JSON.parse(readFileSync(new URL('../atlas-data/atlas-questions.json',import.meta.url),'utf8'));
+const src=readFileSync(new URL('../atlas.js',import.meta.url),'utf8');
+const ctx=vm.createContext({input:data});
+vm.runInContext(src.replace('return {open,leave,modes};','return {learningPlaces,placeFilters,setup:(layer,mode,placeFilter,region)=>{data=input;state={layer,mode,placeFilter,region}}};')+'\nglobalThis.atlas=AIPAtlas;',ctx);
+const a=ctx.atlas;
+test('physical exploration includes all 76 records with unique ids and notes',()=>{a.setup('physical','countries','all','world');const p=a.learningPlaces();assert.equal(p.length,76);assert.equal(new Set(p.map(x=>x.id)).size,76);assert.ok(p.every(x=>x.fact&&x.kind));});
+test('category and continent filters compose',()=>{a.setup('physical','countries','mountains','Asia');const p=a.learningPlaces();assert.ok(p.length>0&&p.length<10);assert.ok(p.every(x=>x.kind==='mountains'&&x.continent==='Asya'));});
+test('political map hides physical markers and retains city category',()=>{a.setup('political','mountains','all','world');assert.equal(a.learningPlaces().length,0);a.setup('political','cities','all','world');assert.equal(a.learningPlaces().length,12);});
+test('filter markup includes all eight categories and alternate selector',()=>{const html=a.placeFilters();assert.equal((html.match(/data-place-filter=/g)||[]).length,9);assert.match(html,/id="atlas-place-list"/);});

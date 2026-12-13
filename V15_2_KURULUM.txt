@@ -1,0 +1,8 @@
+AİP Dünya Atlası V15.2 — Siyasi ve Fiziki Harita Katmanları
+13.12.2026
+
+Bu paket gönderilen V15.1.3 GitHub arşivinden hazırlanmıştır. API ve yönetici giriş dosyaları değiştirilmedi. Mevcut dosyaların üzerine aynı klasör düzeniyle yükleyin; atlas-data klasöründeki yeni görsel ve kaynak bilgileri dahil edilmelidir. GitHub commit sonrasında Vercel dağıtımını kontrol edin.
+
+Öğrenme modunda Siyasi Harita / Fiziki Harita düğmeleri bulunur. Katman değişiminde yakınlaştırma korunur. Siyasi haritada ülke adları (sığan ülkeler), fiziki haritada NOAA ETOPO1 renkli relief ve mevcut coğrafya noktaları gösterilir. Yarışmada uygun katman otomatik seçilir, ülke adları cevap olarak görünmez. Nehirler nokta olarak gösterilir; tüm güzergâh çizgileri yoktur. Ova kategorisi veya yeni soru havuzu eklenmedi.
+
+Yerel Node testleri: 14/14. Tarayıcı navigasyonu çalışma ortamında engellendiğinden gerçek dokunmatik, görsel ve canlı yönetici oturumu doğrulanmadı. Canlıya almadan önce masaüstü ve telefonda katmanları, yakınlaştırmayı, ülke kartlarını ve yönetici panelini kontrol edin. Gerekirse önceki commit'e dönün.
