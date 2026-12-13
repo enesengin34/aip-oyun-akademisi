@@ -251,6 +251,17 @@ $('be-import').onsubmit=async e=>{e.preventDefault();let fd=new FormData(e.targe
 $('be-backup').onclick=async()=>{try{let r=await api('admin-backup');let blob=new Blob([JSON.stringify(r,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kitap-sinavlari-yedek.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){status(e.message)}};
 $('be-export').onclick=()=>{let rows=[['Tarih','Kitap','Öğrenci adı','15 haneli numara','Öğrenci takma kimliği','Doğru','Toplam','Puan','Tamamlama süresi (saniye)','Süre doldu mu'],...result.results.map(r=>[r.created,(books.find(b=>b.id===r.bookId)||{}).title||r.bookId,result.studentLabels?.[r.studentId]?.name||'',result.studentLabels?.[r.studentId]?.externalId||'',r.studentId,r.correct,r.total,r.score,r.elapsedSeconds??'',r.timedOut?'Evet':'Hayır'])];let csv='\ufeff'+rows.map(a=>a.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kitap-sinav-sonuclari.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
 aipPages['be-exam']={page:1,size:25};aipWireExamPager(result.results,result.studentLabels);
-}catch(e){adminEntry(e.message)}}
+}catch(e){
+  // V15.1.2: A dashboard/API failure must never be mistaken for failed authentication.
+  // Keep the existing administrator session and offer a non-login retry.
+  let authenticated=false;
+  try{const check=await api('session');authenticated=Boolean(check.admin)}catch{}
+  if(!authenticated){adminEntry(e.message);return}
+  const description=String(e?.message||'Bilinmeyen sunucu hatası');
+  app.innerHTML=top('YÖNETİCİYE ÖZEL','Yönetim Paneli','Yönetici oturumunuz açık. Panel verileri henüz yüklenemedi.')+
+    `<section class="be-card be-narrow"><h2>Panel verileri yüklenemedi</h2><p class="be-note">Yönetici oturumunuz açık; yeniden şifre girmeyin.</p><p class="be-note" role="alert">${escape(description)}</p><div class="be-row"><button type="button" class="v12-btn v12-btn-accent" id="be-admin-retry">Yeniden dene (şifresiz)</button><button type="button" class="secondary" id="be-admin-home">Ana sayfa</button></div></section>`;
+  $('be-admin-retry').onclick=()=>adminPanel();
+  $('be-admin-home').onclick=()=>{location.hash='';};
+}}
 return {landing,adminEntry,adminLanding};
 })();
