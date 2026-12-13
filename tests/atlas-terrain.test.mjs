@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const ctx=vm.createContext({});for(const file of ['atlas-terrain.js','atlas-ilce.js'])vm.runInContext(readFileSync(new URL('../'+file,import.meta.url),'utf8'),ctx);const a=vm.runInContext('AIPTerrain',ctx),d=vm.runInContext('AIPDistrictAtlas',ctx);
+const rows=[{name:'Test',polygons:[[[[28,40],[29,40],[29,41],[28,41],[28,40]]]]}];
+test('Terrarium RGB decodes elevation in metres',()=>{assert.equal(a.height(128,0,0),0);assert.equal(a.height(131,232,128),1000.5);assert.equal(a.height(127,255,0),-1);});
+test('Mercator alignment for boundaries and raster',()=>{const p=a.projection(rows),[x,y]=p.pt([28,40]);assert.ok(x>=40&&x<=960&&y>=35&&y<=455);const r=d.layout(rows,p)[0];assert.ok(r.d.startsWith(`M${x.toFixed(2)},${y.toFixed(2)}`));assert.ok(p.pt([28,41])[1]<y);});
+test('Tile plan covers bounds and limits network load',()=>{const p=a.projection(rows),q=a.plan(p);assert.ok((q.x1-q.x0+1)*(q.y1-q.y0+1)<=24);assert.ok(q.x0/q.n<=p.a&&(q.x1+1)/q.n>=p.c);assert.ok(q.y0/q.n<=p.b&&(q.y1+1)/q.n>=p.d);});
+test('Elevation bands distinguish lowlands and heights',()=>{assert.notDeepEqual(a.color(-20),a.color(20));assert.notDeepEqual(a.color(20),a.color(2000));});
