@@ -1,0 +1,782 @@
+[
+  {
+    "name": "Everest Dağı",
+    "pt": [
+      86.93,
+      27.99
+    ],
+    "kind": "mountains",
+    "fact": "Nepal ile Çin sınırındadır; deniz seviyesinden yaklaşık 8.849 metre yüksekliğiyle dünyanın en yüksek zirvesidir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Kilimanjaro Dağı",
+    "pt": [
+      37.36,
+      -3.07
+    ],
+    "kind": "mountains",
+    "fact": "Tanzanya’dadır; Afrika’nın en yüksek dağıdır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Ağrı Dağı",
+    "pt": [
+      44.3,
+      39.7
+    ],
+    "kind": "mountains",
+    "fact": "Türkiye’nin en yüksek dağıdır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Elbruz Dağı",
+    "pt": [
+      42.44,
+      43.35
+    ],
+    "kind": "mountains",
+    "fact": "Kafkas Dağları’nda, Rusya’da bulunur.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Mont Blanc",
+    "pt": [
+      6.86,
+      45.83
+    ],
+    "kind": "mountains",
+    "fact": "Alpler’in en yüksek zirvesidir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Fuji Dağı",
+    "pt": [
+      138.73,
+      35.36
+    ],
+    "kind": "mountains",
+    "fact": "Japonya’nın en yüksek dağı ve bir yanardağdır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Aconcagua Dağı",
+    "pt": [
+      -70.01,
+      -32.65
+    ],
+    "kind": "mountains",
+    "fact": "Arjantin’de, And Dağları’nda bulunur.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Denali Dağı",
+    "pt": [
+      -151,
+      63.07
+    ],
+    "kind": "mountains",
+    "fact": "Alaska’da bulunur; Kuzey Amerika’nın en yüksek zirvesidir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "And Dağları",
+    "pt": [
+      -70,
+      -21
+    ],
+    "kind": "mountains",
+    "fact": "Güney Amerika’nın batısı boyunca uzanan büyük sıradağlardır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Himalayalar",
+    "pt": [
+      82,
+      29
+    ],
+    "kind": "mountains",
+    "fact": "Asya’da uzanan, Everest’i de içeren sıradağlardır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Nil Nehri",
+    "pt": [
+      31,
+      18
+    ],
+    "kind": "rivers",
+    "fact": "Kuzeydoğu Afrika’dan Akdeniz’e ulaşır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Amazon Nehri",
+    "pt": [
+      -64,
+      -3
+    ],
+    "kind": "rivers",
+    "fact": "And Dağları çevresinden doğup Atlas Okyanusu’na ulaşır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Mississippi Nehri",
+    "pt": [
+      -91,
+      35
+    ],
+    "kind": "rivers",
+    "fact": "ABD’nin orta kesiminden Meksika Körfezi’ne akar.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Tuna Nehri",
+    "pt": [
+      20,
+      45
+    ],
+    "kind": "rivers",
+    "fact": "Orta ve Güneydoğu Avrupa’dan Karadeniz’e ulaşır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Fırat Nehri",
+    "pt": [
+      39,
+      37
+    ],
+    "kind": "rivers",
+    "fact": "Türkiye’den doğar; Suriye ve Irak’tan geçer.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Dicle Nehri",
+    "pt": [
+      43,
+      35
+    ],
+    "kind": "rivers",
+    "fact": "Türkiye’den doğar ve Irak’ta Fırat ile birleşir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Ganj Nehri",
+    "pt": [
+      83,
+      25
+    ],
+    "kind": "rivers",
+    "fact": "Himalayalar’dan doğar; Hindistan ve Bangladeş’ten geçer.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Yangtze Nehri",
+    "pt": [
+      111,
+      30
+    ],
+    "kind": "rivers",
+    "fact": "Çin’in en uzun nehridir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Nijer Nehri",
+    "pt": [
+      3,
+      13
+    ],
+    "kind": "rivers",
+    "fact": "Batı Afrika’da geniş bir yay çizerek Gine Körfezi’ne ulaşır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Volga Nehri",
+    "pt": [
+      46,
+      50
+    ],
+    "kind": "rivers",
+    "fact": "Rusya’da akar ve Hazar Denizi’ne dökülür.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Van Gölü",
+    "pt": [
+      43,
+      38.5
+    ],
+    "kind": "lakes",
+    "fact": "Türkiye’nin en büyük gölüdür; suyu sodalıdır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Baykal Gölü",
+    "pt": [
+      108,
+      53
+    ],
+    "kind": "lakes",
+    "fact": "Rusya’da yer alır ve dünyanın en derin gölüdür.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Victoria Gölü",
+    "pt": [
+      33,
+      0
+    ],
+    "kind": "lakes",
+    "fact": "Doğu Afrika’da, Ekvator yakınında bulunur.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Tanganika Gölü",
+    "pt": [
+      29,
+      -6
+    ],
+    "kind": "lakes",
+    "fact": "Doğu Afrika’daki uzun ve derin göllerden biridir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Titicaca Gölü",
+    "pt": [
+      -69,
+      -15.8
+    ],
+    "kind": "lakes",
+    "fact": "Peru ile Bolivya arasında, And Dağları’nda bulunur.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Superior Gölü",
+    "pt": [
+      -88,
+      47.5
+    ],
+    "kind": "lakes",
+    "fact": "ABD ile Kanada arasındaki Büyük Göller’den biridir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Michigan Gölü",
+    "pt": [
+      -87,
+      44
+    ],
+    "kind": "lakes",
+    "fact": "Tamamı ABD sınırları içinde bulunan bir Büyük Göl’dür.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Ladoga Gölü",
+    "pt": [
+      31,
+      61
+    ],
+    "kind": "lakes",
+    "fact": "Rusya’nın kuzeybatısında yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Çad Gölü",
+    "pt": [
+      14,
+      13
+    ],
+    "kind": "lakes",
+    "fact": "Sahel bölgesinde bulunur; yüzeyi zamanla değişir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Malavi Gölü",
+    "pt": [
+      34.5,
+      -12
+    ],
+    "kind": "lakes",
+    "fact": "Doğu Afrika’da, Malavi, Mozambik ve Tanzanya arasında bulunur.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Sahra Çölü",
+    "pt": [
+      13,
+      23
+    ],
+    "kind": "deserts",
+    "fact": "Kuzey Afrika’da uzanan dünyanın en büyük sıcak çölüdür.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Gobi Çölü",
+    "pt": [
+      105,
+      43
+    ],
+    "kind": "deserts",
+    "fact": "Moğolistan ve Çin’de yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Atakama Çölü",
+    "pt": [
+      -69,
+      -23
+    ],
+    "kind": "deserts",
+    "fact": "Güney Amerika’nın batısındaki çok kurak bir bölgedir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Arabistan Çölü",
+    "pt": [
+      46,
+      23
+    ],
+    "kind": "deserts",
+    "fact": "Arap Yarımadası’nın büyük bölümünde uzanır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Kalahari Çölü",
+    "pt": [
+      22,
+      -23
+    ],
+    "kind": "deserts",
+    "fact": "Güney Afrika bölgesinde yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Namib Çölü",
+    "pt": [
+      14,
+      -24
+    ],
+    "kind": "deserts",
+    "fact": "Afrika’nın güneybatı kıyısında uzanır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Taklamakan Çölü",
+    "pt": [
+      82,
+      39
+    ],
+    "kind": "deserts",
+    "fact": "Çin’in batısında, Tarım Havzası’ndadır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Büyük Victoria Çölü",
+    "pt": [
+      125,
+      -29
+    ],
+    "kind": "deserts",
+    "fact": "Avustralya’nın güney iç kesimlerindedir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Mojave Çölü",
+    "pt": [
+      -116,
+      35
+    ],
+    "kind": "deserts",
+    "fact": "ABD’nin güneybatısında yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Patagonya Çölü",
+    "pt": [
+      -68,
+      -46
+    ],
+    "kind": "deserts",
+    "fact": "Arjantin’in güneyinde, And Dağları’nın doğusunda uzanır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Madagaskar",
+    "pt": [
+      47,
+      -19
+    ],
+    "kind": "islands",
+    "fact": "Afrika’nın güneydoğusunda, Hint Okyanusu’ndadır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Grönland",
+    "pt": [
+      -42,
+      72
+    ],
+    "kind": "islands",
+    "fact": "Kuzey Atlantik ile Arktik Okyanusu arasındadır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Borneo",
+    "pt": [
+      114,
+      1
+    ],
+    "kind": "islands",
+    "fact": "Endonezya, Malezya ve Brunei arasında paylaşılır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Sumatra",
+    "pt": [
+      102,
+      -1
+    ],
+    "kind": "islands",
+    "fact": "Endonezya’nın batısındaki büyük adalardandır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Sri Lanka",
+    "pt": [
+      80.7,
+      7.8
+    ],
+    "kind": "islands",
+    "fact": "Hindistan’ın güneyinde yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Küba",
+    "pt": [
+      -79,
+      22
+    ],
+    "kind": "islands",
+    "fact": "Karayip Denizi bölgesinde yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "İzlanda",
+    "pt": [
+      -19,
+      65
+    ],
+    "kind": "islands",
+    "fact": "Kuzey Atlantik’te volkanik bir adadır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Honshu Adası",
+    "pt": [
+      138,
+      37
+    ],
+    "kind": "islands",
+    "fact": "Japonya’nın en büyük adasıdır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Sicilya",
+    "pt": [
+      14.2,
+      37.6
+    ],
+    "kind": "islands",
+    "fact": "İtalya’nın güneyinde, Akdeniz’de yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Tazmanya",
+    "pt": [
+      147,
+      -42
+    ],
+    "kind": "islands",
+    "fact": "Avustralya anakarasının güneyindeki adadır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Etna Yanardağı",
+    "pt": [
+      15,
+      37.7
+    ],
+    "kind": "volcanoes",
+    "fact": "İtalya’nın Sicilya Adası’nda bulunur.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Vezüv Yanardağı",
+    "pt": [
+      14.4,
+      40.8
+    ],
+    "kind": "volcanoes",
+    "fact": "İtalya’da Napoli yakınında yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Fuji Yanardağı",
+    "pt": [
+      138.7,
+      35.4
+    ],
+    "kind": "volcanoes",
+    "fact": "Japonya’nın simgelerinden biridir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Krakatau Yanardağı",
+    "pt": [
+      105.4,
+      -6.1
+    ],
+    "kind": "volcanoes",
+    "fact": "Endonezya’da Sunda Boğazı’ndaki volkanik adalar grubundadır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Mauna Loa",
+    "pt": [
+      -155.6,
+      19.5
+    ],
+    "kind": "volcanoes",
+    "fact": "Hawaii’de bulunan büyük bir kalkan yanardağıdır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Eyjafjallajökull",
+    "pt": [
+      -19.6,
+      63.6
+    ],
+    "kind": "volcanoes",
+    "fact": "İzlanda’da buzulla kaplı bir yanardağdır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Popocatépetl",
+    "pt": [
+      -98.6,
+      19
+    ],
+    "kind": "volcanoes",
+    "fact": "Meksika’da yer alan etkin bir yanardağdır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Kilimanjaro",
+    "pt": [
+      37.4,
+      -3
+    ],
+    "kind": "volcanoes",
+    "fact": "Tanzanya’da bulunan volkanik bir dağ kütlesidir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "İstanbul Boğazı",
+    "pt": [
+      29.1,
+      41.1
+    ],
+    "kind": "straits",
+    "fact": "Karadeniz ile Marmara Denizi’ni bağlar.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Çanakkale Boğazı",
+    "pt": [
+      26.4,
+      40.2
+    ],
+    "kind": "straits",
+    "fact": "Marmara Denizi ile Ege Denizi’ni bağlar.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Cebelitarık Boğazı",
+    "pt": [
+      -5.5,
+      36
+    ],
+    "kind": "straits",
+    "fact": "Akdeniz ile Atlas Okyanusu’nu bağlar.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Hürmüz Boğazı",
+    "pt": [
+      56.5,
+      26.5
+    ],
+    "kind": "straits",
+    "fact": "Basra Körfezi ile Umman Körfezi’ni bağlar.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Bering Boğazı",
+    "pt": [
+      -169,
+      65.9
+    ],
+    "kind": "straits",
+    "fact": "Asya ile Kuzey Amerika’yı ayırır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Malakka Boğazı",
+    "pt": [
+      100.2,
+      3.4
+    ],
+    "kind": "straits",
+    "fact": "Malay Yarımadası ile Sumatra arasında uzanır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Süveyş Kanalı",
+    "pt": [
+      32.3,
+      30.1
+    ],
+    "kind": "straits",
+    "fact": "Akdeniz ile Kızıldeniz’i birleştiren yapay su yoludur.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Panama Kanalı",
+    "pt": [
+      -79.7,
+      9.1
+    ],
+    "kind": "straits",
+    "fact": "Atlas ve Pasifik okyanusları arasında geçiş sağlayan yapay su yoludur.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Akdeniz",
+    "pt": [
+      19,
+      36
+    ],
+    "kind": "seas",
+    "fact": "Avrupa, Afrika ve Asya arasında yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Karadeniz",
+    "pt": [
+      34,
+      43
+    ],
+    "kind": "seas",
+    "fact": "Türkiye’nin kuzeyindeki denizdir; İstanbul Boğazı ile Marmara’ya bağlanır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Baltık Denizi",
+    "pt": [
+      20,
+      57
+    ],
+    "kind": "seas",
+    "fact": "Kuzey Avrupa’da yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Kızıldeniz",
+    "pt": [
+      39,
+      21
+    ],
+    "kind": "seas",
+    "fact": "Afrika ile Arap Yarımadası arasında uzanır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Hazar Denizi",
+    "pt": [
+      51,
+      42
+    ],
+    "kind": "seas",
+    "fact": "Dış denizlere doğal bağlantısı olmayan büyük bir iç su kütlesidir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Karayip Denizi",
+    "pt": [
+      -74,
+      16
+    ],
+    "kind": "seas",
+    "fact": "Orta Amerika ve Karayip adaları arasında yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Japon Denizi",
+    "pt": [
+      135,
+      40
+    ],
+    "kind": "seas",
+    "fact": "Japonya ile Asya anakarası arasındadır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Kuzey Denizi",
+    "pt": [
+      3,
+      56
+    ],
+    "kind": "seas",
+    "fact": "Britanya ile Avrupa anakarası arasındadır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Umman Denizi",
+    "pt": [
+      63,
+      23
+    ],
+    "kind": "seas",
+    "fact": "Hint Okyanusu’nun kuzeybatısında yer alır.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Bering Denizi",
+    "pt": [
+      -174,
+      58
+    ],
+    "kind": "seas",
+    "fact": "Alaska ile Rusya arasındaki bölgenin güneyindedir.",
+    "source": "AİP Dünya Atlası mevcut eğitim verisi"
+  },
+  {
+    "name": "Zugspitze",
+    "pt": [
+      10.9858,
+      47.421
+    ],
+    "kind": "mountains",
+    "fact": "Almanya’nın en yüksek zirvesi, 2.962 m.",
+    "source": "WMO / Bavyera İstatistik Kurumu"
+  },
+  {
+    "name": "Monte Amiata",
+    "pt": [
+      11.633,
+      42.9
+    ],
+    "kind": "volcanoes",
+    "fact": "Toskana’da volkanik kökenli dağ, yaklaşık 1.738 m.",
+    "source": "Monte Amiata — Wikipedia (koordinat ve yükselti)"
+  }
+]
