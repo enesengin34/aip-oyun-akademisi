@@ -844,28 +844,33 @@ const ATLAS_MODES=['countryhunt','countries','flags','capitals','continents','ri
 const ATLAS_REGIONS=['world','Europe','Asia','Africa','North America','South America','Oceania'];
 const ATLAS_LEVELS=['easy','normal','hard'];
 const atlasRunKey=t=>'aip:atlas:v150:run:'+t;
-const atlasValid=b=>ATLAS_MODES.includes(String(b.mode))&&ATLAS_REGIONS.includes(String(b.region))&&ATLAS_LEVELS.includes(String(b.level))&&[10,20,25].includes(Number(b.count));
+const ATLAS_DETAIL_MODES=['tr_province','tr_district','tr_plate','tr_region','tr_history','wd_region','wd_city','wd_nature'];
+const atlasDetail=b=>ATLAS_DETAIL_MODES.includes(b.mode);
+const atlasDetailValid=b=>atlasDetail(b)&&b.level==='normal'&&Number.isInteger(Number(b.count))&&Number(b.count)>=1&&Number(b.count)<=25&&(b.mode==='tr_district'?/^TR:(0[1-9]|[1-7][0-9]|8[01])$/.test(b.region):b.mode.startsWith('tr_')?b.region==='TR:all':/^[A-Z]{3}:(?:0:all|[1-4]:[a-f0-9]{64})$/.test(b.region));
+const atlasValid=b=>atlasDetailValid(b)||ATLAS_MODES.includes(String(b.mode))&&ATLAS_REGIONS.includes(String(b.region))&&ATLAS_LEVELS.includes(String(b.level))&&[10,20,25].includes(Number(b.count));
 async function atlasSettings(){try{const d=JSON.parse(await redis('GET',ATLAS_PUBLIC));return {visible:!!d.visible,limit:10,questionSeconds:Number.isInteger(d.questionSeconds)&&d.questionSeconds>=5&&d.questionSeconds<=15?d.questionSeconds:10}}catch{return {visible:false,limit:10,questionSeconds:10}}}
 async function atlasRows(){const raw=await redis('LRANGE',ATLAS_RESULTS,0,2999);return (raw||[]).flatMap(x=>{try{return [JSON.parse(x)]}catch{return []}})}
 async function handler_atlas_begin_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
- const sub=await requireStudent(req),b=await data(req,400);if(!atlasValid(b))return error('Atlas ayarları geçersiz.',400);
+ const sub=await requireStudent(req),b=await data(req,900);if(!atlasValid(b)|| (atlasDetail(b)&&(typeof b.scopeLabel!=='string'||!b.scopeLabel.trim()||b.scopeLabel.length>120)))return error('Atlas ayarları geçersiz.',400);
  if(!await throttle('atlas-start:'+sub,80,3600))return error('Atlas başlatma sınırına ulaşıldı.',429);
- const ticket=crypto.randomUUID(),started=NOW(),settings=await atlasSettings();await redis('SET',atlasRunKey(ticket),JSON.stringify({sub,mode:b.mode,region:b.region,level:b.level,count:Number(b.count),started,questionSeconds:settings.questionSeconds}),'EX',3600);return out({ticket,startedAt:started,questionSeconds:settings.questionSeconds});
+ const ticket=crypto.randomUUID(),started=NOW(),settings=await atlasSettings();await redis('SET',atlasRunKey(ticket),JSON.stringify({sub,mode:b.mode,region:b.region,level:b.level,count:Number(b.count),scopeLabel:atlasDetail(b)?b.scopeLabel:undefined,started,questionSeconds:settings.questionSeconds}),'EX',3600);return out({ticket,startedAt:started,questionSeconds:settings.questionSeconds});
 }catch(e){return respondError(e)}}
 async function handler_atlas_complete_POST(req){if(!sameOrigin(req))return error('İstek kaynağı geçersiz.',403);try{
  const sub=await requireStudent(req),b=await data(req,650),ticket=String(b.ticket||'');if(!/^[a-f0-9-]{36}$/.test(ticket)||!atlasValid(b))return error('Atlas sonucu geçersiz.',400);
  const raw=await redis('GET',atlasRunKey(ticket));if(!raw)return error('Oyun süresi doldu veya sonuç daha önce kaydedildi.',409);
  const run=JSON.parse(raw),elapsed=NOW()-run.started,count=Number(b.count),correct=Number(b.correct),seconds=Number(b.seconds),blank=b.blank===undefined?0:Number(b.blank);
- if(run.sub!==sub||run.mode!==b.mode||run.region!==b.region||run.level!==b.level||run.count!==count||elapsed<3||elapsed>3600||!Number.isInteger(correct)||correct<0||correct>count||!Number.isInteger(blank)||blank<0||blank>count-correct||!Number.isInteger(seconds)||seconds<1||seconds>elapsed+5)return error('Atlas sonucu doğrulanamadı.',400);
+ if(run.sub!==sub||run.mode!==b.mode||run.region!==b.region||run.level!==b.level||run.count!==count||elapsed<(atlasDetail(b)?0:3)||elapsed>3600||!Number.isInteger(correct)||correct<0||correct>count||!Number.isInteger(blank)||blank<0||blank>count-correct||!Number.isInteger(seconds)||seconds<1||seconds>elapsed+5)return error('Atlas sonucu doğrulanamadı.',400);
  const consumed=await redis('DEL',atlasRunKey(ticket));if(Number(consumed)!==1)return error('Bu oyun sonucu işlenmiş.',409);
- const result={id:crypto.randomUUID(),studentId:sub,questionSeconds:run.questionSeconds||10,mode:run.mode,region:run.region,level:run.level,count,correct,wrong:count-correct-blank,blank,score:Math.round(correct/count*100),elapsedSeconds:elapsed,created:new Date().toISOString(),verification:'client-reported'};
+ const result={id:crypto.randomUUID(),studentId:sub,questionSeconds:run.questionSeconds||10,mode:run.mode,region:run.region,scopeLabel:run.scopeLabel,level:run.level,count,correct,wrong:count-correct-blank,blank,score:Math.round(correct/count*100),elapsedSeconds:elapsed,created:new Date().toISOString(),verification:'client-reported'};
  await redis('LPUSH',ATLAS_RESULTS,JSON.stringify(result));await redis('LTRIM',ATLAS_RESULTS,0,2999);
  return out({ok:true,score:result.score,elapsedSeconds:elapsed});
 }catch(e){return respondError(e)}}
 async function handler_atlas_board_GET(req){try{
  const u=new URL(req.url).searchParams,b={mode:u.get('mode'),region:u.get('region'),level:u.get('level'),count:Number(u.get('count'))};if(!atlasValid(b))return error('Atlas seçimi geçersiz.',400);
  const settings=await atlasSettings();if(!settings.visible)return out({visible:false,rows:[]});
- const rows=(await atlasRows()).filter(x=>x.mode===b.mode&&x.region===b.region&&x.level===b.level&&x.count===b.count).sort((a,b)=>b.correct-a.correct||a.elapsedSeconds-b.elapsedSeconds||String(a.created).localeCompare(String(b.created))).slice(0,10);
+ const detail=atlasDetail(b),qs=Number(u.get('questionSeconds'));if(detail&&(!Number.isInteger(qs)||qs<5||qs>15))return error('Soru süresi geçersiz.',400);
+ const ordered=(await atlasRows()).filter(x=>x.mode===b.mode&&x.region===b.region&&x.level===b.level&&x.count===b.count&&(!detail||x.questionSeconds===qs)).sort((a,b)=>b.correct-a.correct||a.elapsedSeconds-b.elapsedSeconds||String(a.created).localeCompare(String(b.created)));
+ const seen=new Set(),rows=ordered.filter(x=>{if(!detail)return true;if(seen.has(x.studentId))return false;seen.add(x.studentId);return true;}).slice(0,10);
  const names=await studentLabels(rows.map(r=>r.studentId));return out({visible:true,rows:rows.map((x,i)=>({rank:i+1,name:publicStudentInitials(names[x.studentId]?.name),correct:x.correct,count:x.count,elapsedSeconds:x.elapsedSeconds}))});
 }catch(e){return respondError(e)}}
 async function handler_admin_atlas_GET(req){try{requireAdmin(req);const results=await atlasRows();return out({results:results.slice(0,200),studentLabels:await studentLabels(results.slice(0,200).map(r=>r.studentId)),settings:await atlasSettings(),limited:true})}catch(e){return respondError(e)}}
@@ -893,7 +898,7 @@ async function developmentData(sub){
  const gameNames=Object.fromEntries(GAMES.map(g=>[g.id,g.title||g.name||g.id]));
  const games=devParsed(gameRaw).filter(r=>r.studentId===sub).map(r=>({id:r.id,gameId:r.gameId,name:gameNames[r.gameId]||r.gameId,score:r.score,seconds:r.elapsedSeconds,date:r.created})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  const brains=devParsed(brainRaw).filter(r=>r.studentId===sub).map(r=>({id:r.id,gameId:r.gameId,name:BRAIN_TYPES[r.gameId]||r.gameId,level:r.level,shape:r.shape||null,outcome:r.outcome,seconds:r.seconds,date:r.created})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
- const atlas=devParsed(atlasRaw).filter(r=>r.studentId===sub).map(r=>({id:r.id,mode:r.mode,region:r.region,level:r.level,count:r.count,correct:r.correct,score:r.score,seconds:r.elapsedSeconds,date:r.created})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const atlas=devParsed(atlasRaw).filter(r=>r.studentId===sub).map(r=>({id:r.id,mode:r.mode,region:r.region,scopeLabel:r.scopeLabel,level:r.level,count:r.count,correct:r.correct,score:r.score,seconds:r.elapsedSeconds,date:r.created})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  const educational=Object.values(games.reduce((m,r)=>{const row=m[r.gameId]||(m[r.gameId]={gameId:r.gameId,name:r.name,plays:0,bestScore:0,bestSeconds:null,lastDate:null});row.plays++;if(r.score>row.bestScore||r.score===row.bestScore&&(row.bestSeconds===null||r.seconds<row.bestSeconds)){row.bestScore=r.score;row.bestSeconds=r.seconds}row.lastDate ||=r.date;return m},{})).sort((a,b)=>b.plays-a.plays);
  const bAgg=new Map();for(const r of brains){const k=[r.gameId,r.level,r.shape||''].join('|');if(!bAgg.has(k))bAgg.set(k,{gameId:r.gameId,name:r.name,level:r.level,shape:r.shape,plays:0,wins:0,losses:0,draws:0,bestSeconds:null});const g=bAgg.get(k);g.plays++;if(r.outcome==='win')g.wins++;if(r.outcome==='loss')g.losses++;if(r.outcome==='draw')g.draws++;if(r.outcome==='complete'&&Number.isFinite(r.seconds)&&r.seconds>0)g.bestSeconds=g.bestSeconds===null?r.seconds:Math.min(g.bestSeconds,r.seconds)}
  const average=exams.length?Math.round(exams.reduce((v,r)=>v+(Number(r.score)||0),0)/exams.length):null;
