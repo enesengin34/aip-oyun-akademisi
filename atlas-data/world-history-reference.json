@@ -1,0 +1,86 @@
+{
+  "countries": {
+    "DEU": {
+      "history": "Almanya’nın doğu ve batı kesimleri 3 Ekim 1990 tarihinde yeniden birleşti.",
+      "events": [
+        [
+          1990,
+          "Almanya’nın yeniden birleşmesi"
+        ]
+      ],
+      "source": "https://www.deutschland.de/en/topic/politics/germany-europe/25-years-german-unification-treaty"
+    }
+  },
+  "regions": {
+    "DE-BY": {
+      "history": "Bavyera 1818 yılında anayasal monarşi düzenine geçti. 1918 yılında monarşi sona erdi ve cumhuriyet ilan edildi.",
+      "events": [
+        [
+          1818,
+          "Krallık anayasası"
+        ],
+        [
+          1918,
+          "Özgür Bavyera Devleti ilanı"
+        ]
+      ],
+      "source": "https://www.bayern.de/der-freistaat/bayerische-geschichte/"
+    }
+  },
+  "cities": [
+    {
+      "iso": "DEU",
+      "names": [
+        "München",
+        "Munich",
+        "Münih"
+      ],
+      "pt": [
+        11.58,
+        48.14
+      ],
+      "old": [
+        "Munichen"
+      ],
+      "origin": "Orta Çağ kaynaklarında ad, keşiş anlamındaki sözcükle ilişkilendirilir.",
+      "history": "Şehrin ilk belgelenmiş adı 1158 yılına aittir.",
+      "events": [
+        [
+          1158,
+          "İlk yazılı kayıt"
+        ]
+      ],
+      "source": "https://stadt.muenchen.de/infos/stadtgeschichte"
+    },
+    {
+      "iso": "ITA",
+      "names": [
+        "Firenze",
+        "Florence",
+        "Floransa"
+      ],
+      "pt": [
+        11.25,
+        43.77
+      ],
+      "old": [
+        "Florentia"
+      ],
+      "history": "Roma döneminde Florentia adıyla kurulan yerleşim, Rönesans döneminde önemli bir sanat merkezi oldu.",
+      "source": "https://www.italia.it/en/tuscany/florence/things-to-do/florence-historic-center"
+    },
+    {
+      "iso": "ITA",
+      "names": [
+        "Roma",
+        "Rome"
+      ],
+      "pt": [
+        12.49,
+        41.9
+      ],
+      "history": "Roma, antik Roma Cumhuriyeti ve İmparatorluğu’nun merkeziydi. Kuruluşu geleneksel anlatıda MÖ 753 yılına bağlanır.",
+      "source": "https://whc.unesco.org/en/list/91/"
+    }
+  ]
+}
