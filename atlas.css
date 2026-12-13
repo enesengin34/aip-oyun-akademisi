@@ -23,3 +23,12 @@
 .atlas-cat:not(.selected){border-color:transparent}
 .atlas-hero h1{color:#fff}
 @media(max-width:560px){.atlas-fact-grid{grid-template-columns:1fr;gap:3px}.atlas-fact-grid dd{margin-bottom:9px}.atlas-fact-card{padding:14px}}
+
+/* V15.0.6: keep single-finger touch gestures on the map rather than the page. */
+.atlas-map-viewport, .atlas-map-viewport svg, .atlas-map-viewport svg * {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.atlas-map-controls { touch-action: manipulation; }
+.atlas-map-controls button { touch-action: manipulation; }

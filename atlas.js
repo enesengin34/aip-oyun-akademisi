@@ -91,37 +91,61 @@ const AIPAtlas=(()=>{
  function mapSetup(){mapNode=root().querySelector('#atlas-map');const land=mapNode.querySelectorAll('[data-iso]');land.forEach(p=>{if(state.mode==='countries'&&!state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();respond(p.dataset.iso)})}if(state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();const f=geo.features.find(x=>x.properties.iso3===p.dataset.iso);const c=data.countries.find(x=>x.iso3===p.dataset.iso);countryCard(p.dataset.iso)})}});
  root().querySelector('#atlas-plus').onclick=()=>zoom(.72);root().querySelector('#atlas-minus').onclick=()=>zoom(1.38);root().querySelector('#atlas-reset').onclick=()=>{fitRegion();updateView()};
  mapNode.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.16:.86)},{passive:false});
- // A new release event is needed for EVERY drag, not only for the first one.
- // Pointer capture makes dragging predictable outside the map; releasing always ends panning.
- let start=null,dragMoved=false,suppressClick=false;
- const stopDrag=e=>{if(!start)return;if(e&&e.pointerId!==undefined&&e.pointerId!==start.id)return;
-   const id=start.id;start=null;mapNode.classList.remove('atlas-dragging');
-   try{if(mapNode.hasPointerCapture(id))mapNode.releasePointerCapture(id)}catch(_){}
-   if(dragMoved)suppressClick=true;
+ // Keep mouse and touch input separate. Mobile browsers may cancel pointer gestures
+ // on dense SVG maps; native non-passive touch events keep one continuous drag.
+ let drag=null, suppressClick=false, panFrame=0, nextBox=null;
+ const svg=mapNode;
+ const flushPan=()=>{panFrame=0;if(nextBox&&mapNode===svg){viewBox=nextBox;updateView();}nextBox=null};
+ const queuePan=box=>{nextBox=box;if(!panFrame)panFrame=requestAnimationFrame(flushPan)};
+ const cancelPan=()=>{if(panFrame){cancelAnimationFrame(panFrame);panFrame=0}if(nextBox){viewBox=nextBox;updateView();nextBox=null}};
+ // Account for SVG's preserveAspectRatio="xMidYMid meet": the CSS element can
+ // be taller than the actual painted map on phones.
+ const mapScale=()=>{const r=svg.getBoundingClientRect();const w=viewBox[2],h=viewBox[3];
+   const ratio=Math.min(r.width/w,r.height/h);return ratio>0?ratio:1};
+ const moveTo=(x,y)=>{if(!drag)return;
+   const dist=Math.hypot(x-drag.x,y-drag.y);
+   if(!drag.moved&&dist<5)return;
+   drag.moved=true;svg.classList.add('atlas-dragging');
+   const factor=drag.scale;
+   const dx=(x-drag.x)/factor,dy=(y-drag.y)/factor;
+   const box=[Math.max(0,Math.min(1000-drag.box[2],drag.box[0]-dx)),
+     Math.max(0,Math.min(520-drag.box[3],drag.box[1]-dy)),drag.box[2],drag.box[3]];
+   queuePan(box);
  };
- mapNode.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}},true);
- mapNode.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;
-   if(start)return;dragMoved=false;suppressClick=false;
-   start={id:e.pointerId,x:e.clientX,y:e.clientY,box:[...viewBox]};
-   // Do not capture a tap/click: capture would retarget the click from the country path to the SVG.
+ const endDrag=()=>{if(!drag)return;cancelPan();if(drag.moved)suppressClick=true;
+   drag=null;svg.classList.remove('atlas-dragging')};
+ svg.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();e.stopImmediatePropagation()}},true);
+ svg.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='touch'||e.button!==0||drag)return;
+   drag={type:'mouse',id:e.pointerId,x:e.clientX,y:e.clientY,box:[...viewBox],scale:mapScale(),moved:false};
  });
- mapNode.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;
-   const distance=Math.hypot(e.clientX-start.x,e.clientY-start.y);
-   if(!dragMoved&&distance<=7)return;
-   if(!dragMoved){dragMoved=true;mapNode.classList.add('atlas-dragging');try{mapNode.setPointerCapture(e.pointerId)}catch(_){}}
-   const bb=mapNode.getBoundingClientRect();if(!bb.width||!bb.height)return;
-   // Mobilde bir parmak kaydırması haritayı yeterince taşımalıdır.
-   // Yakınlaştırılmış haritada normal oran çok yavaştı; dokunmada 2.4× pan hızı.
-   const panSpeed=e.pointerType==='touch'?2.4:1;
-   const dx=(e.clientX-start.x)/bb.width*start.box[2]*panSpeed,dy=(e.clientY-start.y)/bb.height*start.box[3]*panSpeed;
-   viewBox[0]=Math.max(0,Math.min(1000-viewBox[2],start.box[0]-dx));
-   viewBox[1]=Math.max(0,Math.min(520-viewBox[3],start.box[1]-dy));updateView();
+ svg.addEventListener('pointermove',e=>{if(drag?.type!=='mouse'||drag.id!==e.pointerId)return;
+   if(e.buttons===0){endDrag();return}
+   if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=5){try{svg.setPointerCapture(e.pointerId)}catch(_){}}
+   moveTo(e.clientX,e.clientY);
  });
- mapNode.addEventListener('pointerup',stopDrag);
- mapNode.addEventListener('pointercancel',stopDrag);
- mapNode.addEventListener('lostpointercapture',stopDrag);
- // Window blur must not leave the map dragging after switching tabs.
- const stopOnBlur=()=>stopDrag();window.addEventListener('blur',stopOnBlur,{once:true});
+ for(const eventName of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(eventName,e=>{
+   if(drag?.type==='mouse'&&drag.id===e.pointerId)endDrag();
+ });
+ const findTouch=touches=>{if(!drag)return null;for(let i=0;i<touches.length;i++)if(touches[i].identifier===drag.id)return touches[i];return null};
+ svg.addEventListener('touchstart',e=>{
+   if(drag||e.touches.length!==1)return;
+   const t=e.changedTouches[0];drag={type:'touch',id:t.identifier,x:t.clientX,y:t.clientY,
+     box:[...viewBox],scale:mapScale(),moved:false};
+ },{passive:true});
+ svg.addEventListener('touchmove',e=>{
+   if(drag?.type!=='touch')return;
+   const t=findTouch(e.touches);if(!t){endDrag();return}
+   // Prevent the page from scrolling instead of moving the map.
+   if(e.cancelable)e.preventDefault();
+   moveTo(t.clientX,t.clientY);
+ },{passive:false});
+ for(const eventName of ['touchend','touchcancel'])svg.addEventListener(eventName,e=>{
+   if(drag?.type!=='touch')return;
+   if(!findTouch(e.touches))endDrag();
+ },{passive:false});
+ window.addEventListener('blur',endDrag,{once:true});
+
  }
  function updateView(){mapNode?.setAttribute('viewBox',viewBox.join(' '))}
  function zoom(f){const [x,y,w,h]=viewBox,nw=Math.max(70,Math.min(1000,w*f)),nh=Math.max(36,Math.min(520,h*f)),cx=x+w/2,cy=y+h/2;viewBox=[Math.max(0,Math.min(1000-nw,cx-nw/2)),Math.max(0,Math.min(520-nh,cy-nh/2)),nw,nh];updateView()}
