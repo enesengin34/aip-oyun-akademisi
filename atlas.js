@@ -62,7 +62,7 @@ const AIPAtlas=(()=>{
     const admin=local.adminCount&&local.adminType?`${num(local.adminCount)} ${local.adminType}${local.adminSource==='historical'?' (arşiv bilgisi; güncelliği doğrulanmadı)':''}`:'Doğrulanmış idari bölüm sayısı bulunamadı';
     const areaNote=!remote.area&&local.areaSource==='historical'?' (başvuru verisi)':'';
     host.innerHTML=`<h3>🌍 ${esc(title)}</h3><dl class="atlas-fact-grid"><dt>Ülke adı</dt><dd>${esc(title)}</dd><dt>Yüzölçümü</dt><dd>${area?esc(num(area)+' km²'+areaNote):'Bilgi bulunamadı'}</dd><dt>Nüfus</dt><dd>${typeof pop==='number'&&pop>0?esc(num(pop)):'Bilgi bulunamadı'}<small class="atlas-population-source">${esc(populationSource)}</small></dd><dt>Başkenti</dt><dd>${cap?esc(Array.isArray(cap)?cap.join(', '):cap):'Bilgi bulunamadı'}</dd><dt>Şehir / Eyalet Sayısı</dt><dd>${esc(admin)}</dd></dl>${iso==='TUR'?'<button type="button" id="atlas-turkiye-detail" class="atlas-primary">🇹🇷 Türkiye’nin 81 ilini keşfet</button>':''}<p class="atlas-fact-source">${esc(note)} · İl, eyalet ve bölge kavramları ülkelere göre farklıdır. Arşiv idari birim sayıları güncel resmî sayılar değildir.</p>`;
-    if(iso==='TUR')host.querySelector('#atlas-turkiye-detail').onclick=()=>{++factRequest;stopMarkerResize();AIPTurkeyAtlas.open(landing)};
+    if(iso==='TUR')host.querySelector('#atlas-turkiye-detail').onclick=()=>{++factRequest;stopMarkerResize();AIPTurkeyAtlas.open(()=>begin(true),"",()=>begin(true))};
   };
   host.hidden=false;
   render(previous?.data||{},previous?.note||'Yerel başvuru verisi; çevrim içi güncel bilgi kontrol ediliyor…');
@@ -97,7 +97,7 @@ const AIPAtlas=(()=>{
     }
   }finally{clearTimeout(timeout)}
  }
- function mapSetup(){stopMarkerResize();mapNode=root().querySelector('#atlas-map');const land=mapNode.querySelectorAll('[data-iso]');land.forEach(p=>{if(isMapQuestion()&&!state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();respond(p.dataset.iso)})}if(state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();const f=geo.features.find(x=>x.properties.iso3===p.dataset.iso);const c=data.countries.find(x=>x.iso3===p.dataset.iso);countryCard(p.dataset.iso)})}});
+ function mapSetup(){stopMarkerResize();mapNode=root().querySelector('#atlas-map');const land=mapNode.querySelectorAll('[data-iso]');land.forEach(p=>{if(isMapQuestion()&&!state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();respond(p.dataset.iso)})}if(state.learn){p.classList.add('atlas-clickable');p.addEventListener('click',e=>{e.stopPropagation();const f=geo.features.find(x=>x.properties.iso3===p.dataset.iso);const c=data.countries.find(x=>x.iso3===p.dataset.iso);countryCard(p.dataset.iso)});if(p.dataset.iso==='TUR')p.addEventListener('dblclick',e=>{e.preventDefault();e.stopPropagation();++factRequest;stopMarkerResize();AIPTurkeyAtlas.open(()=>begin(true),"",()=>begin(true))})}});
  root().querySelector('#atlas-plus').onclick=()=>zoom(.72);root().querySelector('#atlas-minus').onclick=()=>zoom(1.38);root().querySelector('#atlas-reset').onclick=()=>{fitRegion();updateView()};
  mapNode.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.16:.86)},{passive:false});
  // Keep mouse and touch input separate. Mobile browsers may cancel pointer gestures
