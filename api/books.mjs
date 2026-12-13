@@ -301,7 +301,7 @@ async function handler_usage_POST(req){
   const b=await data(req,700),label=b.label,mode=b.mode;
   if(!validUsageLabel(label)||!['view','active'].includes(mode))return error('Geçersiz kullanım kaydı.',400);
   const ip=(req.headers.get('x-forwarded-for')||'unknown').split(',')[0];if(!await throttle('usage:'+ip,2500,86400))return error('Kullanım sınırı.',429);
-  const day=new Date().toISOString().slice(0,settings.limit);
+  const day=new Date().toISOString().slice(0,10);
   const k=usageKey(day),field=`${mode==='view'?'v':'s'}:${label}`;
   if(mode==='active'&&(!Number.isInteger(b.seconds)||b.seconds<1||b.seconds>60))return error('Geçersiz süre.',400);
   await redis('HINCRBY',k,field,mode==='view'?1:b.seconds);
@@ -312,7 +312,7 @@ async function handler_usage_POST(req){
 function usageMap(raw){if(!raw)return {};if(Array.isArray(raw)){const o={};for(let i=0;i<raw.length;i+=2)o[raw[i]]=Number(raw[i+1]||0);return o}if(typeof raw==='object'){return Object.fromEntries(Object.entries(raw).map(([k,v])=>[k,Number(v||0)]))}return {}}
 async function recentUsage(){
  const days=[];const totals=new Map();
- for(let offset=6;offset>=0;offset--){const dt=new Date();dt.setUTCHours(12,0,0,0);dt.setUTCDate(dt.getUTCDate()-offset);const day=dt.toISOString().slice(0,settings.limit);const obj=usageMap(await redis('HGETALL',usageKey(day)));let visits=0,seconds=0;
+ for(let offset=6;offset>=0;offset--){const dt=new Date();dt.setUTCHours(12,0,0,0);dt.setUTCDate(dt.getUTCDate()-offset);const day=dt.toISOString().slice(0,10);const obj=usageMap(await redis('HGETALL',usageKey(day)));let visits=0,seconds=0;
  for(const [key,value] of Object.entries(obj)){const type=key.slice(0,2),label=key.slice(2);if(!validUsageLabel(label))continue;let item=totals.get(label)||{name:label,views:0,seconds:0};if(type==='v:'){item.views+=value;visits+=value}else if(type==='s:'){item.seconds+=value;seconds+=value}totals.set(label,item)}days.push({day,views:visits,seconds})}
  return {days,items:[...totals.values()].sort((a,b)=>b.views-a.views).slice(0,100)};
 }
@@ -406,7 +406,39 @@ async function handler_admin_student_roster_GET(req){try{
 }catch(e){return respondError(e)}}
 
 // admin-results
-async function handler_admin_results_GET(req){try{requireAdmin(req);let items=await redis('LRANGE',keys.resultList,0,199);const results=(items||[]).map(x=>JSON.parse(x));return out({results,studentLabels:await studentLabels(results.map(r=>r.studentId)),usage:await recentUsage()})}catch(e){return respondError(e)}}
+// Optional report sections must not prevent access to the actual exam records.
+// Log only operation names and error classes: never student IDs, tokens or secret values.
+async function handler_admin_results_GET(req){
+ try{
+  requireAdmin(req);
+  const items=await redis('LRANGE',keys.resultList,0,199);
+  if(!Array.isArray(items))throw new Error('Sonuç listesinin biçimi geçersiz.');
+  const results=[];
+  for(const item of items){try{const row=JSON.parse(item);if(row&&typeof row==='object')results.push(row)}catch{console.warn('[admin-results] malformed result skipped')}}
+  const warnings=[];
+  let studentLabels={};
+  try{
+   // Moderate MGET batches reduce load on the REST Redis service.
+   const unique=[...new Set(results.map(r=>r.studentId))].filter(s=>typeof s==='string'&&s.length>=8&&s.length<=200);
+   for(let i=0;i<unique.length;i+=25){
+    const batch=unique.slice(i,i+25);
+    try{Object.assign(studentLabels,await studentLabelsForBatch(batch))}
+    catch(e){warnings.push('Öğrenci isimlerinin bir kısmı yüklenemedi.');console.warn('[admin-results] labels batch unavailable:',e?.name||'Error')}
+   }
+  }catch(e){warnings.push('Öğrenci isimleri yüklenemedi.');console.warn('[admin-results] labels unavailable:',e?.name||'Error')}
+  let usage={days:[],items:[]};
+  try{usage=await recentUsage()}catch(e){warnings.push('Kullanım istatistikleri yüklenemedi.');console.warn('[admin-results] usage unavailable:',e?.name||'Error')}
+  return out({results,studentLabels,usage,warnings:[...new Set(warnings)]});
+ }catch(e){console.error('[admin-results] main results unavailable:',e?.name||'Error');return respondError(e)}
+}
+async function studentLabelsForBatch(subs){
+ if(!subs.length)return {};
+ const raw=await redis('MGET',...subs.map(keys.studentLabel));
+ if(!Array.isArray(raw))throw new Error('Öğrenci etiketleri beklenen biçimde değil.');
+ const labels={};
+ subs.forEach((sub,i)=>{if(raw[i]){try{const val=JSON.parse(raw[i]);labels[sub]={name:str(val.name),externalId:str(val.externalId)}}catch{}}});
+ return labels;
+}
 
 
 // V13.6: Admin-only question details and analysis. Older results have no recoverable answers.
