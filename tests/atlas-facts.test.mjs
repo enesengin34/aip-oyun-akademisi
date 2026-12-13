@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const ctx=vm.createContext({});for(const f of ['atlas-data/yerlesim-tarih.js','atlas-facts.js'])vm.runInContext(readFileSync(new URL('../'+f,import.meta.url),'utf8'),ctx);const a=vm.runInContext('AIPAtlasFacts',ctx);
+const rows=()=>Array.from({length:973},(_,i)=>({provinceId:i%81+1,name:'İlçe '+i,population:i===0?86092168:0}));
+test('2025 population coverage and total validation',()=>{const r=rows();assert.equal(a.parsePopulation(r).size,973);assert.throws(()=>a.parsePopulation(r.slice(1)));r[0].population--;assert.throws(()=>a.parsePopulation(r));});
+test('duplicate and invalid district records rejected',()=>{const r=rows();r[1]={...r[0],population:0};assert.throws(()=>a.parsePopulation(r));});
+test('matching remains province scoped and handles central district aliases',()=>{const m=new Map([['75:merkez',123],['34:ataşehir',456]]);assert.equal(a.findPopulation(m,'75','Ardahan Merkez','Ardahan'),123);assert.equal(a.findPopulation(m,'34','ATAŞEHİR','İstanbul'),456);assert.equal(a.findPopulation(m,'06','Ataşehir','Ankara'),undefined);});
+test('source-backed records and missing fields are explicit, HTML escaped',()=>{assert.equal(a.district('75','Posof').year,1923);assert.equal(a.district('34','Ataşehir').year,2008);assert.match(a.sections(a.province('75')),/1992/);assert.match(a.sections({}),/Henüz doğrulanmadı/);assert.match(a.field('x','<script>'),/&lt;script&gt;/);});
