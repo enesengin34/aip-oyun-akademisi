@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const ctx=vm.createContext({});for(const f of ['atlas-local.js','atlas-ilce.js','atlas-terrain.js'])vm.runInContext(readFileSync(new URL('../'+f,import.meta.url),'utf8'),ctx);const a=vm.runInContext('AIPLocalAtlas',ctx),d=vm.runInContext('AIPDistrictAtlas',ctx);
+const poly=[[[28,40],[29,40],[29,41],[28,41],[28,40]]];
+const feature=(k,t,g,geometry,more={})=>({type:'Feature',properties:{k,a:'Örnek '+k,t,b:'',n:100,g,...more},geometry});
+const fixture=()=>({type:'FeatureCollection',features:[feature(1,'m','s',{type:'Polygon',coordinates:poly},{c:[28.5,40.5],km2:2,b:'Örnek Belediyesi'}),feature(2,'k','n',{type:'Point',coordinates:[28.5,40.5]}),feature(3,'k','-',null)]});
+test('decode polygon, point and unmapped settlement, including population',()=>{const r=a.decode(fixture());assert.equal(r.length,3);assert.equal(r[0].area,2);assert.equal(r[1].location[0],28.5);assert.equal(r[2].location,null);assert.equal(r[2].population,100);assert.match(a.path(r[0].polygons,p=>p),/^M.*Z$/);});
+test('reject duplicate, malformed geometry and invalid population',()=>{let f=fixture();f.features[1].properties.k=1;assert.throws(()=>a.decode(f));f=fixture();f.features[0].geometry.coordinates=[];assert.throws(()=>a.decode(f));f=fixture();f.features[1].properties.n=-1;assert.throws(()=>a.decode(f));});
+test('filters by status, Turkish names and municipality',()=>{const r=a.decode(fixture());assert.equal(a.filter(r,'k','','').length,2);assert.equal(a.filter(r,'all','ÖRNEK 2','').length,1);assert.equal(a.filter(r,'all','','Örnek Belediyesi').length,1);});
+test('district lookup is province scoped and preserves source ID',()=>{const s={iller:[{kod:'75',ilceler:[{ad:'Posof',osm_id:123}]}]};assert.equal(a.matchDistrict(s,{code:'75'},{name:'POSOF'}).osm_id,123);assert.throws(()=>a.matchDistrict(s,{code:'34'},{name:'Posof'}));const topo={type:'Topology',arcs:[poly[0]],objects:{x:{type:'Polygon',arcs:[[0]],properties:{il_kodu:'75',ilce_adi:'Posof',osm_id:123}}}};assert.equal(d.decode(topo,{code:'75',districts:1})[0].osmId,123);});
