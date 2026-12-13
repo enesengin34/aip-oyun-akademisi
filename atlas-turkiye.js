@@ -27,5 +27,5 @@ const AIPTurkeyAtlas=(()=>{
  svg.onpointerdown=e=>{if(e.button!==0)return;ignore=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,box:[...box],moved:false};};svg.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)<5&&!drag.moved)return;drag.moved=true;ignore=true;try{svg.setPointerCapture(e.pointerId)}catch{}const m=svg.getScreenCTM(),scale=m?Math.hypot(m.a,m.b):1;box=[Math.max(0,Math.min(1000-box[2],drag.box[0]-dx/scale)),Math.max(0,Math.min(490-box[3],drag.box[1]-dy/scale)),box[2],box[3]];view()};const end=e=>{if(drag?.id===e.pointerId){drag=null;setTimeout(()=>{ignore=false},0)}};svg.onpointerup=end;svg.onpointercancel=end;svg.onlostpointercapture=end;
  async function init(){get('tr-retry').hidden=true;get('tr-status').textContent='İl sınırları yükleniyor…';try{const f=await load();if(!active())return;features=f;draw();get('tr-map-wrap').hidden=false;get('tr-status').textContent='Tek tık: il bilgisi · Çift tık: ilçeler · Listeden de seçebilirsin.';}catch{if(!active())return;get('tr-status').textContent='İl sınırları indirilemedi. İl listesi ve bilgi kartları kullanılabilir.';get('tr-retry').hidden=false;}}get('tr-retry').onclick=init;options();if(selected)choose(selected);init();
  }
- return {open,records,normalize,project};
+ return {open,records,normalize,project,load};
 })();
