@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const ctx=vm.createContext({URL});
+for(const f of ['atlas-data/yerlesim-tarih.js','atlas-facts.js','atlas-data/yerlesim-yerel-tarih.js','atlas-local-facts.js','atlas-local.js'])vm.runInContext(readFileSync(new URL('../'+f,import.meta.url),'utf8'),ctx);
+const [a,l,f]=vm.runInContext('[AIPLocalAtlas,AIPLocalFacts,AIPAtlasFacts]',ctx);
+test('old name search works with live suffixes and scope',()=>{const rows=[{name:'Türkgözü Köy.',kind:'k',municipality:''},{name:'Sarıdarı Köy.',kind:'k',municipality:''}];assert.equal(a.filter(rows,'all','BADELE','',{code:'75'},{name:'Posof'})[0].name,rows[0].name);assert.equal(a.filter(rows,'m','Badele','',{code:'75'},{name:'Posof'}).length,0);assert.equal(a.filter(rows,'all','Badele','',{code:'34'},{name:'Posof'}).length,0);});
+test('multiple status changes chronological and escaped',()=>{const h=f.district('07','Gazipaşa');assert.equal(h.year,1948);const html=f.sections(h);assert.ok(html.indexOf('1921</strong>')<html.indexOf('1926</strong>'));assert.ok(html.indexOf('1926</strong>')<html.indexOf('1948</strong>'));assert.match(f.timeline({events:[{year:2000,text:'<script>'}]}),/&lt;script&gt;/);});
+test('former district center is not falsely classified as abolished district',()=>{const r=l.lookup({code:'56'},{name:'Baykan'},{name:'Tütenocak Köy.',kind:'k'});assert.equal(r.oldNames[0],'Koh');assert.equal(r.districtUntil,undefined);assert.match(l.markup(r),/1949/);});
+test('unknown chronology not invented',()=>{assert.equal(l.timeline({}), '');assert.equal(f.timeline({}), '');assert.match(l.markup(null),/Henüz doğrulanmadı/);});

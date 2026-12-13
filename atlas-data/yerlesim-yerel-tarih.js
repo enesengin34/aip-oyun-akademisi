@@ -4,3 +4,7 @@ const AIPLocalHistory = [
  {province:'75',district:'Posof',name:'Türkgözü',kind:'k',oldNames:['Badele'],history:'1595 tarihli Osmanlı vergi defterinde meyve vergisi kaydı bulunan köy, Posof elmasının geleneksel yetiştirme alanlarındandır.',sources:['https://ardahan.tarimorman.gov.tr/Menu/68/Cografi-Isaretler']},
  {province:'75',district:'Posof',name:'Sarıdarı',kind:'k',oldNames:['Stepansminda'],history:'1595 tarihli vergi defterinde meyve vergisi kaydı bulunmaktadır.',sources:['https://ardahan.tarimorman.gov.tr/Menu/68/Cografi-Isaretler']}
 ];
+
+for(const r of AIPLocalHistory){if(r.province==='75'&&r.district==='Posof'&&['Türkgözü','Sarıdarı'].includes(r.name))r.events=[{year:1595,text:'Osmanlı vergi defterinde meyve vergisi kaydı bulunuyor.'}];}
+AIPLocalHistory.push({province:'24',district:'İliç',name:'Kuruçay',kind:'k',previousStatus:'Eski kaza merkezi (ilçe merkezi taşındı)',history:'1938 yılında demiryolunun İliç’ten geçmesiyle idari merkez Kuruçay’dan İliç’e taşındı. Kuruçay bugün İliç’e bağlı köydür.',events:[{year:1938,text:'Kaza merkezi İliç’e taşındı.'}],sources:['https://ilic.gov.tr/ilce-bilgileri','https://erzincan.gov.tr/ilic']});
+AIPLocalHistory.push({province:'56',district:'Baykan',name:'Tütenocak',kind:'k',oldNames:['Koh'],previousStatus:'Eski ilçe merkezi',history:'Baykan ilçesi 1938 yılında burada kuruldu. 1949 yılında ilçe merkezi Havil Hanları mevkiine taşındı.',events:[{year:1938,text:'Baykan ilçesinin kuruluş merkezi oldu.'},{year:1949,text:'İlçe merkezi başka yere taşındı.'}],sources:['https://siirt.ktb.gov.tr/TR-382539/']});

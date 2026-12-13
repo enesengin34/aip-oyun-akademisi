@@ -144,3 +144,17 @@ Object.assign(AIPSettlementHistory.districts, {
     ]
   }
 });
+
+/* V15.3.6: dated events from cited local official sources. */
+Object.assign(AIPSettlementHistory.districts, {
+ '07:gazipaşa': {year:1948, history:'1921 yılında ilçe oldu; 1926 yılında ilçe statüsü kaldırıldı. 1948 yılında yeniden ilçe oldu.', law:'5071', events:[{year:1921,text:'İlçe statüsü kazandı.'},{year:1926,text:'İlçe statüsü kaldırıldı; toprakları Anamur ve Alanya arasında paylaştırıldı.'},{year:1948,text:'1 Ocak tarihinde yeniden ilçe statüsü kazandı.'}],sources:['https://antalya.ktb.gov.tr/TR-268310/']},
+ '57:saraydüzü': {oldNames:'Kızıloğlan',history:'Osmanlı döneminde bucak merkezi olan yerleşimin adı 1954 yılında Saraydüzü olarak değiştirildi.',events:[{year:1954,text:'Kızıloğlan adı Saraydüzü olarak değiştirildi.'}],sources:['https://www.sarayduzu.gov.tr/sarayduzu/']}
+});
+AIPSettlementHistory.districts['75:posof'].events=[{year:1923,text:'Kaymakamlık tarihçesine göre ilçe merkezi belirlendi.'},{year:1928,text:'Valilik tarihçesine göre Posof adı resmî kayıtlara geçti.'}];
+AIPSettlementHistory.districts['75:posof'].oldNames='Postkov, Poskhov (ilçe adı); Dugur (ilçe merkezi)';
+AIPSettlementHistory.districts['75:damal'].events=[{year:1958,text:'Hanak’a bağlandı.'},{year:1972,text:'Belediye kuruldu.'},{year:1992,text:'İlçe statüsü kazandı.'}];
+AIPSettlementHistory.districts['69:aydıntepe'].events=[{year:1957,text:'Belediye kuruldu; Aydıntepe adı verildi.'},{year:1987,text:'İlçe oldu.'},{year:1989,text:'Bayburt iline bağlandı.'}];
+AIPSettlementHistory.districts['56:baykan']={year:1938,law:'3393',history:'İlçe Tütenocak köyünde kuruldu; 1949 yılında merkez Havil Hanları mevkiine nakledildi.',events:[{year:1938,text:'Tütenocak (Koh) köyünde ilçe kuruldu.'},{year:1949,text:'İlçe merkezi Havil Hanları mevkiine taşındı.'}],sources:['https://siirt.ktb.gov.tr/TR-382539/']};
+AIPSettlementHistory.provinces['75'].events=[{year:1992,text:'Yeniden il statüsü kazandı.'}];
+AIPSettlementHistory.provinces['81'].events=[{year:1999,text:'İl statüsü kazandı.'}];
+AIPSettlementHistory.provinces['69'].events=[{year:1927,text:'Erzurum’dan Gümüşhane’ye bağlandı.'},{year:1989,text:'İl statüsü kazandı.'}];
